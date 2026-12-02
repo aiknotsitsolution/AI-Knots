@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+/* ============================================================
+   1. ROTATING HERO TEXT ANIMATION
+   - Incoming phrase slides up from below
+   - Outgoing phrase slides up and disappears
+   ============================================================ */
+
+@keyframes slideInUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutUp {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+}
+
+.hero-word-enter {
+  animation: slideInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-word-exit {
+  animation: slideOutUp 0.45s cubic-bezier(0.55, 0, 0.78, 0) forwards;
+}
+
+
+
+/* ============================================================
+   ANIMATED GRADIENT BORDER ANGLE
+   ============================================================ */
+
+@property --card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
+
+
+
+/* ============================================================
+   ANIMATED FIGMA GRADIENT BORDER CARDS
+   - Normal: Dark strokes on left and right
+   - Hover: Gradient rotates 180 degrees
+   - Animated transition from horizontal to vertical
+   ============================================================ */
+
+.figma-gradient-card {
+  --card-angle: 90deg;
+
+  position: relative;
+  width: 100%;
+  min-height: 165px;
+
+  padding: var(--card-padding);
+
+  border-radius: var(--card-radius);
+  border: 2px solid transparent;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--card-fill-start, #ffffff),
+      var(--card-fill-end, #f8f8f8)
+    ) padding-box,
+
+    conic-gradient(
+      from var(--card-angle),
+
+      rgba(64, 64, 64, 0.35) 0%,
+      rgba(64, 64, 64, 0.20) 9%,
+      rgba(255, 255, 255, 0.8) 17%,
+      rgba(255, 255, 255, 0.8) 30%,
+      rgba(255, 255, 255, 0) 34%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(64, 64, 64, 0.25) 52%,
+      rgba(205, 205, 205, 0.5) 56%,
+      rgba(205, 205, 205, 0.5) 60%,
+      rgba(255, 255, 255, 0) 64%,
+      rgba(255, 255, 255, 0) 82%,
+      rgba(255, 255, 255, 0) 91%,
+      rgba(64, 64, 64, 0.35) 100%
+    ) border-box;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.055);
+
+  transition:
+    --card-angle 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* ============================================================
+   HOVER - ROTATING BORDER
+   ============================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .figma-gradient-card:hover {
+    --card-angle: 270deg;
+
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
+
+    transform: translateY(-3px);
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .figma-gradient-card {
+    transition: none !important;
+  }
+
+  .figma-gradient-card:hover {
+    --card-angle: 90deg;
+    transform: none !important;
+  }
+}
+
+
+/* ============================================================
+   3. PROCESS CARD DIMENSIONS
+   ============================================================ */
+
+.process-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+
+  width: 100%;
+  height: auto;
+  min-height: clamp(190px, 12.75vw, 220px);
+
+  border-radius: var(--card-radius);
+  padding: clamp(1.5rem, 2.4vw, 2.625rem) clamp(1.25rem, 2.3vw, 2.5rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+
+/* ============================================================
+   4. RESPONSIVE PROCESS CARDS
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .process-card {
+    height: auto;
+    min-height: 220px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .process-card {
+    height: auto;
+    min-height: 190px;
+  }
+}
+
+
+/* ============================================================
+   6. ROOT VARIABLES
+   ============================================================ */
+
+:root {
+  --color-primary: #0b4f4a;
+  --color-primary-light: rgba(15, 118, 110, 0.2);
+
+  --font-manrope: 'Manrope', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --font-page-title: clamp(2rem, calc(1.35rem + 2.45vw), 3rem);
+  --font-section-title: clamp(1.75rem, calc(1.25rem + 1.8vw), 2.75rem);
+  --font-card-title: clamp(1.125rem, calc(1rem + 0.45vw), 1.5rem);
+  --font-lead: clamp(1.125rem, calc(1rem + 0.7vw), 1.5rem);
+  --font-body: clamp(1rem, calc(0.95rem + 0.25vw), 1.125rem);
+
+  --container-wide: 98rem;
+  --page-gutter: clamp(1rem, 4vw, 5rem);
+  --card-radius: 1.5rem;
+  --card-padding: clamp(1rem, calc(0.875rem + 0.55vw), 1.5rem);
+  --card-padding-large: clamp(1.5rem, calc(1rem + 1.3vw), 2rem);
+}
+
+html {
+  font-size: clamp(14px, calc(12px + 0.28vw), 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Shared fluid type and layout tokens */
+.site-container {
+  width: min(calc(100% - (2 * var(--page-gutter))), var(--container-wide));
+  margin-inline: auto;
+}
+
+.site-card {
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+}
+
+.site-card--large {
+  padding: var(--card-padding-large);
+}
+
+h1 {
+  font-size: var(--font-page-title);
+  line-height: 1.1;
+}
+
+.type-section-title {
+  font-size: var(--font-section-title);
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: var(--font-card-title);
+  line-height: 1.25;
+}
+
+.figma-gradient-card h2 {
+  font-size: var(--font-card-title);
+  line-height: 1.25;
+}
+
+.type-lead,
+h1 + p,
+.type-section-title + p {
+  font-size: var(--font-lead);
+  line-height: 1.5;
+}
+
+.hero-word-enter,
+.hero-word-exit {
+  font-size: inherit;
+}
+
+
+/* ============================================================
+   7. GLOBAL BODY STYLING
+   ============================================================ */
+
+body {
+  font-family: var(--font-manrope);
+  font-size: var(--font-body);
+  color: #1e293b;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+
+/* ============================================================
+   8. FONT UTILITY CLASSES
+   ============================================================ */
+
+.font-manrope {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+
+/* ============================================================
+   9. ACCESSIBILITY - REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-word-enter,
+  .hero-word-exit {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .figma-gradient-card {
+    transition: none !important;
+  }
+
+  .figma-gradient-card:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   10. TESTIMONIAL CARDS - FIGMA CLIENT EXPERIENCES
+   ============================================================ */
+
+.testimonial-figma-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+
+  min-height: 240px;
+  padding: var(--card-padding-large);
+  border-radius: var(--card-radius);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.055);
+}
+
+.testimonial-avatar {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 9999px;
+}
+
+.automation-figma-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+}
+
+/* Stroke cards for KEY BENEFITS / WHY CHOOSE / INDUSTRY VERTICALS */
+.section-stroke-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+
+  border-radius: var(--card-radius);
+  padding: var(--card-padding-large);
+}
+
+.why-choose-stroke-card {
+  min-height: 250px;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.industry-stroke-card {
+  min-height: 300px;
+  box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.06);
+}
+
+.benefits-stroke-card {
+  min-height: 280px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+
+/* ============================================================
+   BLOG CATEGORY - SAME FIGMA GRADIENT BORDER
+   Reuses the exact gradient pattern from .figma-gradient-card
+   ============================================================ */
+
+.blog-filter-pill {
+  --card-angle: 90deg;
+  --pill-fill-start: #ffffff;
+  --pill-fill-end: #ffffff;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+
+  width: auto;
+  min-height: unset;
+  padding: 8px 19px;
+
+  border-radius: 9999px;
+  border: 2px solid transparent;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--pill-fill-start),
+      var(--pill-fill-end)
+    ) padding-box,
+
+    conic-gradient(
+      from var(--card-angle),
+
+      rgba(64, 64, 64, 0.35) 0%,
+      rgba(64, 64, 64, 0.20) 9%,
+      rgba(255, 255, 255, 0.8) 17%,
+      rgba(255, 255, 255, 0.8) 30%,
+      rgba(255, 255, 255, 0) 34%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(64, 64, 64, 0.25) 52%,
+      rgba(205, 205, 205, 0.5) 56%,
+      rgba(205, 205, 205, 0.5) 60%,
+      rgba(255, 255, 255, 0) 64%,
+      rgba(255, 255, 255, 0) 82%,
+      rgba(255, 255, 255, 0) 91%,
+      rgba(64, 64, 64, 0.35) 100%
+    ) border-box;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.035);
+
+  transition:
+    --card-angle 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+/* Selected Category */
+.blog-filter-pill.active {
+  --pill-fill-start: #c9e1de;
+  --pill-fill-end: #c9e1de;
+}
+
+/* Hover */
+@media (hover: hover) and (pointer: fine) {
+  .blog-filter-pill:hover {
+    --card-angle: 270deg;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .blog-filter-pill {
+    transition: none !important;
+  }
+}

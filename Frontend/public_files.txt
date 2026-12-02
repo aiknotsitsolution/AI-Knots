@@ -1,0 +1,20 @@
+ Volume in drive E is DATA
+ Volume Serial Number is 5AD9-E300
+
+ Directory of E:\AIknotsit-Office-Work\aiknotsit\AI-KNOTS-IT-Solution-website\New-Website\public
+
+30-11-2026  11:44 AM    <DIR>          .
+30-11-2026  12:04 PM    <DIR>          ..
+30-11-2026  10:58 AM               473 arrow-down.svg
+30-11-2026  10:58 AM           101,679 figma-logo.png
+30-11-2026  10:58 AM             1,019 footer-facebook.svg
+30-11-2026  10:58 AM             2,394 footer-instagram.svg
+30-11-2026  10:58 AM             1,373 footer-linkedin.svg
+30-11-2026  10:58 AM             1,128 footer-mail.svg
+30-11-2026  10:58 AM             1,023 footer-whatsapp.svg
+30-11-2026  10:58 AM               625 footer-youtube.svg
+30-11-2026  11:44 AM               377 hero-pattern.png
+30-06-2026  12:17 PM             1,497 vite.svg
+30-11-2026  11:08 AM           129,963 who-we-are.png
+              11 File(s)        241,551 bytes
+               2 Dir(s)  211,573,604,352 bytes free

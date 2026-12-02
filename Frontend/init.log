@@ -1,0 +1,10 @@
+npm warn exec The following package was not found and will be installed: create-vite@9.4.0
+
+> npx
+> cva . --template react --yes
+
+
+create-vite v9.4.0
+
+—  Operation cancelled
+

@@ -1,0 +1,169 @@
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
+
+export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdown, setServicesDropdown] = useState(false);
+  const location = useLocation();
+
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+    { name: "Recent Work", path: "/recent-work" },
+    {
+      name: "Services",
+      path: "/services",
+      hasDropdown: true,
+      subItems: [
+        { name: "Flow Management System (FMS)", path: "/services#fms" },
+        { name: "Custom Software Development", path: "/services#development" },
+        { name: "Testing & QA", path: "/services#testing" },
+        { name: "L2 & Product Support", path: "/services#support" },
+        { name: "Digital Marketing & SEO", path: "/services#seo" },
+        { name: "AI & Automation Solutions", path: "/services#ai" },
+      ],
+    },
+    { name: "Blog", path: "/blog" },
+    { name: "Ai Technology", path: "/ai-technology" },
+    { name: "Tech News", path: "/tech-news" },
+    { name: "Contact", path: "/contact" },
+  ];
+
+  const isActive = (path) => {
+    if (path === "/" && location.pathname === "/") return true;
+    if (path !== "/" && location.pathname.startsWith(path)) return true;
+    return false;
+  };
+
+  return (
+    <header className="w-full sticky top-0 z-50 bg-white">
+      {/* Top Banner Bar - Exact Figma: bg-[rgba(15,118,110,0.2)] */}
+      <div className="w-full bg-[rgba(15,118,110,0.2)] px-6 sm:px-12 lg:px-20 py-3">
+        <div className="max-w-[1728px] mx-auto flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2">
+            <img
+              src="/figma-logo.png"
+              alt="AI KNOTS IT Solution"
+              className="h-12 sm:h-14 w-auto object-contain"
+            />
+          </Link>
+
+          {/* Contact Us button - Exact Figma */}
+          <div className="flex items-center gap-4">
+            <Link
+              to="/contact"
+              className="hidden sm:inline-flex items-center justify-center bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-medium text-[18px] lg:text-[20px] px-10 py-3 rounded-[22px] shadow-sm transition-all"
+            >
+              Contact Us
+            </Link>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="xl:hidden p-2 rounded-xl text-[#0b4f4a] hover:bg-white/40 focus:outline-none"
+              aria-label="Toggle Menu"
+            >
+              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation Bar - Exact Figma: Text-[#0b4f4a], Active=Black, Font=22px Manrope Bold */}
+      <div className="w-full bg-white border-y border-[rgba(0,0,0,0.15)] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]">
+        <div className="max-w-[1728px] mx-auto px-6 sm:px-12 lg:px-20">
+          <nav className="hidden xl:flex items-center justify-center gap-10 xl:gap-14 py-3">
+            {navLinks.map((item) => {
+              const active = isActive(item.path);
+
+              if (item.hasDropdown) {
+                return (
+                  <div
+                    key={item.name}
+                    className="relative"
+                    onMouseEnter={() => setServicesDropdown(true)}
+                    onMouseLeave={() => setServicesDropdown(false)}
+                  >
+                    <Link
+                      to={item.path}
+                      className={`flex items-center gap-1.5 font-['Manrope'] font-bold text-[18px] xl:text-[22px] transition-colors py-1 ${
+                        active
+                          ? "text-black border-b-2 border-[#0b4f4a]"
+                          : "text-[#0b4f4a] hover:text-black"
+                      }`}
+                    >
+                      <span>{item.name}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`transition-transform duration-200 ${
+                          servicesDropdown ? "rotate-180" : ""
+                        }`}
+                      />
+                    </Link>
+
+                    {servicesDropdown && (
+                      <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 z-50 animate-in fade-in duration-150">
+                        {item.subItems.map((sub) => (
+                          <Link
+                            key={sub.name}
+                            to={sub.path}
+                            className="block px-5 py-3 text-base font-['Manrope'] font-semibold text-slate-700 hover:bg-teal-50 hover:text-[#0b4f4a] transition-colors"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`font-['Manrope'] font-bold text-[18px] xl:text-[22px] transition-colors py-1 ${
+                    active
+                      ? "text-black border-b-2 border-[#0b4f4a]"
+                      : "text-[#0b4f4a] hover:text-black"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="xl:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-xl space-y-3">
+          {navLinks.map((item) => (
+            <div key={item.name}>
+              <Link
+                to={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block py-2 font-['Manrope'] font-bold text-lg ${
+                  isActive(item.path) ? "text-black" : "text-[#0b4f4a]"
+                }`}
+              >
+                {item.name}
+              </Link>
+            </div>
+          ))}
+          <div className="pt-2">
+            <Link
+              to="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full inline-flex items-center justify-center bg-[#0b4f4a] text-white font-['Poppins'] font-medium text-lg py-3 rounded-2xl shadow"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
