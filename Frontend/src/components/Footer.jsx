@@ -4,7 +4,7 @@ import { Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-white border-t border-[#f2f2f2] pt-12 pb-[33.6px]">
+    <footer className="w-full bg-white border-t border-[#f2f2f2] pt-[52px] pb-10">
       <div className="max-w-[1104px] mx-auto px-6">
         {/* Top Callout Heading */}
         <div className="text-center">
@@ -25,10 +25,10 @@ export default function Footer() {
               <img
                 src="/figma-logo.png"
                 alt="AI KNOTS IT Solution"
-                className="h-16 w-auto object-contain"
+                className="h-[68px] w-auto object-contain"
               />
             </Link>
-            <p className="font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569] leading-[1.45]">
+            <p className="font-['Outfit'] font-normal text-[13.6px] text-[#475569] leading-[1.45]">
               We help businesses transform and grow through innovative technology,
               smart digital solutions, and intelligent automation that simplify operations
               and drive lasting results.
@@ -37,10 +37,10 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
+            <h3 className="font-['Outfit'] font-semibold text-[17.6px] sm:text-[18.4px] text-black">
               Quick Links
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
+            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[13.6px] text-[#475569]">
               <li>
                 <Link to="/" className="hover:text-[#0b4f4a] transition-colors">
                   Home
@@ -76,10 +76,10 @@ export default function Footer() {
 
           {/* Col 3: Our Services */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
+            <h3 className="font-['Outfit'] font-semibold text-[17.6px] sm:text-[18.4px] text-black">
               Our Services
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
+            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[13.6px] text-[#475569]">
               <li>
                 <Link to="/services#digital-marketing" className="hover:text-[#0b4f4a] transition-colors">
                   Digital Marketing
@@ -115,10 +115,10 @@ export default function Footer() {
 
           {/* Col 4: Legal & Policies */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
+            <h3 className="font-['Outfit'] font-semibold text-[17.6px] sm:text-[18.4px] text-black">
               Legal &amp; Policies
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
+            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[13.6px] text-[#475569]">
               <li>
                 <Link to="/privacy-policy" className="hover:text-[#0b4f4a] transition-colors">
                   Legal Center
@@ -145,11 +145,11 @@ export default function Footer() {
           {/* Col 5: Contact & Social */}
           <div className="flex flex-col items-center gap-4 text-center">
             <div className="flex flex-col items-center gap-3 w-full text-center">
-              <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
+              <h3 className="font-['Outfit'] font-semibold text-[17.6px] sm:text-[18.4px] text-black">
                 Contact
               </h3>
-              <div className="flex items-center justify-center gap-2 text-[#475569] text-[12px] sm:text-[12px]">
-                <Mail size={12} className="text-[#0b4f4a] shrink-0" />
+              <div className="flex items-center justify-center gap-2 text-[#475569] text-[13.6px]">
+                <Mail size={13.6} className="text-[#0b4f4a] shrink-0" />
                 <a
                   href="mailto:support@aiknotsit.com"
                   className="hover:text-[#0b4f4a] underline transition-colors break-all"
@@ -159,7 +159,7 @@ export default function Footer() {
               </div>
               <Link
                 to="/contact"
-                className="font-['Outfit'] text-[12px] sm:text-[12px] text-[#475569] hover:text-[#0b4f4a] transition-colors"
+                className="font-['Outfit'] text-[13.6px] text-[#475569] hover:text-[#0b4f4a] transition-colors"
               >
                 Contact Support
               </Link>
@@ -167,7 +167,7 @@ export default function Footer() {
 
             {/* Social Icons */}
             <div className="flex flex-col items-center gap-3 w-full mt-3 text-center">
-              <h4 className="font-['Outfit'] font-semibold text-[12px] text-black">
+              <h4 className="font-['Outfit'] font-semibold text-[13.6px] text-black">
                 Social
               </h4>
               <div className="flex items-center justify-center gap-2">
@@ -178,7 +178,7 @@ export default function Footer() {
                   className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
                   aria-label="WhatsApp"
                 >
-                  <img src="/footer-whatsapp.svg" alt="WhatsApp" className="size-6 object-contain" />
+                  <img src="/footer-whatsapp.svg" alt="WhatsApp" className="size-[26.4px] object-contain" />
                 </a>
                 <a
                   href="https://facebook.com"
@@ -187,7 +187,7 @@ export default function Footer() {
                   className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
                   aria-label="Facebook"
                 >
-                  <img src="/footer-facebook.svg" alt="Facebook" className="size-6 object-contain" />
+                  <img src="/footer-facebook.svg" alt="Facebook" className="size-[26.4px] object-contain" />
                 </a>
                 <a
                   href="https://youtube.com"
@@ -196,7 +196,7 @@ export default function Footer() {
                   className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
                   aria-label="YouTube"
                 >
-                  <img src="/footer-youtube.svg" alt="YouTube" className="size-6 object-contain" />
+                  <img src="/footer-youtube.svg" alt="YouTube" className="size-[26.4px] object-contain" />
                 </a>
                 <a
                   href="https://linkedin.com"
@@ -205,7 +205,7 @@ export default function Footer() {
                   className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
                   aria-label="LinkedIn"
                 >
-                  <img src="/footer-linkedin.svg" alt="LinkedIn" className="size-6 object-contain" />
+                  <img src="/footer-linkedin.svg" alt="LinkedIn" className="size-[26.4px] object-contain" />
                 </a>
                 <a
                   href="https://instagram.com"
@@ -214,7 +214,7 @@ export default function Footer() {
                   className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
                   aria-label="Instagram"
                 >
-                  <img src="/footer-instagram.svg" alt="Instagram" className="size-6 object-contain" />
+                  <img src="/footer-instagram.svg" alt="Instagram" className="size-[26.4px] object-contain" />
                 </a>
               </div>
             </div>
@@ -226,7 +226,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="text-center mt-[36px]">
-          <p className="font-['Inter'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
+          <p className="font-['Inter'] font-normal text-[13.6px] text-[#475569]">
             Copyright &copy; 2026 <span className="font-semibold text-[#1e1e1e]">AI KNOTS</span>. All Rights Reserved.
           </p>
         </div>
