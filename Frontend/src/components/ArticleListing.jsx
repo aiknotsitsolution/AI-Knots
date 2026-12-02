@@ -53,7 +53,7 @@ export default function ArticleListing({ categories, posts }) {
                   key={post.id}
                   className="figma-gradient-card !min-h-0 flex flex-col"
                 >
-                  <div className="w-full aspect-[1.75] rounded-[14px] overflow-hidden bg-slate-200">
+                  <div className="w-full aspect-[1.75] rounded-[11.2px] overflow-hidden bg-slate-200">
                     <img
                       src={post.image}
                       alt={post.title}
@@ -63,30 +63,30 @@ export default function ArticleListing({ categories, posts }) {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 mt-3 mb-2">
-                    <span className="bg-[#c9e1de] text-[#0b4f4a] px-4 py-1 rounded-lg text-[11px] font-bold font-['Inter']">
+                    <span className="bg-[#c9e1de] text-[#0b4f4a] px-4 py-1 rounded-lg text-[12px] font-bold font-['Inter']">
                       {post.category}
                     </span>
                     <span className="flex items-center gap-1 text-sm text-[#404040]">
-                      <Eye size={17} aria-hidden="true" />
+                      <Eye size={12} aria-hidden="true" />
                       {post.views}
                     </span>
                   </div>
 
-                  <h2 className="font-['Manrope'] font-bold text-lg md:text-[19px] text-black mb-2">
+                  <h2 className="font-['Manrope'] font-bold text-lg md:text-[15.2px] text-black mb-2">
                     {post.title}
                   </h2>
                   <p className="flex items-center gap-2 font-['Inter'] text-sm text-[#64748b] mb-2">
-                    <CalendarDays size={16} aria-hidden="true" />
+                    <CalendarDays size={12} aria-hidden="true" />
                     {post.date}
                   </p>
-                  <p className="font-['Inter'] text-[13.5px] text-[#404040] leading-[1.6] mb-3">
+                  <p className="font-['Inter'] text-[12px] text-[#404040] leading-[1.6] mb-3">
                     {post.description}
                   </p>
 
                   <div className="flex items-center gap-2 mt-auto">
                     <Link
                       to={`/blog/${post.id}`}
-                      className="flex-1 bg-[#0b4f4a] text-white rounded-[14px] py-3 text-center text-sm font-semibold hover:bg-[#083c38] transition-colors"
+                      className="flex-1 bg-[#0b4f4a] text-white rounded-[11.2px] py-3 text-center text-sm font-semibold hover:bg-[#083c38] transition-colors"
                     >
                       Read More
                     </Link>
@@ -95,20 +95,20 @@ export default function ArticleListing({ categories, posts }) {
                       onClick={() => toggleLike(post.id)}
                       aria-label={liked ? "Unlike article" : "Like article"}
                       aria-pressed={liked}
-                      className={`w-12 h-12 flex items-center justify-center rounded-[14px] transition-colors ${
+                      className={`w-12 h-12 flex items-center justify-center rounded-[11.2px] transition-colors ${
                         liked
                           ? "bg-[#0b4f4a] text-white"
                           : "bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf]"
                       }`}
                     >
-                      <Heart size={22} fill={liked ? "currentColor" : "none"} />
+                      <Heart size={17.5} fill={liked ? "currentColor" : "none"} />
                     </button>
                     <Link
                       to={`/blog/${post.id}#comments`}
                       aria-label="View comments"
-                      className="w-12 h-12 flex items-center justify-center rounded-[14px] bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf] transition-colors"
+                      className="w-12 h-12 flex items-center justify-center rounded-[11.2px] bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf] transition-colors"
                     >
-                      <MessageCircle size={22} aria-hidden="true" />
+                      <MessageCircle size={17.5} aria-hidden="true" />
                     </Link>
                   </div>
                 </article>

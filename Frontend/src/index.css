@@ -1,9 +1,54 @@
 @import "tailwindcss";
 
+@theme {
+  --spacing: 0.2rem;
+
+  --breakpoint-sm: 32rem;
+  --breakpoint-md: 38.4rem;
+  --breakpoint-lg: 51.2rem;
+  --breakpoint-xl: 64rem;
+  --breakpoint-2xl: 76.8rem;
+
+  --container-3xs: 12.8rem;
+  --container-2xs: 14.4rem;
+  --container-xs: 16rem;
+  --container-sm: 19.2rem;
+  --container-md: 22.4rem;
+  --container-lg: 25.6rem;
+  --container-xl: 28.8rem;
+  --container-2xl: 33.6rem;
+  --container-3xl: 38.4rem;
+  --container-4xl: 44.8rem;
+  --container-5xl: 51.2rem;
+  --container-6xl: 57.6rem;
+  --container-7xl: 64rem;
+
+  --text-xs: 0.65rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8rem;
+  --text-lg: 0.9rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.2rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.8rem;
+  --text-5xl: 2.4rem;
+  --text-6xl: 3rem;
+  --text-7xl: 3.6rem;
+  --text-8xl: 4.8rem;
+  --text-9xl: 6.4rem;
+
+  --radius-xs: 0.1rem;
+  --radius-sm: 0.2rem;
+  --radius-md: 0.3rem;
+  --radius-lg: 0.4rem;
+  --radius-xl: 0.6rem;
+  --radius-2xl: 0.8rem;
+  --radius-3xl: 1.2rem;
+  --radius-4xl: 1.6rem;
+}
+
 /* ============================================================
    1. ROTATING HERO TEXT ANIMATION
-   - Incoming phrase slides up from below
-   - Outgoing phrase slides up and disappears
    ============================================================ */
 
 @keyframes slideInUp {
@@ -47,181 +92,79 @@
 }
 
 
-
 /* ============================================================
-   ANIMATED GRADIENT BORDER ANGLE
-   ============================================================ */
-
-@property --card-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 90deg;
-}
-
-
-
-/* ============================================================
-   ANIMATED FIGMA GRADIENT BORDER CARDS
-   - Normal: Dark strokes on left and right
-   - Hover: Gradient rotates 180 degrees
-   - Animated transition from horizontal to vertical
-   ============================================================ */
-
-.figma-gradient-card {
-  --card-angle: 90deg;
-
-  position: relative;
-  width: 100%;
-  min-height: 165px;
-
-  padding: var(--card-padding);
-
-  border-radius: var(--card-radius);
-  border: 2px solid transparent;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--card-fill-start, #ffffff),
-      var(--card-fill-end, #f8f8f8)
-    ) padding-box,
-
-    conic-gradient(
-      from var(--card-angle),
-
-      rgba(64, 64, 64, 0.35) 0%,
-      rgba(64, 64, 64, 0.20) 9%,
-      rgba(255, 255, 255, 0.8) 17%,
-      rgba(255, 255, 255, 0.8) 30%,
-      rgba(255, 255, 255, 0) 34%,
-      rgba(255, 255, 255, 0) 44%,
-      rgba(64, 64, 64, 0.25) 52%,
-      rgba(205, 205, 205, 0.5) 56%,
-      rgba(205, 205, 205, 0.5) 60%,
-      rgba(255, 255, 255, 0) 64%,
-      rgba(255, 255, 255, 0) 82%,
-      rgba(255, 255, 255, 0) 91%,
-      rgba(64, 64, 64, 0.35) 100%
-    ) border-box;
-
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.055);
-
-  transition:
-    --card-angle 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease,
-    transform 0.35s ease;
-}
-
-/* ============================================================
-   HOVER - ROTATING BORDER
-   ============================================================ */
-
-@media (hover: hover) and (pointer: fine) {
-  .figma-gradient-card:hover {
-    --card-angle: 270deg;
-
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
-
-    transform: translateY(-3px);
-  }
-}
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
-
-@media (prefers-reduced-motion: reduce) {
-  .figma-gradient-card {
-    transition: none !important;
-  }
-
-  .figma-gradient-card:hover {
-    --card-angle: 90deg;
-    transform: none !important;
-  }
-}
-
-
-/* ============================================================
-   3. PROCESS CARD DIMENSIONS
-   ============================================================ */
-
-.process-card {
-  --card-fill-start: #e9eaea;
-  --card-fill-end: #e9eaea;
-
-  width: 100%;
-  height: auto;
-  min-height: clamp(190px, 12.75vw, 220px);
-
-  border-radius: var(--card-radius);
-  padding: clamp(1.5rem, 2.4vw, 2.625rem) clamp(1.25rem, 2.3vw, 2.5rem);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  text-align: center;
-}
-
-
-/* ============================================================
-   4. RESPONSIVE PROCESS CARDS
-   ============================================================ */
-
-/* Tablet */
-@media (max-width: 1023px) {
-  .process-card {
-    height: auto;
-    min-height: 220px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 639px) {
-  .process-card {
-    height: auto;
-    min-height: 190px;
-  }
-}
-
-
-/* ============================================================
-   6. ROOT VARIABLES
+   2. ROOT VARIABLES - RESPONSIVE DESIGN SYSTEM
+   Optimized for 100% browser zoom
    ============================================================ */
 
 :root {
+  /* Brand colors */
   --color-primary: #0b4f4a;
   --color-primary-light: rgba(15, 118, 110, 0.2);
 
+  /* Fonts */
   --font-manrope: 'Manrope', sans-serif;
   --font-poppins: 'Poppins', sans-serif;
   --font-outfit: 'Outfit', sans-serif;
   --font-inter: 'Inter', sans-serif;
 
-  --font-page-title: clamp(2rem, calc(1.35rem + 2.45vw), 3rem);
-  --font-section-title: clamp(1.75rem, calc(1.25rem + 1.8vw), 2.75rem);
-  --font-card-title: clamp(1.125rem, calc(1rem + 0.45vw), 1.5rem);
-  --font-lead: clamp(1.125rem, calc(1rem + 0.7vw), 1.5rem);
-  --font-body: clamp(1rem, calc(0.95rem + 0.25vw), 1.125rem);
+  /* Responsive typography */
+  --font-page-title: clamp(1.48rem, 2.6vw, 2.12rem);
+  --font-section-title: clamp(1.24rem, 2.1vw, 1.8rem);
+  --font-card-title: clamp(0.84rem, 1.2vw, 1.08rem);
+  --font-lead: clamp(0.84rem, 1.15vw, 1.04rem);
+  --font-body: clamp(0.75rem, 0.95vw, 0.8rem);
 
-  --container-wide: 98rem;
-  --page-gutter: clamp(1rem, 4vw, 5rem);
-  --card-radius: 1.5rem;
-  --card-padding: clamp(1rem, calc(0.875rem + 0.55vw), 1.5rem);
-  --card-padding-large: clamp(1.5rem, calc(1rem + 1.3vw), 2rem);
+  /* Layout */
+  --container-wide: 72rem;
+  --page-gutter: clamp(0.8rem, 3vw, 2.8rem);
+
+  /* Cards */
+  --card-radius: 1rem;
+  --card-padding: clamp(0.7rem, 1.4vw, 1rem);
+  --card-padding-large: clamp(0.9rem, 1.8vw, 1.32rem);
+
+  /* Section spacing */
+  --section-spacing: clamp(2.4rem, 5vw, 4rem);
+  --element-spacing: clamp(0.8rem, 1.8vw, 1.2rem);
 }
+
+/* ============================================================
+   3. GLOBAL HTML
+   ============================================================ */
 
 html {
-  font-size: clamp(14px, calc(12px + 0.28vw), 16px);
+  font-size: 100%;
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
-/* Shared fluid type and layout tokens */
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+
+  font-family: var(--font-manrope);
+  font-size: var(--font-body);
+  line-height: 1.6;
+
+  color: #1e293b;
+  background-color: #ffffff;
+
+  overflow-x: hidden;
+}
+
+/* Shared container */
+
 .site-container {
-  width: min(calc(100% - (2 * var(--page-gutter))), var(--container-wide));
+  width: min(calc(100% - (2 * var(--page-gutter))),
+      var(--container-wide));
   margin-inline: auto;
 }
+
+/* ============================================================
+   4. SHARED CARD UTILITIES
+   ============================================================ */
 
 .site-card {
   border-radius: var(--card-radius);
@@ -232,31 +175,37 @@ html {
   padding: var(--card-padding-large);
 }
 
+/* ============================================================
+   5. RESPONSIVE TYPOGRAPHY
+   ============================================================ */
+
 h1 {
   font-size: var(--font-page-title);
-  line-height: 1.1;
+  line-height: 1.15;
+  font-weight: 700;
 }
 
 .type-section-title {
   font-size: var(--font-section-title);
-  line-height: 1.15;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 h3 {
   font-size: var(--font-card-title);
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .figma-gradient-card h2 {
   font-size: var(--font-card-title);
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .type-lead,
-h1 + p,
-.type-section-title + p {
+h1+p,
+.type-section-title+p {
   font-size: var(--font-lead);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .hero-word-enter,
@@ -264,147 +213,57 @@ h1 + p,
   font-size: inherit;
 }
 
-
 /* ============================================================
-   7. GLOBAL BODY STYLING
-   ============================================================ */
-
-body {
-  font-family: var(--font-manrope);
-  font-size: var(--font-body);
-  color: #1e293b;
-  background-color: #ffffff;
-  overflow-x: hidden;
-}
-
-
-/* ============================================================
-   8. FONT UTILITY CLASSES
+   6. FONT UTILITY CLASSES
    ============================================================ */
 
 .font-manrope {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
 }
 
 .font-poppins {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
 }
 
 .font-outfit {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit);
 }
 
 .font-inter {
-  font-family: 'Inter', sans-serif;
-}
-
-
-/* ============================================================
-   9. ACCESSIBILITY - REDUCED MOTION
-   ============================================================ */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .hero-word-enter,
-  .hero-word-exit {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .figma-gradient-card {
-    transition: none !important;
-  }
-
-  .figma-gradient-card:hover {
-    transform: none !important;
-  }
+  font-family: var(--font-inter);
 }
 
 /* ============================================================
-   10. TESTIMONIAL CARDS - FIGMA CLIENT EXPERIENCES
+   7. ANIMATED GRADIENT BORDER ANGLE
    ============================================================ */
 
-.testimonial-figma-card {
-  --card-fill-start: #e9eaea;
-  --card-fill-end: #e9eaea;
-
-  min-height: 240px;
-  padding: var(--card-padding-large);
-  border-radius: var(--card-radius);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.055);
+@property --card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
 }
-
-.testimonial-avatar {
-  width: 92px;
-  height: 92px;
-  object-fit: cover;
-  border-radius: 9999px;
-}
-
-.automation-figma-card {
-  --card-fill-start: #e9eaea;
-  --card-fill-end: #e9eaea;
-}
-
-/* Stroke cards for KEY BENEFITS / WHY CHOOSE / INDUSTRY VERTICALS */
-.section-stroke-card {
-  --card-fill-start: #e9eaea;
-  --card-fill-end: #e9eaea;
-
-  border-radius: var(--card-radius);
-  padding: var(--card-padding-large);
-}
-
-.why-choose-stroke-card {
-  min-height: 250px;
-  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.05);
-}
-
-.industry-stroke-card {
-  min-height: 300px;
-  box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.06);
-}
-
-.benefits-stroke-card {
-  min-height: 280px;
-  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
-}
-
-
 
 /* ============================================================
-   BLOG CATEGORY - SAME FIGMA GRADIENT BORDER
-   Reuses the exact gradient pattern from .figma-gradient-card
+   8. FIGMA GRADIENT BORDER CARDS
    ============================================================ */
 
-.blog-filter-pill {
+.figma-gradient-card {
   --card-angle: 90deg;
-  --pill-fill-start: #ffffff;
-  --pill-fill-end: #ffffff;
 
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
+  width: 100%;
+  min-height: 124px;
 
-  width: auto;
-  min-height: unset;
-  padding: 8px 19px;
-
-  border-radius: 9999px;
-  border: 2px solid transparent;
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  border: 1.6px solid transparent;
 
   background:
-    linear-gradient(
-      135deg,
-      var(--pill-fill-start),
-      var(--pill-fill-end)
-    ) padding-box,
+    linear-gradient(135deg,
+      var(--card-fill-start, #ffffff),
+      var(--card-fill-end, #f8f8f8)) padding-box,
 
-    conic-gradient(
-      from var(--card-angle),
+    conic-gradient(from var(--card-angle),
 
       rgba(64, 64, 64, 0.35) 0%,
       rgba(64, 64, 64, 0.20) 9%,
@@ -418,8 +277,149 @@ body {
       rgba(255, 255, 255, 0) 64%,
       rgba(255, 255, 255, 0) 82%,
       rgba(255, 255, 255, 0) 91%,
-      rgba(64, 64, 64, 0.35) 100%
-    ) border-box;
+      rgba(64, 64, 64, 0.35) 100%) border-box;
+
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.055);
+
+  transition:
+    --card-angle 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Hover animation */
+
+@media (hover: hover) and (pointer: fine) {
+  .figma-gradient-card:hover {
+    --card-angle: 270deg;
+
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.11);
+    transform: translateY(-2.4px);
+  }
+}
+
+/* ============================================================
+   9. PROCESS CARDS
+   ============================================================ */
+
+.process-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+
+  width: 100%;
+  height: auto;
+  min-height: clamp(136px, 10.4vw, 164px);
+
+  border-radius: var(--card-radius);
+
+  padding: clamp(0.9rem, 1.6vw, 1.6rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+/* ============================================================
+   10. TESTIMONIAL CARDS
+   ============================================================ */
+
+.testimonial-figma-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+
+  min-height: 168px;
+  padding: var(--card-padding-large);
+  border-radius: var(--card-radius);
+
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.055);
+}
+
+.testimonial-avatar {
+  width: clamp(51.2px, 6vw, 65.6px);
+  height: clamp(51.2px, 6vw, 65.6px);
+
+  object-fit: cover;
+  border-radius: 9999px;
+}
+
+.automation-figma-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+}
+
+/* ============================================================
+   11. STROKE CARDS
+   ============================================================ */
+
+.section-stroke-card {
+  --card-fill-start: #e9eaea;
+  --card-fill-end: #e9eaea;
+
+  border-radius: var(--card-radius);
+  padding: var(--card-padding-large);
+}
+
+.why-choose-stroke-card {
+  min-height: 176px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+}
+
+.industry-stroke-card {
+  min-height: 208px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.benefits-stroke-card {
+  min-height: 188px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* ============================================================
+   12. BLOG CATEGORY FILTER PILLS
+   ============================================================ */
+
+.blog-filter-pill {
+  --card-angle: 90deg;
+  --pill-fill-start: #ffffff;
+  --pill-fill-end: #ffffff;
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+  width: auto;
+  min-height: unset;
+
+  padding: 5.6px 12.8px;
+
+  border-radius: 9999px;
+  border: 1.6px solid transparent;
+
+  background:
+    linear-gradient(135deg,
+      var(--pill-fill-start),
+      var(--pill-fill-end)) padding-box,
+
+    conic-gradient(from var(--card-angle),
+
+      rgba(64, 64, 64, 0.35) 0%,
+      rgba(64, 64, 64, 0.20) 9%,
+      rgba(255, 255, 255, 0.8) 17%,
+      rgba(255, 255, 255, 0.8) 30%,
+      rgba(255, 255, 255, 0) 34%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(64, 64, 64, 0.25) 52%,
+      rgba(205, 205, 205, 0.5) 56%,
+      rgba(205, 205, 205, 0.5) 60%,
+      rgba(255, 255, 255, 0) 64%,
+      rgba(255, 255, 255, 0) 82%,
+      rgba(255, 255, 255, 0) 91%,
+      rgba(64, 64, 64, 0.35) 100%) border-box;
 
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.035);
 
@@ -428,13 +428,15 @@ body {
     box-shadow 0.35s ease;
 }
 
-/* Selected Category */
+/* Selected category */
+
 .blog-filter-pill.active {
   --pill-fill-start: #c9e1de;
   --pill-fill-end: #c9e1de;
 }
 
 /* Hover */
+
 @media (hover: hover) and (pointer: fine) {
   .blog-filter-pill:hover {
     --card-angle: 270deg;
@@ -442,9 +444,120 @@ body {
   }
 }
 
-/* Reduced Motion */
+/* ============================================================
+   13. TABLET RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 818.4px) {
+  :root {
+    --page-gutter: 1.2rem;
+    --section-spacing: 2.8rem;
+  }
+
+  .process-card {
+    min-height: 152px;
+  }
+
+  .industry-stroke-card,
+  .benefits-stroke-card,
+  .why-choose-stroke-card {
+    min-height: auto;
+  }
+
+  .figma-gradient-card {
+    min-height: 116px;
+  }
+}
+
+/* ============================================================
+   14. MOBILE RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 511.2px) {
+  :root {
+    --page-gutter: 0.8rem;
+    --card-radius: 0.8rem;
+    --section-spacing: 2rem;
+
+    --font-page-title: clamp(1.4rem, 7vw, 1.68rem);
+    --font-section-title: clamp(1.12rem, 5.5vw, 1.4rem);
+    --font-card-title: 0.84rem;
+    --font-lead: 0.8rem;
+    --font-body: 0.75rem;
+  }
+
+  .process-card {
+    min-height: 136px;
+    padding: 1rem;
+  }
+
+  .testimonial-figma-card {
+    min-height: auto;
+  }
+
+  .testimonial-avatar {
+    width: 51.2px;
+    height: 51.2px;
+  }
+
+  .figma-gradient-card {
+    min-height: auto;
+  }
+
+  .industry-stroke-card,
+  .benefits-stroke-card,
+  .why-choose-stroke-card {
+    min-height: auto;
+  }
+
+  .blog-filter-pill {
+    padding: 5.6px 11.2px;
+  }
+}
+
+/* ============================================================
+   15. SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 304px) {
+  :root {
+    --page-gutter: 0.7rem;
+    --font-page-title: 1.32rem;
+    --font-section-title: 1.08rem;
+  }
+
+  .process-card {
+    padding: 0.8rem;
+  }
+
+  .blog-filter-pill {
+    padding: 4.8px 9.6px;
+  }
+}
+
+/* ============================================================
+   16. ACCESSIBILITY - REDUCED MOTION
+   ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-word-enter,
+  .hero-word-exit {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .figma-gradient-card,
   .blog-filter-pill {
     transition: none !important;
+  }
+
+  .figma-gradient-card:hover {
+    --card-angle: 90deg;
+    transform: none !important;
   }
 }

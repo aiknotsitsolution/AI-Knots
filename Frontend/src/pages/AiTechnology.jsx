@@ -48,13 +48,13 @@ export default function AiTechnology() {
       <section className="w-full pt-12 md:pt-14 pb-7">
         <div className="site-container flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
-            <Sparkles size={14} aria-hidden="true" />
+            <Sparkles size={12} aria-hidden="true" />
             <span>ARTIFICIAL INTELLIGENCE</span>
           </div>
           <h1 className="font-['Manrope'] font-bold text-black mb-4">
             AI Technology
           </h1>
-          <p className="font-['Inter'] text-base md:text-[17px] text-[#475569] max-w-[850px] leading-relaxed">
+          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[680px] leading-relaxed">
             Explore the latest ideas and developments in artificial intelligence,
             data, and smart technology.
           </p>

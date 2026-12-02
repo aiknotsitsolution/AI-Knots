@@ -42,10 +42,10 @@ export default function Services()
 
       {/* PAGE HEADING */}
       <section className="w-full pt-12 md:pt-14 pb-7 md:pb-8">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
+        <div className="max-w-[960px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
 
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
-            <ShieldCheck size={14} />
+            <ShieldCheck size={12} />
             <span>OUR EXPERTISE</span>
           </div>
 
@@ -53,7 +53,7 @@ export default function Services()
             Our Services
           </h1>
 
-          <p className="font-['Inter'] text-base md:text-[17px] text-[#475569] max-w-[750px] leading-relaxed">
+          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[600px] leading-relaxed">
             We bring together technical expertise and creative thinking to deliver solutions that address business challenges and create new opportunities.
           </p>
 
@@ -62,7 +62,7 @@ export default function Services()
 
       {/* SERVICES GRID */}
       <section className="w-full pb-16 md:pb-20">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[960px] mx-auto px-5 sm:px-8">
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
@@ -81,7 +81,7 @@ export default function Services()
                 >
 
                   {/* SERVICE IMAGE */}
-                  <div className="w-full aspect-[2.07] rounded-[14px] overflow-hidden bg-slate-200">
+                  <div className="w-full aspect-[2.07] rounded-[11.2px] overflow-hidden bg-slate-200">
                     <img
                       src={service.image}
                       alt={service.title}
@@ -91,12 +91,12 @@ export default function Services()
                   </div>
 
                   {/* SERVICE TITLE */}
-                  <h2 className="font-['Manrope'] font-bold text-[16px] md:text-[17px] text-black mt-2 mb-2">
+                  <h2 className="font-['Manrope'] font-bold text-[12px] md:text-[12px] text-black mt-2 mb-2">
                     {service.id}. {service.title}
                   </h2>
 
                   {/* SERVICE DESCRIPTION */}
-                  <p className="font-['Inter'] text-[13px] md:text-[13.5px] text-[#404040] leading-[1.5]">
+                  <p className="font-['Inter'] text-[12px] md:text-[12px] text-[#404040] leading-[1.5]">
                     {service.desc}
                   </p>
 

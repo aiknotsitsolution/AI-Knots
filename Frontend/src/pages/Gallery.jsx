@@ -1,55 +1,49 @@
 import React from "react";
-import { Image as ImageIcon } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { PageIntro } from "../components/PageSections";
+
+const moments = [
+  {
+    src: "/team/team-lounge.jpg",
+    alt: "A team member working in the office lounge",
+  },
+  {
+    src: "/team/team-brainstorm.png",
+    alt: "Colleagues collaborating around a table",
+  },
+  {
+    src: "/team/designer-working.jpg",
+    alt: "A designer working on a laptop",
+  },
+  {
+    src: "/team/design-session.jpg",
+    alt: "A creative design session in progress",
+  },
+];
 
 export default function Gallery() {
-  const images = [
-    { title: "Team Collaboration & Brainstorming", category: "Culture" },
-    { title: "AI Automation Deployment Center", category: "Technology" },
-    { title: "Client Strategy & Workshop Sessions", category: "Work" },
-    { title: "Modern Workspace & Engineering Hub", category: "Office" },
-    { title: "Celebrations & Team Milestones", category: "Events" },
-    { title: "Design Sprint & Ideation", category: "Innovation" },
-  ];
-
   return (
-    <div className="w-full bg-white flex flex-col items-center">
-      <section className="w-full py-16 md:py-24 bg-[#f8fafc] border-b border-slate-200 text-center">
-        <div className="max-w-[1568px] mx-auto px-4 sm:px-8 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-4 py-1.5 rounded-[11px] mb-4 font-['Inter'] font-bold text-sm tracking-wide">
-            <ImageIcon size={18} />
-            <span>LIFE AT AI KNOTS</span>
-          </div>
-          <h1 className="font-['Manrope'] font-bold text-black mb-4">
-            Gallery &amp; Team Moments
-          </h1>
-          <p className="font-['Inter'] font-normal text-lg md:text-[22px] text-[#475569] max-w-4xl leading-relaxed">
-            A glimpse into our vibrant office culture, engineering sessions, and the passionate team behind AI Knots.
-          </p>
-        </div>
-      </section>
+    <div className="w-full bg-white">
+      <PageIntro
+        eyebrow="OUR MOMENTS"
+        title="A Glimpse Into Life at AI Knots."
+        description="Explore the moments, experiences, and collaborations that bring our team, culture, and creativity to life."
+        Icon={ShieldCheck}
+      />
 
-      <section className="w-full py-20 max-w-[1568px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {images.map((img, i) => (
+      <section className="w-full py-12 md:py-16">
+        <div className="site-container grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8">
+          {moments.map((moment) => (
             <div
-              key={img.title}
-              className="bg-slate-50 border border-slate-200 rounded-[24px] overflow-hidden shadow-sm hover:shadow-md transition-all group"
+              key={moment.src}
+              className="overflow-hidden rounded-[19.2px] bg-white p-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
             >
-              <div className="h-64 bg-slate-200 overflow-hidden relative flex items-center justify-center">
-                <img
-                  src="/who-we-are.png"
-                  alt={img.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-bold text-[#0b4f4a] uppercase tracking-wider block mb-1">
-                  {img.category}
-                </span>
-                <h3 className="font-['Manrope'] font-bold text-lg text-black">
-                  {img.title}
-                </h3>
-              </div>
+              <img
+                src={moment.src}
+                alt={moment.alt}
+                className="aspect-[4/3] w-full rounded-[14.4px] object-cover"
+                loading="lazy"
+              />
             </div>
           ))}
         </div>

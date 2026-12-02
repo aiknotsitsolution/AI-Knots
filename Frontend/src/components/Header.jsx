@@ -27,6 +27,8 @@ export default function Header() {
     { name: "Blog", path: "/blog" },
     { name: "Ai Technology", path: "/ai-technology" },
     { name: "Tech News", path: "/tech-news" },
+    { name: "Careers", path: "/careers" },
+    { name: "Gallery", path: "/gallery" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -40,7 +42,7 @@ export default function Header() {
     <header className="w-full sticky top-0 z-50 bg-white">
       {/* Top Banner Bar - Exact Figma: bg-[rgba(15,118,110,0.2)] */}
       <div className="w-full bg-[rgba(15,118,110,0.2)] px-6 sm:px-12 lg:px-20 py-3">
-        <div className="max-w-[1728px] mx-auto flex items-center justify-between">
+        <div className="max-w-[1382.4px] mx-auto flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <img
@@ -54,7 +56,7 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center justify-center bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-medium text-[18px] lg:text-[20px] px-10 py-3 rounded-[22px] shadow-sm transition-all"
+              className="hidden sm:inline-flex items-center justify-center bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-medium text-[12px] lg:text-[16px] px-10 py-3 rounded-[17.6px] shadow-sm transition-all"
             >
               Contact Us
             </Link>
@@ -64,7 +66,7 @@ export default function Header() {
               className="xl:hidden p-2 rounded-xl text-[#0b4f4a] hover:bg-white/40 focus:outline-none"
               aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              {mobileMenuOpen ? <X size={22.5} /> : <Menu size={22.5} />}
             </button>
           </div>
         </div>
@@ -72,7 +74,7 @@ export default function Header() {
 
       {/* Navigation Bar - Exact Figma: Text-[#0b4f4a], Active=Black, Font=22px Manrope Bold */}
       <div className="w-full bg-white border-y border-[rgba(0,0,0,0.15)] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]">
-        <div className="max-w-[1728px] mx-auto px-6 sm:px-12 lg:px-20">
+        <div className="max-w-[1382.4px] mx-auto px-6 sm:px-12 lg:px-20">
           <nav className="hidden xl:flex items-center justify-center gap-10 xl:gap-14 py-3">
             {navLinks.map((item) => {
               const active = isActive(item.path);
@@ -87,15 +89,15 @@ export default function Header() {
                   >
                     <Link
                       to={item.path}
-                      className={`flex items-center gap-1.5 font-['Manrope'] font-bold text-[18px] xl:text-[22px] transition-colors py-1 ${
+                      className={`flex items-center gap-1.5 font-['Manrope'] font-bold text-[12px] xl:text-[17.6px] transition-colors py-1 ${
                         active
-                          ? "text-black border-b-2 border-[#0b4f4a]"
+                          ? "text-black border-b-[1.6px] border-[#0b4f4a]"
                           : "text-[#0b4f4a] hover:text-black"
                       }`}
                     >
                       <span>{item.name}</span>
                       <ChevronDown
-                        size={18}
+                        size={12}
                         className={`transition-transform duration-200 ${
                           servicesDropdown ? "rotate-180" : ""
                         }`}
@@ -123,9 +125,9 @@ export default function Header() {
                 <Link
                   key={item.name}
                   to={item.path}
-                  className={`font-['Manrope'] font-bold text-[18px] xl:text-[22px] transition-colors py-1 ${
+                  className={`font-['Manrope'] font-bold text-[12px] xl:text-[17.6px] transition-colors py-1 ${
                     active
-                      ? "text-black border-b-2 border-[#0b4f4a]"
+                      ? "text-black border-b-[1.6px] border-[#0b4f4a]"
                       : "text-[#0b4f4a] hover:text-black"
                   }`}
                 >

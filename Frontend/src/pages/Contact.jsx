@@ -40,15 +40,15 @@ export default function Contact() {
     <div className="w-full bg-white flex flex-col items-center">
       {/* Banner Header */}
       <section className="w-full py-16 md:py-20 bg-[#f8fafc] border-b border-slate-200 text-center">
-        <div className="max-w-[1568px] mx-auto px-4 sm:px-8 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-4 py-1.5 rounded-[11px] mb-4 font-['Inter'] font-bold text-sm tracking-wide">
-            <ShieldCheck size={18} />
+        <div className="max-w-[1254.4px] mx-auto px-4 sm:px-8 flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-4 py-1.5 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-sm tracking-wide">
+            <ShieldCheck size={12} />
             <span>GET IN TOUCH</span>
           </div>
           <h1 className="font-['Manrope'] font-bold text-black mb-4">
             Let&apos;s Connect and Create Something Meaningful.
           </h1>
-          <p className="font-['Inter'] font-normal text-lg md:text-[22px] text-[#475569] max-w-4xl leading-relaxed">
+          <p className="font-['Inter'] font-normal text-lg md:text-[17.6px] text-[#475569] max-w-4xl leading-relaxed">
             Have a project in mind or looking for the right technology partner?
             Let&apos;s connect and explore how we can turn your ideas into practical digital solutions.
           </p>
@@ -56,7 +56,7 @@ export default function Contact() {
       </section>
 
       {/* Main Form & Map / Office Info Section */}
-      <section className="w-full py-16 md:py-24 max-w-[1568px] mx-auto px-4 sm:px-8">
+      <section className="w-full py-16 md:py-24 max-w-[1254.4px] mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Contact Form (Exact Figma fields: Name, Email, Phone, Profession, Query, Submit) */}
           <div className="site-card site-card--large lg:col-span-7 bg-white border border-slate-200 shadow-sm">
@@ -69,7 +69,7 @@ export default function Contact() {
 
             {submitted ? (
               <div className="p-8 bg-teal-50 border border-teal-200 rounded-2xl text-center flex flex-col items-center gap-3">
-                <CheckCircle2 size={48} className="text-[#0b4f4a]" />
+                <CheckCircle2 size={37.5} className="text-[#0b4f4a]" />
                 <h3 className="font-['Manrope'] font-bold text-2xl text-[#0b4f4a]">
                   Thank You!
                 </h3>
@@ -219,14 +219,14 @@ export default function Contact() {
                   className="w-full inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl py-4 rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5 mt-2"
                 >
                     <span>Start a Conversation</span>
-                  <Send size={20} />
+                  <Send size={16.2} />
                 </button>
               </form>
             )}
           </div>
 
           {/* Interactive Google Map / Office Showcase */}
-          <div className="lg:col-span-5 rounded-[28px] overflow-hidden border border-slate-200 shadow-sm h-[400px] lg:h-auto min-h-[420px] relative bg-slate-100">
+          <div className="lg:col-span-5 rounded-[22.4px] overflow-hidden border border-slate-200 shadow-sm h-[320px] lg:h-auto min-h-[336px] relative bg-slate-100">
             <iframe
               title="AI KNOTS Bhopal Office Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.1923485741517!2d77.43285747510103!3d23.236109979024256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c42674e5025a1%3A0x6b09f7a75044458b!2sZone-II%2C%20Maharana%20Pratap%20Nagar%2C%20Bhopal%2C%20Madhya%20Pradesh%20462011!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
@@ -245,7 +245,7 @@ export default function Contact() {
           {/* Card 1: Office Address */}
           <div className="site-card bg-white border border-slate-200 shadow-sm flex flex-col items-center text-center">
             <div className="p-4 bg-teal-50 rounded-2xl text-[#0b4f4a] mb-5">
-              <MapPin size={36} />
+              <MapPin size={28.8} />
             </div>
             <h3 className="font-['Manrope'] font-bold text-2xl text-black mb-3">
               Office Address
@@ -258,7 +258,7 @@ export default function Contact() {
           {/* Card 2: Working Hours */}
           <div className="site-card bg-white border border-slate-200 shadow-sm flex flex-col items-center text-center">
             <div className="p-4 bg-teal-50 rounded-2xl text-[#0b4f4a] mb-5">
-              <Clock size={36} />
+              <Clock size={28.8} />
             </div>
             <h3 className="font-['Manrope'] font-bold text-2xl text-black mb-3">
               Working Hours
@@ -272,7 +272,7 @@ export default function Contact() {
           {/* Card 3: Phone & Email */}
           <div className="site-card bg-white border border-slate-200 shadow-sm flex flex-col items-center text-center">
             <div className="p-4 bg-teal-50 rounded-2xl text-[#0b4f4a] mb-5">
-              <Phone size={36} />
+              <Phone size={28.8} />
             </div>
             <h3 className="font-['Manrope'] font-bold text-2xl text-black mb-3">
               Get In Touch

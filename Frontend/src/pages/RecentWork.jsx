@@ -23,8 +23,8 @@ export default function RecentWork() {
           {/* Heading */}
           <div className="flex flex-col items-center text-center mb-9 md:mb-10">
 
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>OUR LATEST PROJECTS</span>
             </div>
 
@@ -71,10 +71,10 @@ export default function RecentWork() {
                   onClick={(e) => {
                     if (!project.liveUrl) e.preventDefault();
                   }}
-                  className="inline-flex items-center justify-center gap-2 mt-3 text-[13px] md:text-sm font-['Inter'] font-medium text-black hover:text-[#0b4f4a] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 mt-3 text-[12px] md:text-sm font-['Inter'] font-medium text-black hover:text-[#0b4f4a] transition-colors"
                 >
                   <span>View Live Project</span>
-                  <ExternalLink size={13} className="text-[#0b4f4a]" />
+                  <ExternalLink size={12} className="text-[#0b4f4a]" />
                 </a>
 
               </div>
@@ -85,10 +85,10 @@ export default function RecentWork() {
           <div className="flex justify-center mt-9 md:mt-10">
             <a
               href="#projects"
-              className="inline-flex items-center gap-3  bg-[#0b4f4a] text-white hover: font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[22px] shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-3  bg-[#0b4f4a] text-white hover: font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[17.6px] shadow-lg transition-all transform hover:-translate-y-0.5"
             >
               <span>View all Project</span>
-              <ArrowRight size={20} />
+              <ArrowRight size={16.2} />
             </a>
           </div>
 
@@ -100,8 +100,8 @@ export default function RecentWork() {
         <div className="site-container flex flex-col items-center text-center">
 
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-            <ShieldCheck size={20} />
+          <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+            <ShieldCheck size={16.2} />
             <span>LET'S BUILD SOMETHING MEANINGFUL</span>
           </div>
 
@@ -118,10 +118,10 @@ export default function RecentWork() {
           {/* CTA Button */}
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3  bg-[#0b4f4a] text-white hover: font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[22px] shadow-lg transition-all transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3  bg-[#0b4f4a] text-white hover: font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[17.6px] shadow-lg transition-all transform hover:-translate-y-0.5"
           >
             <span>Start a Conversation</span>
-            <ArrowRight size={19} />
+            <ArrowRight size={12} />
           </Link>
 
         </div>

@@ -271,10 +271,10 @@ export default function Blog()
       {/* FEATURED ARTICLE HEADER */}
       <section className="w-full pt-12 md:pt-14 pb-7">
 
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
 
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
-            <ShieldCheck size={14} />
+            <ShieldCheck size={12} />
             <span>EDITOR'S PICK</span>
           </div>
 
@@ -282,7 +282,7 @@ export default function Blog()
             Featured Article
           </h1>
 
-          <p className="font-['Inter'] text-base md:text-[17px] text-[#475569] max-w-[850px] leading-relaxed">
+          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[680px] leading-relaxed">
             We bring together technical expertise and creative thinking to deliver solutions that address business challenges and create new opportunities.
           </p>
 
@@ -292,7 +292,7 @@ export default function Blog()
       {/* CATEGORY FILTERS */}
       <section className="w-full pb-5">
 
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
 
           <div className="flex flex-wrap justify-center gap-3 md:gap-5">
 
@@ -315,7 +315,7 @@ export default function Blog()
       {/* BLOG CARDS */}
       <section className="w-full pb-8 md:pb-12">
 
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
@@ -327,7 +327,7 @@ export default function Blog()
               >
 
                 {/* BLOG IMAGE */}
-                <div className="w-full aspect-[1.75] rounded-[14px] overflow-hidden bg-slate-200">
+                <div className="w-full aspect-[1.75] rounded-[11.2px] overflow-hidden bg-slate-200">
 
                   <img
                     src={post.image}
@@ -341,19 +341,19 @@ export default function Blog()
                 {/* CATEGORY AND VIEWS */}
                 <div className="flex items-center justify-between gap-2 mt-3 mb-2">
 
-                  <span className="bg-[#c9e1de] text-[#0b4f4a] px-4 py-1 rounded-lg text-[11px] font-bold font-['Inter']">
+                  <span className="bg-[#c9e1de] text-[#0b4f4a] px-4 py-1 rounded-lg text-[12px] font-bold font-['Inter']">
                     {post.category}
                   </span>
 
                   <span className="flex items-center gap-1 text-sm text-[#404040]">
-                    <Eye size={17} className="text-[#404040]" />
+                    <Eye size={12} className="text-[#404040]" />
                     {post.views}
                   </span>
 
                 </div>
 
                 {/* TITLE */}
-                <h2 className="font-['Manrope'] font-bold text-lg md:text-[19px] text-black mb-2">
+                <h2 className="font-['Manrope'] font-bold text-lg md:text-[15.2px] text-black mb-2">
                   {post.title}
                 </h2>
 
@@ -363,7 +363,7 @@ export default function Blog()
                 </p>
 
                 {/* DESCRIPTION */}
-                <p className="font-['Inter'] text-[13.5px] text-[#404040] leading-[1.6] mb-3">
+                <p className="font-['Inter'] text-[12px] text-[#404040] leading-[1.6] mb-3">
                   {post.description}
                 </p>
 
@@ -372,7 +372,7 @@ export default function Blog()
 
                   <Link
                     to={`/blog/${post.id}`}
-                    className="flex-1 bg-[#0b4f4a] text-white rounded-[14px] py-3 text-center text-sm font-semibold hover:bg-[#083c38] transition-colors"
+                    className="flex-1 bg-[#0b4f4a] text-white rounded-[11.2px] py-3 text-center text-sm font-semibold hover:bg-[#083c38] transition-colors"
                   >
                     Read More
                   </Link>
@@ -381,13 +381,13 @@ export default function Blog()
                     onClick={() => toggleLike(post.id)}
                     aria-label="Like article"
                     aria-pressed={likedPosts.includes(post.id)}
-                    className={`w-[48px] h-[48px] flex items-center justify-center rounded-[14px] transition-all ${likedPosts.includes(post.id)
+                    className={`w-[38.4px] h-[38.4px] flex items-center justify-center rounded-[11.2px] transition-all ${likedPosts.includes(post.id)
                         ? "bg-[#0b4f4a] text-white"
                         : "bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf]"
                       }`}
                   >
                     <Heart
-                      size={22}
+                      size={17.5}
                       fill={
                         likedPosts.includes(post.id)
                           ? "currentColor"
@@ -399,9 +399,9 @@ export default function Blog()
                   <Link
                     to={`/blog/${post.id}#comments`}
                     aria-label="View comments"
-                    className="w-[48px] h-[48px] flex items-center justify-center rounded-[14px] bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf] transition-colors"
+                    className="w-[38.4px] h-[38.4px] flex items-center justify-center rounded-[11.2px] bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf] transition-colors"
                   >
-                    <MessageCircle size={22} />
+                    <MessageCircle size={17.5} />
                   </Link>
 
                 </div>
@@ -430,7 +430,7 @@ export default function Blog()
                 className="blog-filter-pill flex items-center justify-center w-10 h-10 text-[#0b4f4a] disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label="Previous page"
               >
-                <ChevronLeft size={20} />
+                <ChevronLeft size={16.2} />
               </button>
 
               {/* PAGE NUMBERS */}
@@ -459,7 +459,7 @@ export default function Blog()
                 className="blog-filter-pill flex items-center justify-center w-10 h-10 text-[#0b4f4a] disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label="Next page"
               >
-                <ChevronRight size={20} />
+                <ChevronRight size={16.2} />
               </button>
 
             </div>
@@ -542,7 +542,7 @@ function BlogDetail({ post }) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 font-['Inter'] mb-8">
           <span>By {post.author}</span>
           <span className="inline-flex items-center gap-2">
-            <CalendarDays size={16} aria-hidden="true" />
+            <CalendarDays size={12} aria-hidden="true" />
             {post.id === 1 ? "November 4, 2026" : "June 26, 2026"}
           </span>
         </div>
@@ -576,7 +576,7 @@ function BlogDetail({ post }) {
             to="/blog"
             className="inline-flex items-center gap-2 mt-8 text-[#0b4f4a] font-semibold hover:underline"
           >
-            <ArrowLeft size={18} aria-hidden="true" />
+            <ArrowLeft size={12} aria-hidden="true" />
             Back to articles
           </Link>
         </div>
@@ -617,7 +617,7 @@ function BlogDetail({ post }) {
 
           <form
             onSubmit={submitComment}
-            className="mt-8 rounded-2xl border-2 border-dashed border-[#0b4f4a]/30 bg-[#c9e1de]/20 p-4 md:p-5"
+            className="mt-8 rounded-2xl border-[1.6px] border-dashed border-[#0b4f4a]/30 bg-[#c9e1de]/20 p-4 md:p-5"
           >
             <label htmlFor="blog-comment" className="sr-only">
               Draft a comment

@@ -12,7 +12,7 @@ const processSteps = [
     number: "02",
     title: "Plan & Strategize",
     description: "We define the roadmap, strategy, and right technologies.",
-    className: "lg:translate-y-[75px] lg:rotate-[2deg]",
+    className: "lg:translate-y-[60px] lg:rotate-[2deg]",
   },
   {
     number: "03",
@@ -24,7 +24,7 @@ const processSteps = [
     number: "04",
     title: "Deliver & Optimize",
     description: "We support your growth with scalable, evolving solutions.",
-    className: "lg:translate-y-[80px] lg:-rotate-[2deg]",
+    className: "lg:translate-y-[64px] lg:-rotate-[2deg]",
   },
 ];
 

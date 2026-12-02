@@ -4,8 +4,8 @@ import { Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-white border-t border-[#f2f2f2] pt-12 pb-[42px]">
-      <div className="max-w-[1380px] mx-auto px-6">
+    <footer className="w-full bg-white border-t border-[#f2f2f2] pt-12 pb-[33.6px]">
+      <div className="max-w-[1104px] mx-auto px-6">
         {/* Top Callout Heading */}
         <div className="text-center">
           <h2 className="type-section-title font-['Manrope'] font-bold text-black tracking-tight leading-[1.15]">
@@ -14,11 +14,11 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="border-0 border-t border-[#f2f2f2] mt-[38px]" />
+        <hr className="border-0 border-t border-[#f2f2f2] mt-[30.4px]" />
         {/* <hr className="w-full h-[1px] min-h-[1px] border-0 bg-[#d1d5db] mt-[38px]" /> */}
 
         {/* 5 Column Grid - Figma proportions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[324fr_143fr_220fr_193fr_240fr] gap-x-[58px] gap-y-12 mt-[45px] text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[324fr_143fr_220fr_193fr_240fr] gap-x-[46.4px] gap-y-12 mt-[36px] text-center">
           {/* Col 1: Brand & Description */}
           <div className="flex flex-col items-center gap-6 text-center">
             <Link to="/" className="inline-block">
@@ -28,7 +28,7 @@ export default function Footer() {
                 className="h-16 w-auto object-contain"
               />
             </Link>
-            <p className="font-['Outfit'] font-normal text-[15px] sm:text-[16px] text-[#475569] leading-[1.45]">
+            <p className="font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569] leading-[1.45]">
               We help businesses transform and grow through innovative technology,
               smart digital solutions, and intelligent automation that simplify operations
               and drive lasting results.
@@ -37,10 +37,10 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[20px] sm:text-[22px] text-black">
+            <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
               Quick Links
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[15px] sm:text-[16px] text-[#475569]">
+            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
               <li>
                 <Link to="/" className="hover:text-[#0b4f4a] transition-colors">
                   Home
@@ -76,10 +76,10 @@ export default function Footer() {
 
           {/* Col 3: Our Services */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[20px] sm:text-[22px] text-black">
+            <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
               Our Services
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[15px] sm:text-[16px] text-[#475569]">
+            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
               <li>
                 <Link to="/services#digital-marketing" className="hover:text-[#0b4f4a] transition-colors">
                   Digital Marketing
@@ -115,10 +115,10 @@ export default function Footer() {
 
           {/* Col 4: Legal & Policies */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[20px] sm:text-[22px] text-black">
+            <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
               Legal &amp; Policies
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[15px] sm:text-[16px] text-[#475569]">
+            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
               <li>
                 <Link to="/privacy-policy" className="hover:text-[#0b4f4a] transition-colors">
                   Legal Center
@@ -145,11 +145,11 @@ export default function Footer() {
           {/* Col 5: Contact & Social */}
           <div className="flex flex-col items-center gap-4 text-center">
             <div className="flex flex-col items-center gap-3 w-full text-center">
-              <h3 className="font-['Outfit'] font-semibold text-[20px] sm:text-[22px] text-black">
+              <h3 className="font-['Outfit'] font-semibold text-[16px] sm:text-[17.6px] text-black">
                 Contact
               </h3>
-              <div className="flex items-center justify-center gap-2 text-[#475569] text-[15px] sm:text-[16px]">
-                <Mail size={18} className="text-[#0b4f4a] shrink-0" />
+              <div className="flex items-center justify-center gap-2 text-[#475569] text-[12px] sm:text-[12px]">
+                <Mail size={12} className="text-[#0b4f4a] shrink-0" />
                 <a
                   href="mailto:support@aiknotsit.com"
                   className="hover:text-[#0b4f4a] underline transition-colors break-all"
@@ -159,7 +159,7 @@ export default function Footer() {
               </div>
               <Link
                 to="/contact"
-                className="font-['Outfit'] text-[15px] sm:text-[16px] text-[#475569] hover:text-[#0b4f4a] transition-colors"
+                className="font-['Outfit'] text-[12px] sm:text-[12px] text-[#475569] hover:text-[#0b4f4a] transition-colors"
               >
                 Contact Support
               </Link>
@@ -167,7 +167,7 @@ export default function Footer() {
 
             {/* Social Icons */}
             <div className="flex flex-col items-center gap-3 w-full mt-3 text-center">
-              <h4 className="font-['Outfit'] font-semibold text-[18px] text-black">
+              <h4 className="font-['Outfit'] font-semibold text-[12px] text-black">
                 Social
               </h4>
               <div className="flex items-center justify-center gap-2">
@@ -222,11 +222,11 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="border-0 border-t border-[#cccccc] mt-[37px]" />
+        <hr className="border-0 border-t border-[#cccccc] mt-[29.6px]" />
 
         {/* Copyright */}
-        <div className="text-center mt-[45px]">
-          <p className="font-['Inter'] font-normal text-[14px] sm:text-[15px] text-[#475569]">
+        <div className="text-center mt-[36px]">
+          <p className="font-['Inter'] font-normal text-[12px] sm:text-[12px] text-[#475569]">
             Copyright &copy; 2026 <span className="font-semibold text-[#1e1e1e]">AI KNOTS</span>. All Rights Reserved.
           </p>
         </div>

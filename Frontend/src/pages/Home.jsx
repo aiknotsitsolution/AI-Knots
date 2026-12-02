@@ -30,6 +30,7 @@ import
 } from "lucide-react";
 import GradientCard from "../components/Home/GradientCard";
 import PlainCard from "../components/Home/PlainCard";
+import HeroPattern from "../components/HeroPattern";
 
 // Rotating word data — colors match Figma spec
 const ROTATING_WORDS = [
@@ -112,20 +113,12 @@ export default function Home()
           ======================================================== */}
       <section className="w-full relative pt-16 md:pt-24 pb-0 overflow-visible">
         {/* Exact Brick Background Pattern from Figma - soft low tint */}
-        <div aria-hidden className="absolute inset-0 bg-[#f8f9fa] pointer-events-none">
-          <div
-            className="absolute inset-0 opacity-[0.05] bg-repeat"
-            style={{
-              backgroundImage: "url('/hero-pattern.png')",
-              backgroundSize: "84px 88px",
-            }}
-          />
-        </div>
+        <HeroPattern />
 
-        <div className="relative max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col items-center text-center z-10">
+        <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col items-center text-center z-10">
           {/* Section Tag Badge: bg-[rgba(15,118,110,0.2)] */}
-          <div className="inline-flex items-center gap-2.5 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-8 font-['Inter'] font-bold text-[16.5px] whitespace-nowrap">
-            <ShieldCheck size={22} className="text-[#0b4f4a]" />
+          <div className="inline-flex items-center gap-2.5 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-8 font-['Inter'] font-bold text-[12px] whitespace-nowrap">
+            <ShieldCheck size={17.5} className="text-[#0b4f4a]" />
             <span>YOUR VISION, OUR EXPERTISE</span>
           </div>
 
@@ -178,15 +171,15 @@ export default function Home()
           <div className="flex flex-wrap items-center justify-center gap-6 mb-0">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[26px] px-10 sm:px-14 py-5 rounded-[22px] shadow-md transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[20.8px] px-10 sm:px-14 py-5 rounded-[17.6px] shadow-md transition-all transform hover:-translate-y-0.5"
             >
               <span>Schedule a demo</span>
-              <ArrowRight size={26} />
+              <ArrowRight size={21.2} />
             </Link>
 
             <Link
               to="/services"
-              className="inline-flex items-center justify-center bg-white border-4 border-[#0b4f4a] hover:bg-[#0b4f4a]/5 text-[#0b4f4a] font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[26px] px-10 sm:px-12 py-5 rounded-[22px] shadow-xs transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center bg-white border-[3.2px] border-[#0b4f4a] hover:bg-[#0b4f4a]/5 text-[#0b4f4a] font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[20.8px] px-10 sm:px-12 py-5 rounded-[17.6px] shadow-xs transition-all transform hover:-translate-y-0.5"
             >
               Discover More
             </Link>
@@ -194,38 +187,38 @@ export default function Home()
 
           {/* 4 Feature Cards (Figma: rounded-[24px], border border-slate-200/80, shadow-[0px_8px_30px_rgba(0,0,0,0.06)]) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full relative z-30 lg:translate-y-1/2">
-            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-2 border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[210px] hover:shadow-xl transition-all">
-              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[26px] text-black mb-2">
+            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-[1.6px] border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[168px] hover:shadow-xl transition-all">
+              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[20.8px] text-black mb-2">
                 AI &amp; Automation
               </h3>
-              <p className="font-['Inter'] text-slate-600 text-base lg:text-[19px] leading-relaxed">
+              <p className="font-['Inter'] text-slate-600 text-base lg:text-[15.2px] leading-relaxed">
                 Streamline operations with intelligent automation.
               </p>
             </PlainCard>
 
-            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-2 border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[210px] hover:shadow-xl transition-all">
-              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[26px] text-black mb-2">
+            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-[1.6px] border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[168px] hover:shadow-xl transition-all">
+              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[20.8px] text-black mb-2">
                 Web Development
               </h3>
-              <p className="font-['Inter'] text-slate-600 text-base lg:text-[19px] leading-relaxed">
+              <p className="font-['Inter'] text-slate-600 text-base lg:text-[15.2px] leading-relaxed">
                 Build responsive websites that drive business growth.
               </p>
             </PlainCard>
 
-            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-2 border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[210px] hover:shadow-xl transition-all">
-              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[26px] text-black mb-2">
+            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-[1.6px] border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[168px] hover:shadow-xl transition-all">
+              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[20.8px] text-black mb-2">
                 Business Solutions
               </h3>
-              <p className="font-['Inter'] text-slate-600 text-base lg:text-[19px] leading-relaxed">
+              <p className="font-['Inter'] text-slate-600 text-base lg:text-[15.2px] leading-relaxed">
                 Transform complex workflows into simple processes.
               </p>
             </PlainCard>
 
-            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-2 border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[210px] hover:shadow-xl transition-all">
-              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[26px] text-black mb-2">
+            <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-[1.6px] border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[168px] hover:shadow-xl transition-all">
+              <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[20.8px] text-black mb-2">
                 Digital Growth
               </h3>
-              <p className="font-['Inter'] text-slate-600 text-base lg:text-[19px] leading-relaxed">
+              <p className="font-['Inter'] text-slate-600 text-base lg:text-[15.2px] leading-relaxed">
                 Grow your online presence and reach the right audience.
               </p>
             </PlainCard>
@@ -236,17 +229,17 @@ export default function Home()
       {/* ========================================================
           2. WHO WE ARE SECTION (Figma: Frame 2147229629)
           ======================================================== */}
-      <section className="w-full pt-20 md:pt-28 lg:pt-[195px] pb-20 md:pb-28 bg-white relative z-0">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+      <section className="w-full pt-20 md:pt-28 lg:pt-[156px] pb-20 md:pb-28 bg-white relative z-0">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>WHO WE ARE</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               Technology that moves your business forward.
             </h2>
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               AI Knots helps businesses thrive in the digital world through innovative
               technology, creative thinking, and strategic solutions that simplify
               processes and strengthen brands.
@@ -255,11 +248,11 @@ export default function Home()
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 flex flex-col items-start gap-6">
-              <h3 className="font-['Manrope'] font-semibold text-2xl md:text-[34px] lg:text-[36px] text-black leading-snug">
+              <h3 className="font-['Manrope'] font-semibold text-2xl md:text-[27.2px] lg:text-[28.8px] text-black leading-snug">
                 Building Smarter Digital Experiences That Move Businesses Forward with
                 Innovation and Excellence.
               </h3>
-              <p className="font-['Inter'] font-normal text-lg md:text-[22px] lg:text-[24px] text-slate-700 leading-relaxed">
+              <p className="font-['Inter'] font-normal text-lg md:text-[17.6px] lg:text-[19.2px] text-slate-700 leading-relaxed">
                 At AI Knots, we believe technology should do more than solve problems — it
                 should create opportunities. We bring together innovation, creativity,
                 and technical expertise to help businesses simplify operations,
@@ -274,16 +267,16 @@ export default function Home()
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl md:text-[24px] px-10 py-5 rounded-[22px] shadow-sm transition-all"
+                  className="inline-flex items-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl md:text-[19.2px] px-10 py-5 rounded-[17.6px] shadow-sm transition-all"
                 >
                   <span>Read Our Full Story</span>
-                  <ArrowRight size={22} />
+                  <ArrowRight size={17.5} />
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[505px] h-[380px] sm:h-[480px] md:h-[538px] rounded-[24px] overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
+              <div className="w-full max-w-[404px] h-[304px] sm:h-[384px] md:h-[430.4px] rounded-[19.2px] overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
                 <img
                   src="/who-we-are.png"
                   alt="Who We Are - AI Knots"
@@ -299,16 +292,16 @@ export default function Home()
           3. AUTOMATE THE COMPLEX (Exact Figma: Image 3 Cards)
           ======================================================== */}
       <section className="w-full py-20 md:py-28 bg-[#f8fafc] border-y border-slate-200">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>INTELLIGENT BUSINESS AUTOMATION</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               Automate the Complex. Focus on What Matters.
             </h2>
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               Simplify complex business operations with intelligent AI-powered automation.
               Reduce repetitive tasks, connect your workflows, and give your team more
               time to focus on growth.
@@ -317,51 +310,51 @@ export default function Home()
 
           {/* 4 Cards: Figma gradient stroke border */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[224px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
+            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[179.2px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
               <div className="text-[#0b4f4a] mb-5">
-                <Workflow size={48} strokeWidth={1.8} />
+                <Workflow size={37.5} strokeWidth={1.8} />
               </div>
-              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[24px] text-black mb-2">
+              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 Workflow Automation
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Connect tasks and processes seamlessly.
               </p>
             </GradientCard>
 
-            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[224px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
+            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[179.2px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
               <div className="text-[#0b4f4a] mb-5 relative flex items-center justify-center">
-                <Brain size={48} strokeWidth={1.8} />
-                <Sparkles size={18} className="absolute top-1 right-0 text-[#0b4f4a]" />
+                <Brain size={37.5} strokeWidth={1.8} />
+                <Sparkles size={12} className="absolute top-1 right-0 text-[#0b4f4a]" />
               </div>
-              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[24px] text-black mb-2">
+              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 AI Integration
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Make smarter, faster decisions with AI-powered insights.
               </p>
             </GradientCard>
 
-            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[224px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
+            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[179.2px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
               <div className="text-[#0b4f4a] mb-5">
-                <RotateCw size={48} strokeWidth={1.8} />
+                <RotateCw size={37.5} strokeWidth={1.8} />
               </div>
-              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[24px] text-black mb-2">
+              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 Process Optimization
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Eliminate repetitive manual business work.
               </p>
             </GradientCard>
 
-            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[224px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
+            <GradientCard className="automation-figma-card p-8 flex flex-col items-center text-center min-h-[179.2px] shadow-[0px_4px_20px_rgba(0,0,0,0.06)]">
               <div className="text-[#0b4f4a] mb-5">
-                <TrendingUp size={48} strokeWidth={1.8} />
+                <TrendingUp size={37.5} strokeWidth={1.8} />
               </div>
-              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[24px] text-black mb-2">
+              <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 Scalable Solutions
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Build scalable systems that grow seamlessly with you.
               </p>
             </GradientCard>
@@ -414,16 +407,16 @@ export default function Home()
           4. SERVICES GRID (Exact Figma: Image 4 Cards, 502px x 250px)
           ======================================================== */}
       <section className="w-full py-20 md:py-28 bg-white">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>WHY CHOOSE AI KNOTS</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               Everything You Need to Move Your Business Forward.
             </h2>
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               Discover the right mix of innovation, technology, and expertise to
               simplify operations and accelerate business growth.
             </p>
@@ -434,12 +427,12 @@ export default function Home()
             {/* 1 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Workflow size={48} strokeWidth={1.8} />
+                <Workflow size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Flow Management system
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Create and deploy a new task flow system in just 5 minutes...
               </p>
             </GradientCard>
@@ -447,12 +440,12 @@ export default function Home()
             {/* 2 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Sprout size={48} strokeWidth={1.8} />
+                <Sprout size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Development
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Custom software solutions built around your business needs.
               </p>
             </GradientCard>
@@ -460,12 +453,12 @@ export default function Home()
             {/* 3 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <RotateCw size={48} strokeWidth={1.8} />
+                <RotateCw size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Testing
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Ensure your software is reliable, secure, and bug-free.
               </p>
             </GradientCard>
@@ -473,12 +466,12 @@ export default function Home()
             {/* 4 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Headphones size={48} strokeWidth={1.8} />
+                <Headphones size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 L2 Support
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Our dedicated L2 support team provides expert assistance...
               </p>
             </GradientCard>
@@ -486,12 +479,12 @@ export default function Home()
             {/* 5 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Box size={48} strokeWidth={1.8} />
+                <Box size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Product Assistance
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Our product assistance services offer expert guidance...
               </p>
             </GradientCard>
@@ -499,16 +492,16 @@ export default function Home()
             {/* 6 - Exact SEO Screen Icon */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4 flex flex-col items-center justify-center">
-                <div className="w-12 h-8 border-2 border-[#0b4f4a] rounded-[5px] flex items-center justify-center relative">
-                  <span className="text-[10px] font-extrabold tracking-wider text-[#0b4f4a]">SEO</span>
+                <div className="w-12 h-8 border-[1.6px] border-[#0b4f4a] rounded-[4px] flex items-center justify-center relative">
+                  <span className="text-[12px] font-extrabold tracking-wider text-[#0b4f4a]">SEO</span>
                   <div className="absolute -bottom-2 w-2 h-2 bg-[#0b4f4a]" />
-                  <div className="absolute -bottom-2.5 w-6 h-[2px] bg-[#0b4f4a] rounded-full" />
+                  <div className="absolute -bottom-2.5 w-6 h-[1.6px] bg-[#0b4f4a] rounded-full" />
                 </div>
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Search Engine Optimization
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Boost your online visibility and reach a wider audience.
               </p>
             </GradientCard>
@@ -516,12 +509,12 @@ export default function Home()
             {/* 7 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Share2 size={48} strokeWidth={1.8} />
+                <Share2 size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Social Media Marketing
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Engage your audience with meaningful content and creative campaigns.
               </p>
             </GradientCard>
@@ -529,12 +522,12 @@ export default function Home()
             {/* 8 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Target size={48} strokeWidth={1.8} />
+                <Target size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Google &amp; Meta Ads Management
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Boost your ROI with smarter, targeted advertising.
               </p>
             </GradientCard>
@@ -542,28 +535,28 @@ export default function Home()
             {/* 9 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Bot size={48} strokeWidth={1.8} />
+                <Bot size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Voice, Chat &amp; Email Bot
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Enhance customer engagement through personalized interactions.
               </p>
             </GradientCard>
           </div>
 
           {/* Row 4: 2 Cards Centered (Exact Figma) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[1060px] mx-auto mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[848px] mx-auto mt-8">
             {/* 10 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <Database size={48} strokeWidth={1.8} />
+                <Database size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Cataloguing &amp; Enrichment
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Organize, manage, and enhance your product data for better efficiency.
               </p>
             </GradientCard>
@@ -571,12 +564,12 @@ export default function Home()
             {/* 11 */}
             <GradientCard className="section-stroke-card why-choose-stroke-card flex flex-col items-center text-center justify-center transition-all">
               <div className="text-[#0b4f4a] mb-4">
-                <ShieldCheck size={48} strokeWidth={1.8} />
+                <ShieldCheck size={37.5} strokeWidth={1.8} />
               </div>
-              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[24px] text-black mb-2">
+              <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Quality Assurance
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[17px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
                 Ensure your software is reliable, secure, and performs flawlessly.
               </p>
             </GradientCard>
@@ -588,16 +581,16 @@ export default function Home()
           5. INDUSTRY VERTICALS (Figma: Frame 2147229649)
           ======================================================== */}
       <section className="w-full py-20 md:py-28 bg-[#f8fafc] border-t border-slate-200">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>INDUSTRY VERTICALS</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               Empowering Businesses Across Industries.
             </h2>
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               From emerging startups to established enterprises, we deliver digital solutions
               that help businesses adapt, innovate, and grow in an ever-evolving digital landscape.
             </p>
@@ -607,10 +600,10 @@ export default function Home()
             <GradientCard className="section-stroke-card industry-stroke-card flex flex-col transition-all">
               <span className="font-['Manrope'] font-bold text-5xl text-[#0b4f4a] mb-10">01</span>
               <div>
-                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[28px] text-black mb-3">
+                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[22.4px] text-black mb-3">
                   Retail &amp; E-Commerce
                 </h3>
-                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[20px] leading-relaxed">
+                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[16px] leading-relaxed">
                   Build seamless shopping experiences and strengthen your digital presence.
                 </p>
               </div>
@@ -619,10 +612,10 @@ export default function Home()
             <GradientCard className="section-stroke-card industry-stroke-card flex flex-col transition-all">
               <span className="font-['Manrope'] font-bold text-5xl text-[#0b4f4a] mb-10">02</span>
               <div>
-                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[28px] text-black mb-3">
+                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[22.4px] text-black mb-3">
                   Healthcare
                 </h3>
-                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[20px] leading-relaxed">
+                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[16px] leading-relaxed">
                   Simplify operations and improve patient experiences through digital solutions.
                 </p>
               </div>
@@ -631,10 +624,10 @@ export default function Home()
             <GradientCard className="section-stroke-card industry-stroke-card flex flex-col transition-all">
               <span className="font-['Manrope'] font-bold text-5xl text-[#0b4f4a] mb-10">03</span>
               <div>
-                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[28px] text-black mb-3">
+                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[22.4px] text-black mb-3">
                   Education
                 </h3>
-                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[20px] leading-relaxed">
+                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[16px] leading-relaxed">
                   Create engaging digital platforms for learning and educational management.
                 </p>
               </div>
@@ -643,10 +636,10 @@ export default function Home()
             <GradientCard className="section-stroke-card industry-stroke-card flex flex-col transition-all">
               <span className="font-['Manrope'] font-bold text-5xl text-[#0b4f4a] mb-10">04</span>
               <div>
-                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[28px] text-black mb-3">
+                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[22.4px] text-black mb-3">
                   Real Estate
                 </h3>
-                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[20px] leading-relaxed">
+                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[16px] leading-relaxed">
                   Enhance property discovery, lead generation, and customer engagement.
                 </p>
               </div>
@@ -655,10 +648,10 @@ export default function Home()
             <GradientCard className="section-stroke-card industry-stroke-card flex flex-col transition-all">
               <span className="font-['Manrope'] font-bold text-5xl text-[#0b4f4a] mb-10">05</span>
               <div>
-                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[28px] text-black mb-3">
+                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[22.4px] text-black mb-3">
                   Corporate Service
                 </h3>
-                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[20px] leading-relaxed">
+                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[16px] leading-relaxed">
                   Streamline business workflows and build stronger digital identities.
                 </p>
               </div>
@@ -667,10 +660,10 @@ export default function Home()
             <GradientCard className="section-stroke-card industry-stroke-card flex flex-col transition-all">
               <span className="font-['Manrope'] font-bold text-5xl text-[#0b4f4a] mb-10">06</span>
               <div>
-                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[28px] text-black mb-3">
+                <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[22.4px] text-black mb-3">
                   Manufacturing
                 </h3>
-                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[20px] leading-relaxed">
+                <p className="font-['Inter'] text-slate-600 text-lg lg:text-[16px] leading-relaxed">
                   Improve operational efficiency with smarter digital processes.
                 </p>
               </div>
@@ -683,16 +676,16 @@ export default function Home()
           6. BENEFITS OF PROCESS AUTOMATION
           ======================================================== */}
       <section className="w-full py-20 md:py-28 bg-white">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>KEY BENEFITS</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               Benefits of Business Process Automation by AI Knots
             </h2>
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               Transform the way your business operates with intelligent automation.
               Simplify everyday tasks, reduce manual effort, and create more efficient
               workflows that support long-term growth.
@@ -701,7 +694,7 @@ export default function Home()
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <GradientCard className="section-stroke-card benefits-stroke-card text-center flex flex-col items-center justify-center transition-all">
-              <Clock size={56} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
+              <Clock size={45} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
               <h3 className="font-['Poppins'] font-semibold text-2xl text-black mb-2">
                 Save Valuable Time
               </h3>
@@ -711,7 +704,7 @@ export default function Home()
             </GradientCard>
 
             <GradientCard className="section-stroke-card benefits-stroke-card text-center flex flex-col items-center justify-center transition-all">
-              <TrendingUp size={56} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
+              <TrendingUp size={45} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
               <h3 className="font-['Poppins'] font-semibold text-2xl text-black mb-2">
                 Reduce Operational Costs
               </h3>
@@ -721,7 +714,7 @@ export default function Home()
             </GradientCard>
 
             <GradientCard className="section-stroke-card benefits-stroke-card text-center flex flex-col items-center justify-center transition-all">
-              <Target size={56} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
+              <Target size={45} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
               <h3 className="font-['Poppins'] font-semibold text-2xl text-black mb-2">
                 Improve Accuracy
               </h3>
@@ -731,7 +724,7 @@ export default function Home()
             </GradientCard>
 
             <GradientCard className="section-stroke-card benefits-stroke-card text-center flex flex-col items-center justify-center transition-all">
-              <Zap size={56} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
+              <Zap size={45} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
               <h3 className="font-['Poppins'] font-semibold text-2xl text-black mb-2">
                 Boost Productivity
               </h3>
@@ -741,7 +734,7 @@ export default function Home()
             </GradientCard>
 
             <GradientCard className="section-stroke-card benefits-stroke-card text-center flex flex-col items-center justify-center transition-all">
-              <Eye size={56} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
+              <Eye size={45} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
               <h3 className="font-['Poppins'] font-semibold text-2xl text-black mb-2">
                 Better Process Visibility
               </h3>
@@ -751,7 +744,7 @@ export default function Home()
             </GradientCard>
 
             <GradientCard className="section-stroke-card benefits-stroke-card text-center flex flex-col items-center justify-center transition-all">
-              <Sliders size={56} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
+              <Sliders size={45} className="text-[#0b4f4a] mb-4" strokeWidth={1.8} />
               <h3 className="font-['Poppins'] font-semibold text-2xl text-black mb-2">
                 Scale with Confidence
               </h3>
@@ -771,14 +764,14 @@ export default function Home()
 
       <section className="w-full py-28 md:py-40 bg-[#f8fafc] border-y border-slate-200 overflow-hidden">
 
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
 
           {/* Section Heading */}
           <div className="flex flex-col items-center text-center mb-16">
 
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.20)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.20)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>HOW WE WORK</span>
             </div>
 
@@ -788,7 +781,7 @@ export default function Home()
             </h2>
 
             {/* Description */}
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               From understanding your business needs to delivering the right digital solutions, we follow a structured approach to turn ideas into meaningful results.
             </p>
 
@@ -799,7 +792,7 @@ export default function Home()
 
             {/* Dashed S-Curve + Red Dots */}
             <svg
-              className="absolute top-0 left-0 w-full h-[435px] pointer-events-none hidden lg:block z-0"
+              className="absolute top-0 left-0 w-full h-[348px] pointer-events-none hidden lg:block z-0"
               viewBox="0 0 1030 280"
               preserveAspectRatio="none"
               style={{ overflow: "visible" }}
@@ -823,28 +816,28 @@ export default function Home()
             </svg>
 
             {/* Process Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-[25px] items-start pt-[31px] relative z-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-[20px] items-start pt-[24.8px] relative z-10">
 
               {/* CARD 01 */}
               <div className="relative lg:-rotate-[2deg]">
 
                 {/* Centered red marker + short red stem */}
-                <div className="pointer-events-none absolute left-[calc(50%+4px)] -top-[10.8px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:rotate-[2deg]">
-                  <span className="h-[11px] w-[11px] rounded-full bg-[#D01424]" />
-                  <span className="h-[10px] w-[2px] bg-[#D01424]" />
+                <div className="pointer-events-none absolute left-[calc(50%+4px)] -top-[8.6px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:rotate-[2deg]">
+                  <span className="h-[8.8px] w-[8.8px] rounded-full bg-[#D01424]" />
+                  <span className="h-[8px] w-[1.6px] bg-[#D01424]" />
                 </div>
 
                 <GradientCard className="process-card flex flex-col items-center text-center">
 
-                  <span className="font-['Manrope'] font-bold text-[36px] leading-none text-[#0b4f4a] mb-4">
+                  <span className="font-['Manrope'] font-bold text-[28.8px] leading-none text-[#0b4f4a] mb-4">
                     01
                   </span>
 
-                  <h3 className="font-['Poppins'] font-semibold text-[20px] text-black leading-tight mb-3">
+                  <h3 className="font-['Poppins'] font-semibold text-[16px] text-black leading-tight mb-3">
                     Discover &amp; Understand
                   </h3>
 
-                  <p className="font-['Inter'] text-[16px] text-[#475569] leading-[1.5] max-w-[326px]">
+                  <p className="font-['Inter'] text-[12px] text-[#475569] leading-[1.5] max-w-[260.8px]">
                     We analyze your needs to find the right solutions.
                   </p>
 
@@ -852,25 +845,25 @@ export default function Home()
               </div>
 
               {/* CARD 02 */}
-              <div className="relative lg:translate-y-[116px] lg:rotate-[2deg]">
+              <div className="relative lg:translate-y-[92.8px] lg:rotate-[2deg]">
 
                 {/* Centered red marker + short red stem */}
-                <div className="pointer-events-none absolute left-[calc(50%-4px)] -top-[10.8px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:-rotate-[2deg]">
-                  <span className="h-[11px] w-[11px] rounded-full bg-[#D01424]" />
-                  <span className="h-[10px] w-[2px] bg-[#D01424]" />
+                <div className="pointer-events-none absolute left-[calc(50%-4px)] -top-[8.6px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:-rotate-[2deg]">
+                  <span className="h-[8.8px] w-[8.8px] rounded-full bg-[#D01424]" />
+                  <span className="h-[8px] w-[1.6px] bg-[#D01424]" />
                 </div>
 
                 <GradientCard className="process-card flex flex-col items-center text-center">
 
-                  <span className="font-['Manrope'] font-bold text-[36px] leading-none text-[#0b4f4a] mb-4">
+                  <span className="font-['Manrope'] font-bold text-[28.8px] leading-none text-[#0b4f4a] mb-4">
                     02
                   </span>
 
-                  <h3 className="font-['Poppins'] font-semibold text-[20px] text-black leading-tight mb-3">
+                  <h3 className="font-['Poppins'] font-semibold text-[16px] text-black leading-tight mb-3">
                     Plan &amp; Strategize
                   </h3>
 
-                  <p className="font-['Inter'] text-[16px] text-[#475569] leading-[1.5] max-w-[326px]">
+                  <p className="font-['Inter'] text-[12px] text-[#475569] leading-[1.5] max-w-[260.8px]">
                     We define the roadmap, strategy, and right technologies.
                   </p>
 
@@ -881,22 +874,22 @@ export default function Home()
               <div className="relative lg:rotate-[2deg]">
 
                 {/* Centered red marker + short red stem */}
-                <div className="pointer-events-none absolute left-[calc(50%-4px)] -top-[10.8px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:-rotate-[2deg]">
-                  <span className="h-[11px] w-[11px] rounded-full bg-[#D01424]" />
-                  <span className="h-[10px] w-[2px] bg-[#D01424]" />
+                <div className="pointer-events-none absolute left-[calc(50%-4px)] -top-[8.6px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:-rotate-[2deg]">
+                  <span className="h-[8.8px] w-[8.8px] rounded-full bg-[#D01424]" />
+                  <span className="h-[8px] w-[1.6px] bg-[#D01424]" />
                 </div>
 
                 <GradientCard className="process-card flex flex-col items-center text-center">
 
-                  <span className="font-['Manrope'] font-bold text-[36px] leading-none text-[#0b4f4a] mb-4">
+                  <span className="font-['Manrope'] font-bold text-[28.8px] leading-none text-[#0b4f4a] mb-4">
                     03
                   </span>
 
-                  <h3 className="font-['Poppins'] font-semibold text-[20px] text-black leading-tight mb-3">
+                  <h3 className="font-['Poppins'] font-semibold text-[16px] text-black leading-tight mb-3">
                     Build &amp; Implement
                   </h3>
 
-                  <p className="font-['Inter'] text-[16px] text-[#475569] leading-[1.5] max-w-[326px]">
+                  <p className="font-['Inter'] text-[12px] text-[#475569] leading-[1.5] max-w-[260.8px]">
                     We build tailored solutions and refine them at every stage.
                   </p>
 
@@ -904,25 +897,25 @@ export default function Home()
               </div>
 
               {/* CARD 04 */}
-              <div className="relative lg:translate-y-[124px] lg:-rotate-[2deg]">
+              <div className="relative lg:translate-y-[99.2px] lg:-rotate-[2deg]">
 
                 {/* Centered red marker + short red stem */}
-                <div className="pointer-events-none absolute left-[calc(50%+4px)] -top-[10.8px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:rotate-[2deg]">
-                  <span className="h-[11px] w-[11px] rounded-full bg-[#D01424]" />
-                  <span className="h-[10px] w-[2px] bg-[#D01424]" />
+                <div className="pointer-events-none absolute left-[calc(50%+4px)] -top-[8.6px] z-20 hidden -translate-x-1/2 flex-col items-center lg:flex lg:rotate-[2deg]">
+                  <span className="h-[8.8px] w-[8.8px] rounded-full bg-[#D01424]" />
+                  <span className="h-[8px] w-[1.6px] bg-[#D01424]" />
                 </div>
 
                 <GradientCard className="process-card flex flex-col items-center text-center">
 
-                  <span className="font-['Manrope'] font-bold text-[36px] leading-none text-[#0b4f4a] mb-4">
+                  <span className="font-['Manrope'] font-bold text-[28.8px] leading-none text-[#0b4f4a] mb-4">
                     04
                   </span>
 
-                  <h3 className="font-['Poppins'] font-semibold text-[20px] text-black leading-tight mb-3">
+                  <h3 className="font-['Poppins'] font-semibold text-[16px] text-black leading-tight mb-3">
                     Deliver &amp; Optimize
                   </h3>
 
-                  <p className="font-['Inter'] text-[16px] text-[#475569] leading-[1.5] max-w-[326px]">
+                  <p className="font-['Inter'] text-[12px] text-[#475569] leading-[1.5] max-w-[260.8px]">
                     We support your growth with scalable, evolving solutions.
                   </p>
 
@@ -942,77 +935,77 @@ export default function Home()
           8. TESTIMONIALS (Figma: Frame 2147229664)
           ======================================================== */}
       <section className="w-full py-20 md:py-28 bg-[#f7f8fa] border-y border-slate-200">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-4 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>CLIENT EXPERIENCES</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               What Our Clients Say
             </h2>
-            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[26px] text-[#475569] max-w-4xl leading-[38px]">
+            <p className="font-['Inter'] font-normal text-lg sm:text-2xl md:text-[20.8px] text-[#475569] max-w-4xl leading-[30.4px]">
               Real experiences, meaningful partnerships, and digital solutions that make a difference.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[65px] gap-y-[72px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[52px] gap-y-[57.6px]">
             <GradientCard className="testimonial-figma-card flex flex-col items-center text-center">
               <img src="/testimonials/avatar-1.png" alt="Swadesh Jyoti Lalwani" className="testimonial-avatar mb-5" />
-              <h4 className="font-['Poppins'] font-semibold text-[28px] leading-tight text-black mb-3">
+              <h4 className="font-['Poppins'] font-semibold text-[22.4px] leading-tight text-black mb-3">
                 Swadesh Jyoti Lalwani
               </h4>
-              <p className="font-['Inter'] text-[#5e5e5e] text-[21px] leading-[30px]">
+              <p className="font-['Inter'] text-[#5e5e5e] text-[16.8px] leading-[24px]">
                 A reliable digital marketing partner. AI Knots understands business needs...
               </p>
             </GradientCard>
 
             <GradientCard className="testimonial-figma-card flex flex-col items-center text-center">
               <img src="/testimonials/avatar-2.png" alt="Pathik Shah" className="testimonial-avatar mb-5" />
-              <h4 className="font-['Poppins'] font-semibold text-[28px] leading-tight text-black mb-3">
+              <h4 className="font-['Poppins'] font-semibold text-[22.4px] leading-tight text-black mb-3">
                 Pathik Shah
               </h4>
-              <p className="font-['Inter'] text-[#5e5e5e] text-[21px] leading-[30px]">
+              <p className="font-['Inter'] text-[#5e5e5e] text-[16.8px] leading-[24px]">
                 Working with AI Knots has been a great decision...
               </p>
             </GradientCard>
 
             <GradientCard className="testimonial-figma-card flex flex-col items-center text-center">
               <img src="/testimonials/avatar-3.png" alt="Bharat e-Filing" className="testimonial-avatar mb-5" />
-              <h4 className="font-['Poppins'] font-semibold text-[28px] leading-tight text-black mb-3">
+              <h4 className="font-['Poppins'] font-semibold text-[22.4px] leading-tight text-black mb-3">
                 Bharat e-Filing
               </h4>
-              <p className="font-['Inter'] text-[#5e5e5e] text-[21px] leading-[30px]">
+              <p className="font-['Inter'] text-[#5e5e5e] text-[16.8px] leading-[24px]">
                 AI Knots has helped us improve our digital visibility...
               </p>
             </GradientCard>
 
             <GradientCard className="testimonial-figma-card flex flex-col items-center text-center">
               <img src="/testimonials/avatar-4.png" alt="Boost Productivity" className="testimonial-avatar mb-5" />
-              <h4 className="font-['Poppins'] font-semibold text-[28px] leading-tight text-black mb-3">
+              <h4 className="font-['Poppins'] font-semibold text-[22.4px] leading-tight text-black mb-3">
                 Boost Productivity
               </h4>
-              <p className="font-['Inter'] text-[#5e5e5e] text-[21px] leading-[30px]">
+              <p className="font-['Inter'] text-[#5e5e5e] text-[16.8px] leading-[24px]">
                 Help teams focus on meaningful tasks instead of repetitive work.
               </p>
             </GradientCard>
 
             <GradientCard className="testimonial-figma-card flex flex-col items-center text-center">
               <img src="/testimonials/avatar-5.png" alt="Boost Productivity" className="testimonial-avatar mb-5" />
-              <h4 className="font-['Poppins'] font-semibold text-[28px] leading-tight text-black mb-3">
+              <h4 className="font-['Poppins'] font-semibold text-[22.4px] leading-tight text-black mb-3">
                 Boost Productivity
               </h4>
-              <p className="font-['Inter'] text-[#5e5e5e] text-[21px] leading-[30px]">
+              <p className="font-['Inter'] text-[#5e5e5e] text-[16.8px] leading-[24px]">
                 Help teams focus on meaningful tasks instead of repetitive work.
               </p>
             </GradientCard>
 
             <GradientCard className="testimonial-figma-card flex flex-col items-center text-center">
               <img src="/testimonials/avatar-6.png" alt="Boost Productivity" className="testimonial-avatar mb-5" />
-              <h4 className="font-['Poppins'] font-semibold text-[28px] leading-tight text-black mb-3">
+              <h4 className="font-['Poppins'] font-semibold text-[22.4px] leading-tight text-black mb-3">
                 Boost Productivity
               </h4>
-              <p className="font-['Inter'] text-[#5e5e5e] text-[21px] leading-[30px]">
+              <p className="font-['Inter'] text-[#5e5e5e] text-[16.8px] leading-[24px]">
                 Help teams focus on meaningful tasks instead of repetitive work.
               </p>
             </GradientCard>
@@ -1024,16 +1017,16 @@ export default function Home()
           9. FAQ SECTION (Figma: Frame 2147229675)
           ======================================================== */}
       <section className="w-full py-20 bg-[#f7f8fa]">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10">
+        <div className="max-w-[1152px] mx-auto px-6 sm:px-10">
           <div className="flex flex-col items-center text-center mb-14">
-            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[11px] mb-5 font-['Inter'] font-bold text-[16.5px]">
-              <ShieldCheck size={20} />
+            <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-5 font-['Inter'] font-bold text-[12px]">
+              <ShieldCheck size={16.2} />
               <span>FAQ</span>
             </div>
             <h2 className="type-section-title font-['Manrope'] font-bold text-black mb-4">
               Frequently Asked Questions
             </h2>
-            <p className="font-['Inter'] font-normal text-lg md:text-[26px] text-[#475569]">
+            <p className="font-['Inter'] font-normal text-lg md:text-[20.8px] text-[#475569]">
               Everything you need to know about AI KNOTS
             </p>
           </div>
@@ -1047,23 +1040,23 @@ export default function Home()
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
                     className="w-full text-left flex items-center justify-between gap-6 focus:outline-none"
                   >
-                    <span className="font-['Poppins'] font-semibold text-[22px] sm:text-[28px] md:text-[32px] text-black">
+                    <span className="font-['Poppins'] font-semibold text-[17.6px] sm:text-[22.4px] md:text-[25.6px] text-black">
                       {faq.q}
                     </span>
                     <span
-                      className={`shrink-0 flex items-center justify-center rounded-full w-[38px] h-[38px] ${
+                      className={`shrink-0 flex items-center justify-center rounded-full w-[30.4px] h-[30.4px] ${
                         isOpen ? "bg-[#d01424] text-white" : "bg-[#c5dbdb] text-black"
                       }`}
                     >
                       {isOpen ? (
-                        <Minus size={20} strokeWidth={2.5} />
+                        <Minus size={16.2} strokeWidth={2.5} />
                       ) : (
-                        <Plus size={20} strokeWidth={2.5} />
+                        <Plus size={16.2} strokeWidth={2.5} />
                       )}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pt-5 pr-10 text-[#313132] font-['Inter'] text-lg md:text-[24px] leading-[1.65]">
+                    <div className="pt-5 pr-10 text-[#313132] font-['Inter'] text-lg md:text-[19.2px] leading-[1.65]">
                       {faq.a}
                     </div>
                   )}
