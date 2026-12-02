@@ -4,11 +4,11 @@
  * Extra classes (padding, shadow, layout) are passed from the caller so the
  * rendered markup stays exactly the same as before the refactor.
  */
-const GradientCard = ({ children, className = "", ...props }) => {
+const GradientCard = ({ as: Component = "div", children, className = "", ...props }) => {
   return (
-    <div className={`figma-gradient-card ${className}`.trim()} {...props}>
+    <Component className={`figma-gradient-card ${className}`.trim()} {...props}>
       {children}
-    </div>
+    </Component>
   );
 };
 

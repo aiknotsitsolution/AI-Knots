@@ -29,10 +29,11 @@ export function PageIntro({ eyebrow, title, description, Icon, patterned = false
   );
 }
 
-export function SectionIntro({ eyebrow, title, description }) {
+export function SectionIntro({ eyebrow, title, description, Icon }) {
   return (
     <div className="mb-8 text-center">
-      <span className="mb-2 inline-flex items-center rounded-full bg-[rgba(15,118,110,0.2)] px-3 py-1 font-['Inter'] text-xs font-bold tracking-wide text-[#0b4f4a]">
+      <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[rgba(15,118,110,0.2)] px-3 py-1 font-['Inter'] text-xs font-bold tracking-wide text-[#0b4f4a]">
+        {Icon && <Icon size={14} aria-hidden="true" />}
         {eyebrow}
       </span>
       <h2 className="type-section-title font-['Manrope'] text-black">{title}</h2>

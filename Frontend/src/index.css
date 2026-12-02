@@ -135,6 +135,7 @@
 :root {
   /* Brand colors */
   --color-primary: #0b4f4a;
+  --color-primary-hover: #083a36;
   --color-primary-light: rgba(15, 118, 110, 0.2);
 
   /* Fonts */
@@ -208,6 +209,15 @@ body {
 
 .site-card--large {
   padding: var(--card-padding-large);
+}
+
+.button-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background-color: var(--color-primary-hover);
 }
 
 /* ============================================================

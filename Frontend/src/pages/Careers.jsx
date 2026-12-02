@@ -5,9 +5,11 @@ import {
   UsersRound,
   Brain,
   Sparkles,
+  Target,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageIntro, SectionIntro } from "../components/PageSections";
+import GradientCard from "../components/Home/GradientCard";
 
 const benefits = [
   {
@@ -103,22 +105,24 @@ export default function Careers() {
             eyebrow="WHY AI KNOTS"
             title="Why Work With Us?"
             description="We believe great ideas come from curious minds and passionate people. At AI Knots, we create an environment where creativity, collaboration, and continuous learning come together."
+            Icon={Target}
           />
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map(({ title, description, Icon }) => (
-              <article
+              <GradientCard
+                as="article"
                 key={title}
-                className="site-card flex min-h-[176px] flex-col items-center justify-center !rounded-2xl !p-6 bg-white text-center shadow-[0_8px_24px_rgba(0,0,0,0.06)] lg:min-h-[208px]"
+                className="flex min-h-[176px] flex-col items-center justify-center !p-[var(--card-padding-large)] text-center lg:min-h-[208px]"
               >
-                <Icon className="mb-4 text-[#0b4f4a]" size={26.2} aria-hidden="true" />
+                <Icon className="mb-4 text-[var(--color-primary)]" size={26.2} aria-hidden="true" />
                 <h3 className="mb-3 font-['Manrope'] text-lg font-bold text-black md:text-xl">
                   {title}
                 </h3>
                 <p className="font-['Inter'] text-sm leading-relaxed text-[#475569] md:text-base">
                   {description}
                 </p>
-              </article>
+              </GradientCard>
             ))}
           </div>
         </div>
@@ -127,7 +131,6 @@ export default function Careers() {
       <section className="w-full bg-white py-16 md:py-20">
         <div className="site-container">
           <SectionIntro
-            eyebrow="WHY AI KNOTS"
             title="Life at AI Knots"
             description="We bring together different perspectives, skills, and ideas to create better digital experiences and smarter business solutions."
           />
@@ -156,43 +159,45 @@ export default function Careers() {
             eyebrow="OUR CULTURE"
             title="Explore Career Opportunities"
             description="We bring together different perspectives, skills, and ideas to create better digital experiences and smarter business solutions."
+            Icon={UsersRound}
           />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {careerOpportunities.map(({ category, title, src, alt }) => (
-              <article
+              <GradientCard
+                as="article"
                 key={title}
-                className="flex flex-col overflow-hidden rounded-[19.2px] bg-[#f1f1f1] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
+                className="flex h-full flex-col overflow-hidden"
               >
                 <img
                   src={src}
                   alt={alt}
-                  className="aspect-[2.4/1] w-full rounded-[14.4px] object-cover"
+                  className="aspect-[2.4/1] w-full rounded-[var(--radius-xl)] object-cover"
                   loading="lazy"
                 />
-                <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                  <span className="mb-4 self-start rounded-[9.6px] bg-[rgba(15,118,110,0.2)] px-5 py-2 font-['Inter'] text-base font-bold text-[#0b4f4a] md:text-lg">
+                <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+                  <span className="mb-3 self-start rounded-[var(--radius-md)] bg-[var(--color-primary-light)] px-4 py-1.5 font-['Inter'] text-[length:var(--font-body)] font-bold text-[var(--color-primary)]">
                     {category}
                   </span>
-                  <h3 className="mb-3 font-['Manrope'] text-2xl font-bold text-black md:text-3xl">
+                  <h3 className="mb-3 font-['Manrope'] font-bold text-black">
                     {title}
                   </h3>
-                  <p className="mb-4 font-['Inter'] text-lg text-[#64748b] md:text-xl">
+                  <p className="mb-4 font-['Inter'] text-[length:var(--font-body)] text-[#64748b]">
                     Full-time / Internship
                   </p>
-                  <p className="mb-5 flex-1 font-['Inter'] text-base leading-relaxed text-[#334155] md:text-lg">
+                  <p className="type-lead mb-5 flex-1 font-['Inter'] text-[#334155]">
                     Future of Smart Cities and Technology: How Innovation
                     Transforms Urban Living Introduction read more...
                   </p>
                   <Link
                     to="/contact"
                     aria-label={`View position: ${title}`}
-                    className="inline-flex min-h-16 w-full items-center justify-center rounded-[17.6px] bg-[#0b4f4a] px-5 py-4 font-['Manrope'] text-xl font-semibold text-black transition-colors hover:bg-[#083a36] md:text-2xl"
+                    className="button-primary inline-flex min-h-14 w-full items-center justify-center rounded-[var(--card-radius)] px-5 py-3 font-['Manrope'] text-[length:var(--font-card-title)] font-semibold text-white transition-colors"
                   >
                     View Position
                   </Link>
                 </div>
-              </article>
+              </GradientCard>
             ))}
           </div>
         </div>
