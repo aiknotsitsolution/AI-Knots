@@ -63,7 +63,7 @@ export default function Header() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-xl text-[#0b4f4a] hover:bg-white/40 focus:outline-none"
+              className="min-[1280px]:hidden p-2 rounded-xl text-[#0b4f4a] hover:bg-white/40 focus:outline-none"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X size={22.5} /> : <Menu size={22.5} />}
@@ -75,7 +75,7 @@ export default function Header() {
       {/* Navigation Bar - Exact Figma: Text-[#0b4f4a], Active=Black, Font=22px Manrope Bold */}
       <div className="w-full bg-white border-y border-[rgba(0,0,0,0.15)] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]">
         <div className="max-w-[1382.4px] mx-auto px-6 sm:px-12 lg:px-20">
-          <nav className="hidden xl:flex items-center justify-center gap-10 xl:gap-14 py-3">
+          <nav className="hidden min-[1280px]:flex items-center justify-center gap-10 min-[1366px]:gap-14 py-3">
             {navLinks.map((item) => {
               const active = isActive(item.path);
 
@@ -141,7 +141,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-xl space-y-3">
+        <div className="min-[1280px]:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-xl space-y-3">
           {navLinks.map((item) => (
             <div key={item.name}>
               <Link

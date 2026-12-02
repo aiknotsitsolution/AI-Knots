@@ -14,8 +14,8 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="border-0 border-t border-[#f2f2f2] mt-[30.4px]" />
-        {/* <hr className="w-full h-[1px] min-h-[1px] border-0 bg-[#d1d5db] mt-[38px]" /> */}
+        {/* <hr className="border-0 border-t border-[#f2f2f2] mt-[30.4px]" /> */}
+        <hr className="w-full h-[1px] min-h-[1px] border-0 bg-[#d1d5db] mt-[38px]" />
 
         {/* 5 Column Grid - Figma proportions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[324fr_143fr_220fr_193fr_240fr] gap-x-[46.4px] gap-y-12 mt-[36px] text-center">

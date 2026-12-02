@@ -91,6 +91,41 @@
   animation: slideOutUp 0.45s cubic-bezier(0.55, 0, 0.78, 0) forwards;
 }
 
+.hero-word-slot {
+  display: inline-grid;
+  vertical-align: bottom;
+}
+
+.hero-word-measure,
+.hero-word-typed {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.hero-word-typed {
+  text-align: left;
+}
+
+.hero-word-measure {
+  visibility: hidden;
+}
+
+.hero-word-cursor {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.05em;
+  vertical-align: -0.08em;
+  background-color: currentColor;
+  animation: heroCursorBlink 1s steps(2, end) infinite;
+}
+
+@keyframes heroCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
 
 /* ============================================================
    2. ROOT VARIABLES - RESPONSIVE DESIGN SYSTEM
@@ -549,6 +584,11 @@ h1+p,
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .hero-word-cursor {
+    animation: none !important;
+    opacity: 1;
   }
 
   .figma-gradient-card,

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import
 {
@@ -30,6 +30,7 @@ import
 } from "lucide-react";
 import GradientCard from "../components/Home/GradientCard";
 import PlainCard from "../components/Home/PlainCard";
+import CountUp from "../components/Home/CountUp";
 import HeroPattern from "../components/HeroPattern";
 
 // Rotating word data — colors match Figma spec
@@ -41,11 +42,58 @@ const ROTATING_WORDS = [
 
 const HOLD_MS = 2800;   // visible time per phrase
 const EXIT_MS = 450;    // matches CSS slideOutUp duration
+const TYPEWRITER_INTERVAL_MS = 55;
 
 export default function Home()
 {
   const [displayIndex, setDisplayIndex] = useState(0);
   const [phase, setPhase] = useState("idle"); // "idle" | "exit" | "enter"
+  const statsRef = useRef(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const [typedText, setTypedText] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? ROTATING_WORDS[0].text
+      : ""
+  );
+
+  useEffect(() =>
+  {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() =>
+  {
+    const word = ROTATING_WORDS[displayIndex].text;
+    if (prefersReducedMotion)
+    {
+      setTypedText(word);
+      return;
+    }
+
+    let characterIndex = 0;
+    let timerId;
+    setTypedText("");
+
+    const typeNextCharacter = () =>
+    {
+      characterIndex += 1;
+      setTypedText(word.slice(0, characterIndex));
+      if (characterIndex < word.length)
+      {
+        timerId = window.setTimeout(typeNextCharacter, TYPEWRITER_INTERVAL_MS);
+      }
+    };
+
+    timerId = window.setTimeout(typeNextCharacter, TYPEWRITER_INTERVAL_MS);
+    return () => window.clearTimeout(timerId);
+  }, [displayIndex, prefersReducedMotion]);
 
   useEffect(() =>
   {
@@ -143,9 +191,10 @@ export default function Home()
                   height: "1.3em",
                   verticalAlign: "bottom",
                 }}
-                aria-live="polite"
-                aria-atomic="true"
               >
+                <span className="sr-only" aria-live="polite" aria-atomic="true">
+                  {ROTATING_WORDS[displayIndex].text}
+                </span>
                 <span
                   key={displayIndex}
                   className={`block font-['Manrope'] font-bold tracking-tight whitespace-nowrap ${phase === "exit" ? "hero-word-exit" : "hero-word-enter"}`}
@@ -153,8 +202,17 @@ export default function Home()
                     color: ROTATING_WORDS[displayIndex].color,
                     lineHeight: "1.3",
                   }}
+                  aria-hidden="true"
                 >
-                  {ROTATING_WORDS[displayIndex].text}
+                  <span className="hero-word-slot">
+                    <span className="hero-word-measure">
+                      {ROTATING_WORDS[displayIndex].text}
+                    </span>
+                    <span className="hero-word-typed">
+                      {typedText}
+                      <span className="hero-word-cursor" />
+                    </span>
+                  </span>
                 </span>
               </span>
             </h1>
@@ -362,39 +420,31 @@ export default function Home()
         </div>
 
         {/* Stats Counter Strip - Figma full-width light teal band */}
-        <div className="w-full bg-[#c9dede] py-12 md:py-16">
+        <div ref={statsRef} className="w-full bg-[#c9dede] py-12 md:py-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-black/50">
               <div className="p-4">
-                <span className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2">
-                  220+
-                </span>
+                <CountUp value="220+" className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2" triggerRef={statsRef} />
                 <span className="font-['Poppins'] font-medium text-lg text-[#0b4f4a]">
                   Live setup
                 </span>
               </div>
 
               <div className="p-4">
-                <span className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2">
-                  26,000+
-                </span>
+                <CountUp value="26,000+" className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2" triggerRef={statsRef} />
                 <span className="font-['Poppins'] font-medium text-lg text-[#0b4f4a]">
                   Delegation Processed
                 </span>
               </div>
 
               <div className="p-4">
-                <span className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2">
-                  2,715+
-                </span>
+                <CountUp value="2,715+" className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2" triggerRef={statsRef} />
                 <span className="font-['Poppins'] font-medium text-lg text-[#0b4f4a]">
                   Live FMS
                 </span>
               </div>
 
               <div className="p-4">
-                <span className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2">
-                  12,230+
-                </span>
+                <CountUp value="12,230+" className="font-['Manrope'] font-bold text-4xl sm:text-5xl text-[#0b4f4a] block mb-2" triggerRef={statsRef} />
                 <span className="font-['Poppins'] font-medium text-lg text-[#0b4f4a]">
                   Live setup
                 </span>
