@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
+import ServiceDetail from "./pages/ServiceDetail";
 import RecentWork from "./pages/RecentWork";
 import AiTechnology from "./pages/AiTechnology";
 import TechNews from "./pages/TechNews";
@@ -11,6 +12,8 @@ import Blog from "./pages/Blog";
 import Careers from "./pages/Careers";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+import { services } from "./data/services";
 import { PrivacyPolicy, TermsOfService, CookiePolicy } from "./pages/Legal";
 
 export default function App() {
@@ -21,6 +24,13 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
+          {services.map((service) => (
+            <Route
+              key={service.slug}
+              path={`services/${service.slug}`}
+              element={<ServiceDetail service={service} />}
+            />
+          ))}
           <Route path="recent-work" element={<RecentWork />} />
           <Route path="ai-technology" element={<AiTechnology />} />
           <Route path="tech-news" element={<TechNews />} />
@@ -32,6 +42,7 @@ export default function App() {
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="terms-of-service" element={<TermsOfService />} />
           <Route path="cookie-policy" element={<CookiePolicy />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

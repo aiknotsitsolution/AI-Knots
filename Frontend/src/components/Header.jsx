@@ -1,11 +1,18 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { services } from "../data/services";
+import RollingText from "./RollingText";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const location = useLocation();
+
+  const serviceLinks = services.map((service) => ({
+    name: service.title,
+    path: `/services/${service.slug}`,
+  }));
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -15,14 +22,7 @@ export default function Header() {
       name: "Services",
       path: "/services",
       hasDropdown: true,
-      subItems: [
-        { name: "Flow Management System (FMS)", path: "/services#fms" },
-        { name: "Custom Software Development", path: "/services#development" },
-        { name: "Testing & QA", path: "/services#testing" },
-        { name: "L2 & Product Support", path: "/services#support" },
-        { name: "Digital Marketing & SEO", path: "/services#seo" },
-        { name: "AI & Automation Solutions", path: "/services#ai" },
-      ],
+      subItems: serviceLinks,
     },
     { name: "Blog", path: "/blog" },
     { name: "Ai Technology", path: "/ai-technology" },
@@ -56,9 +56,9 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center justify-center bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-medium text-[12px] lg:text-[16px] px-10 py-3 rounded-[17.6px] shadow-sm transition-all"
+              className="group hidden sm:inline-flex items-center justify-center bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-medium text-[12px] lg:text-[16px] px-10 py-3 rounded-[17.6px] shadow-sm transition-all"
             >
-              Contact Us
+              <RollingText text="Contact Us" hoverText="Let's Talk" />
             </Link>
 
             <button
@@ -153,15 +153,30 @@ export default function Header() {
               >
                 {item.name}
               </Link>
+
+              {item.subItems ? (
+                <div className="mb-2 ml-3 border-l border-[#0b4f4a]/20 pl-3">
+                  {item.subItems.map((sub) => (
+                    <Link
+                      key={sub.name}
+                      to={sub.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
+                    >
+                      {sub.name}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ))}
           <div className="pt-2">
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center bg-[#0b4f4a] text-white font-['Poppins'] font-medium text-lg py-3 rounded-2xl shadow"
+              className="group w-full inline-flex items-center justify-center bg-[#0b4f4a] text-white font-['Poppins'] font-medium text-lg py-3 rounded-2xl shadow"
             >
-              Contact Us
+              <RollingText text="Contact Us" hoverText="Let's Talk" />
             </Link>
           </div>
         </div>

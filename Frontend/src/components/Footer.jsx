@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
+import { services } from "../data/services";
 
 export default function Footer() {
   return (
@@ -80,36 +81,16 @@ export default function Footer() {
               Our Services
             </h3>
             <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[13.6px] text-[#475569]">
-              <li>
-                <Link to="/services#digital-marketing" className="hover:text-[#0b4f4a] transition-colors">
-                  Digital Marketing
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#seo" className="hover:text-[#0b4f4a] transition-colors">
-                  SEO Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#social-media" className="hover:text-[#0b4f4a] transition-colors">
-                  Social Media Marketing
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#paid-ads" className="hover:text-[#0b4f4a] transition-colors">
-                  Paid Advertisement
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#graphic-design" className="hover:text-[#0b4f4a] transition-colors">
-                  Graphic Design
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#local-marketing" className="hover:text-[#0b4f4a] transition-colors">
-                  Local Marketing
-                </Link>
-              </li>
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="hover:text-[#0b4f4a] transition-colors"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

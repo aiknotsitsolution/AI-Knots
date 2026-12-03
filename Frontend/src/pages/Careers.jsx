@@ -10,6 +10,7 @@ import {
 import { Link } from "react-router-dom";
 import { PageIntro, SectionIntro } from "../components/PageSections";
 import GradientCard from "../components/Home/GradientCard";
+import RollingText from "../components/RollingText";
 
 const benefits = [
   {
@@ -192,9 +193,9 @@ export default function Careers() {
                   <Link
                     to="/contact"
                     aria-label={`View position: ${title}`}
-                    className="button-primary inline-flex min-h-14 w-full items-center justify-center rounded-[var(--card-radius)] px-5 py-3 font-['Manrope'] text-[length:var(--font-card-title)] font-semibold text-white transition-colors"
+                    className="button-primary group inline-flex min-h-14 w-full items-center justify-center rounded-[var(--card-radius)] px-5 py-3 font-['Manrope'] text-[length:var(--font-card-title)] font-semibold text-white transition-colors"
                   >
-                    View Position
+                    <RollingText text="View Position" hoverText="Apply now" />
                   </Link>
                 </div>
               </GradientCard>

@@ -258,6 +258,74 @@ h1+p,
   font-size: inherit;
 }
 
+/* Subtle, layout-stable section reveals used by <Reveal /> */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rolling text micro-interaction for key CTA buttons */
+.rolling-text {
+  line-height: inherit;
+}
+
+.rolling-text-mask {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  overflow: hidden;
+  line-height: inherit;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.rolling-text-row {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  line-height: inherit;
+}
+
+.rolling-text-row-hover {
+  transform: translateY(100%);
+}
+
+.rolling-text-char {
+  display: inline-block;
+  white-space: pre;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--char-index, 0) * 18ms);
+  will-change: transform;
+}
+
+a:hover .rolling-text-char,
+a:focus-visible .rolling-text-char,
+button:hover .rolling-text-char,
+button:focus-visible .rolling-text-char,
+.rolling-text:hover .rolling-text-char,
+.rolling-text:focus-visible .rolling-text-char {
+  transform: translateY(-100%);
+}
+
+a:hover .rolling-text-row-hover .rolling-text-char,
+a:focus-visible .rolling-text-row-hover .rolling-text-char,
+button:hover .rolling-text-row-hover .rolling-text-char,
+button:focus-visible .rolling-text-row-hover .rolling-text-char,
+.rolling-text:hover .rolling-text-row-hover .rolling-text-char,
+.rolling-text:focus-visible .rolling-text-row-hover .rolling-text-char {
+  transform: translateY(-100%);
+}
+
 /* ============================================================
    6. FONT UTILITY CLASSES
    ============================================================ */
@@ -609,5 +677,29 @@ h1+p,
   .figma-gradient-card:hover {
     --card-angle: 90deg;
     transform: none !important;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .rolling-text-char,
+  a:hover .rolling-text-char,
+  a:focus-visible .rolling-text-char,
+  button:hover .rolling-text-char,
+  button:focus-visible .rolling-text-char,
+  .rolling-text:hover .rolling-text-char,
+  .rolling-text:focus-visible .rolling-text-char,
+  a:hover .rolling-text-row-hover .rolling-text-char,
+  a:focus-visible .rolling-text-row-hover .rolling-text-char,
+  button:hover .rolling-text-row-hover .rolling-text-char,
+  button:focus-visible .rolling-text-row-hover .rolling-text-char,
+  .rolling-text:hover .rolling-text-row-hover .rolling-text-char,
+  .rolling-text:focus-visible .rolling-text-row-hover .rolling-text-char {
+    transform: none !important;
+    transition: none !important;
   }
 }

@@ -1,114 +1,188 @@
-
 import React from "react";
-import { ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Code2,
+  Headphones,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Workflow,
+} from "lucide-react";
+import PageMeta from "../components/PageMeta";
+import { PageIntro } from "../components/PageSections";
+import Reveal from "../components/Reveal";
+import RollingText from "../components/RollingText";
+import GradientCard from "../components/Home/GradientCard";
+import { services } from "../data/services";
 
-export default function Services()
-{
-  const servicesList = [
-    {
-      id: "01",
-      title: "Custom Software Development",
-      image: "/services/01-custom-software-development.webp",
-      desc: "Build powerful, tailor-made software solutions, web applications, and business tools designed to meet your unique needs and drive growth.",
-    },
-    {
-      id: "02",
-      title: "Web Design & Development",
-      image: "/services/02-web-design-development.webp",
-      desc: "Create engaging, responsive websites and e-commerce experiences that strengthen your digital presence and connect you with your audience.",
-    },
-    {
-      id: "03",
-      title: "AI & Business Process Automation",
-      image: "/services/03-ai-business-process-automation.webp",
-      desc: "Simplify complex workflows with intelligent automation that reduces repetitive tasks, improves efficiency, and streamlines business operations.",
-    },
-    {
-      id: "04",
-      title: "Digital Marketing",
-      image: "/services/04-digital-marketing.webp",
-      desc: "Strengthen your online presence with result-driven marketing strategies that improve visibility, engage audiences, and drive business growth.",
-    },
-    {
-      id: "05",
-      title: "BPO Solutions",
-      image: "/services/05-bpo-solutions.webp",
-      desc: "Streamline business operations with reliable support, efficient process management, and practical solutions that improve productivity and simplify daily tasks.",
-    },
-  ];
+const iconMap = {
+  Workflow,
+  Code2,
+  ShieldCheck,
+  Headphones,
+  TrendingUp,
+  Sparkles,
+};
 
+export default function Services() {
   return (
-    <main className="w-full bg-[#f6f7f9]">
+    <div className="w-full bg-[#f6f7f9]">
+      <PageMeta
+        title="Services"
+        description="Explore AI Knots IT services: Flow Management System, custom software development, testing and QA, L2 product support, digital marketing and SEO, and AI automation."
+      />
 
-      {/* PAGE HEADING */}
-      <section className="w-full pt-12 md:pt-14 pb-7 md:pb-8">
-        <div className="max-w-[960px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
+      <PageIntro
+        eyebrow="OUR EXPERTISE"
+        title="Services built around how your business actually works"
+        description="From day-to-day operations to product engineering and growth, we bring the right mix of strategy, delivery, and support to every engagement."
+        Icon={ShieldCheck}
+      >
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/contact"
+            className="group inline-flex items-center gap-2 rounded-[18px] bg-[#0b4f4a] px-7 py-3.5 font-['Poppins'] font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#083a36]"
+          >
+            <RollingText text="Talk to our team" hoverText="Start a project" />
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <a
+            href="#service-list"
+            className="inline-flex items-center gap-2 rounded-[18px] border-2 border-[#0b4f4a] px-7 py-3.5 font-['Poppins'] font-semibold text-[#0b4f4a] transition-colors hover:bg-[#0b4f4a]/5"
+          >
+            Browse services
+          </a>
+        </div>
+      </PageIntro>
 
-          <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
-            <ShieldCheck size={12} />
-            <span>OUR EXPERTISE</span>
+      <section id="service-list" className="w-full scroll-mt-24 py-16 md:py-20">
+        <div className="site-container">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {services.map((service, index) => {
+              const Icon = iconMap[service.icon] || Sparkles;
+
+              return (
+                <Reveal key={service.slug} delay={index * 60}>
+                  <GradientCard className="flex h-full min-h-0 flex-col p-5 md:p-6">
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="group block overflow-hidden rounded-[14px] bg-slate-200"
+                      aria-label={`Explore ${service.shortTitle}`}
+                    >
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        loading="lazy"
+                        className="aspect-[1.8] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </Link>
+
+                    <div className="mt-5 flex items-start gap-3">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c9e1de] text-[#0b4f4a]">
+                        <Icon size={22} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="font-['Inter'] text-xs font-bold uppercase tracking-[0.16em] text-[#0b4f4a]">
+                          {service.order}
+                        </p>
+                        <h2 className="mt-1 font-['Manrope'] font-bold text-lg text-black md:text-xl">
+                          {service.title}
+                        </h2>
+                      </div>
+                    </div>
+
+                    <p className="mt-3 font-['Inter'] text-sm leading-relaxed text-[#404040]">
+                      {service.summary}
+                    </p>
+
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-[#0b4f4a] px-5 py-2.5 font-['Inter'] text-sm font-semibold text-white transition-colors hover:bg-[#083c38]"
+                    >
+                      Explore service
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </GradientCard>
+                </Reveal>
+              );
+            })}
           </div>
-
-          <h1 className="font-['Manrope'] font-bold text-black mb-4">
-            Our Services
-          </h1>
-
-          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[600px] leading-relaxed">
-            We bring together technical expertise and creative thinking to deliver solutions that address business challenges and create new opportunities.
-          </p>
-
         </div>
       </section>
 
-      {/* SERVICES GRID */}
-      <section className="w-full pb-16 md:pb-20">
-        <div className="max-w-[960px] mx-auto px-5 sm:px-8">
+      <section className="w-full bg-white py-16 md:py-20">
+        <div className="site-container grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <p className="mb-3 font-['Inter'] text-sm font-bold uppercase tracking-[0.18em] text-[#0b4f4a]">
+              One partner, end to end
+            </p>
+            <h2 className="type-section-title mb-5 font-['Manrope'] font-bold text-black">
+              Strategy, delivery, and support without handoff gaps.
+            </h2>
+            <p className="font-['Inter'] text-base leading-relaxed text-slate-600 md:text-lg">
+              Many teams end up coordinating a strategy consultant, a build
+              vendor, a QA partner, and a support desk. We keep those
+              conversations connected so decisions, code, and customer context
+              do not get lost between suppliers.
+            </p>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-            {servicesList.map((service, index) => (
-              <div
-                key={service.id}
-                className={`${index === 4
-                    ? "md:col-span-2 flex justify-center"
-                    : ""
-                  }`}
-              >
-                <article
-                  id={`service-${service.id}`}
-                  className={`figma-gradient-card w-full ${index === 4 ? "md:!w-1/2" : ""
-                    } text-center`}
+          <Reveal delay={100}>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {[
+                {
+                  title: "Senior-led delivery",
+                  text: "The people who plan the work stay close to the work.",
+                },
+                {
+                  title: "Clear communication",
+                  text: "Short updates, visible priorities, and no surprise scope.",
+                },
+                {
+                  title: "Maintainable systems",
+                  text: "Documented decisions and code your team can own.",
+                },
+                {
+                  title: "Long-term thinking",
+                  text: "Support and improvement are part of the plan from day one.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5"
                 >
-
-                  {/* SERVICE IMAGE */}
-                  <div className="w-full aspect-[2.07] rounded-[11.2px] overflow-hidden bg-slate-200">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
-                  </div>
-
-                  {/* SERVICE TITLE */}
-                  <h2 className="font-['Manrope'] font-bold text-[12px] md:text-[12px] text-black mt-2 mb-2">
-                    {service.id}. {service.title}
-                  </h2>
-
-                  {/* SERVICE DESCRIPTION */}
-                  <p className="font-['Inter'] text-[12px] md:text-[12px] text-[#404040] leading-[1.5]">
-                    {service.desc}
+                  <h3 className="mb-2 font-['Manrope'] font-bold text-base text-black">
+                    {item.title}
+                  </h3>
+                  <p className="font-['Inter'] text-sm leading-relaxed text-slate-600">
+                    {item.text}
                   </p>
-
-                </article>
-              </div>
-            ))}
-
-          </div>
-
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-    </main>
+      <section className="w-full bg-[#cbdedc] py-12 md:py-16">
+        <div className="site-container flex flex-col items-center text-center">
+          <h2 className="type-section-title mb-4 max-w-4xl font-['Manrope'] font-bold leading-tight">
+            Not sure which service is the right starting point?
+          </h2>
+          <p className="type-lead mb-8 max-w-3xl font-['Inter'] text-gray-700">
+            Tell us what is slowing your team down. We will help you choose the
+            smallest useful engagement, not the biggest possible one.
+          </p>
+          <Link
+            to="/contact"
+            className="group inline-flex items-center gap-3 rounded-[22px] bg-[#0b4f4a] px-9 py-4 font-['Poppins'] font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#083a36]"
+          >
+            <RollingText text="Start a conversation" hoverText="Let's talk" />
+            <ArrowRight size={19} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

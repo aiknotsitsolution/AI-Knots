@@ -2,6 +2,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, ExternalLink, ArrowRight } from "lucide-react";
+import RollingText from "../components/RollingText";
 
 export default function RecentWork() {
   const projects = [
@@ -118,9 +119,9 @@ export default function RecentWork() {
           {/* CTA Button */}
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3  bg-[#0b4f4a] text-white hover: font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[17.6px] shadow-lg transition-all transform hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-3  bg-[#0b4f4a] text-white hover: font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[17.6px] shadow-lg transition-all transform hover:-translate-y-0.5"
           >
-            <span>Start a Conversation</span>
+            <RollingText text="Start a Conversation" hoverText="Let's talk" />
             <ArrowRight size={12} />
           </Link>
 

@@ -1,7 +1,14 @@
 import React from "react";
 import HeroPattern from "./HeroPattern";
 
-export function PageIntro({ eyebrow, title, description, Icon, patterned = false }) {
+export function PageIntro({
+  eyebrow,
+  title,
+  description,
+  Icon,
+  patterned = false,
+  children,
+}) {
   return (
     <section
       className={`relative w-full text-center ${
@@ -24,6 +31,7 @@ export function PageIntro({ eyebrow, title, description, Icon, patterned = false
         <p className="max-w-[720px] font-['Inter'] text-lg leading-relaxed text-[#475569] md:text-[17.6px]">
           {description}
         </p>
+        {children}
       </div>
     </section>
   );

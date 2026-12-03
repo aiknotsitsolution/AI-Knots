@@ -32,6 +32,7 @@ import GradientCard from "../components/Home/GradientCard";
 import PlainCard from "../components/Home/PlainCard";
 import CountUp from "../components/Home/CountUp";
 import HeroPattern from "../components/HeroPattern";
+import RollingText from "../components/RollingText";
 
 // Rotating word data — colors match Figma spec
 const ROTATING_WORDS = [
@@ -229,9 +230,9 @@ export default function Home()
           <div className="flex flex-wrap items-center justify-center gap-6 mb-0">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[20.8px] px-10 sm:px-14 py-5 rounded-[17.6px] shadow-md transition-all transform hover:-translate-y-0.5"
+              className="group inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[20.8px] px-10 sm:px-14 py-5 rounded-[17.6px] shadow-md transition-all transform hover:-translate-y-0.5"
             >
-              <span>Schedule a demo</span>
+              <RollingText text="Schedule a demo" hoverText="Book your call" />
               <ArrowRight size={21.2} />
             </Link>
 
