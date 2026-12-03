@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import {
-  MapPin,
-  Clock,
+  Building2,
+  Briefcase,
   Phone,
   Mail,
   Send,
@@ -229,65 +229,93 @@ export default function Contact() {
           <div className="lg:col-span-5 rounded-[22.4px] overflow-hidden border border-slate-200 shadow-sm h-[320px] lg:h-auto min-h-[336px] relative bg-slate-100">
             <iframe
               title="AI KNOTS Bhopal Office Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.1923485741517!2d77.43285747510103!3d23.236109979024256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c42674e5025a1%3A0x6b09f7a75044458b!2sZone-II%2C%20Maharana%20Pratap%20Nagar%2C%20Bhopal%2C%20Madhya%20Pradesh%20462011!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-              className="w-full h-full border-0 grayscale"
+              src="https://maps.google.com/maps?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011&output=embed"
+              className="w-full h-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
           </div>
         </div>
+      </section>
 
-        {/* 3 Detail Cards - Exact Figma: Office Address, Working Hours, Phone & Email */}
-        <h2 className="type-section-title font-['Manrope'] font-bold text-black text-center mt-14 mb-8">
-          Contact Information
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: Office Address */}
-          <div className="site-card bg-white border border-slate-200 shadow-sm flex flex-col items-center text-center">
-            <div className="p-4 bg-teal-50 rounded-2xl text-[#0b4f4a] mb-5">
-              <MapPin size={28.8} />
-            </div>
-            <h3 className="font-['Manrope'] font-bold text-2xl text-black mb-3">
-              Office Address
-            </h3>
-            <p className="font-['Inter'] text-slate-600 text-base leading-relaxed">
-              103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal - 462011, Madhya Pradesh, India
-            </p>
-          </div>
+      {/* Contact Information */}
+      <section className="w-full bg-[#f8fafc] py-8 md:py-10">
+        <div className="max-w-[1254.4px] mx-auto w-full px-4 sm:px-8">
+          <div className="rounded-2xl bg-white p-5 md:p-7">
+            <h2 className="type-section-title mb-5 text-left font-['Manrope'] font-bold text-black">
+              Contact Information
+            </h2>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.82fr]">
+              <div className="flex min-h-[188px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#e2eee8] text-[#0b4f4a]">
+                    <Building2 size={24} />
+                  </div>
+                  <h3 className="font-['Manrope'] text-xl font-bold text-black">
+                    Office Address
+                  </h3>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 max-w-[360px] font-['Inter'] text-[15px] leading-[1.5] text-slate-600 hover:text-[#0b4f4a] hover:underline"
+                >
+                  103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal -
+                  462011, Madhya Pradesh, India
+                </a>
+              </div>
 
-          {/* Card 2: Working Hours */}
-          <div className="site-card bg-white border border-slate-200 shadow-sm flex flex-col items-center text-center">
-            <div className="p-4 bg-teal-50 rounded-2xl text-[#0b4f4a] mb-5">
-              <Clock size={28.8} />
-            </div>
-            <h3 className="font-['Manrope'] font-bold text-2xl text-black mb-3">
-              Working Hours
-            </h3>
-            <p className="font-['Inter'] text-slate-600 text-base leading-relaxed">
-              Mon – Sat: 10:00 AM – 7:00 PM<br />
-              Sunday: Closed
-            </p>
-          </div>
+              <div className="flex min-h-[188px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#e2eee8] text-[#0b4f4a]">
+                    <Briefcase size={24} />
+                  </div>
+                  <h3 className="font-['Manrope'] text-xl font-bold text-black">
+                    Working Hours
+                  </h3>
+                </div>
+                <p className="mt-2 font-['Inter'] text-[15px] leading-[1.5] text-slate-600">
+                  Mon – Sat: 10:00 AM – 7:00 PM<br />
+                  Sunday: Closed
+                </p>
+              </div>
 
-          {/* Card 3: Phone & Email */}
-          <div className="site-card bg-white border border-slate-200 shadow-sm flex flex-col items-center text-center">
-            <div className="p-4 bg-teal-50 rounded-2xl text-[#0b4f4a] mb-5">
-              <Phone size={28.8} />
+              <div className="flex flex-col gap-2 md:col-span-2 lg:col-span-1">
+                <div className="flex min-h-[90px] items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#e2eee8] text-[#0b4f4a]">
+                    <Phone size={22} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-['Manrope'] text-lg font-bold text-black">
+                      Phone
+                    </h3>
+                    <a
+                      href="tel:+919630466070"
+                      className="font-['Inter'] text-[15px] text-slate-600 hover:text-[#0b4f4a] hover:underline"
+                    >
+                      +91 9630466070
+                    </a>
+                  </div>
+                </div>
+                <div className="flex min-h-[90px] items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#e2eee8] text-[#0b4f4a]">
+                    <Mail size={22} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-['Manrope'] text-lg font-bold text-black">
+                      Email
+                    </h3>
+                    <a
+                      href="mailto:support@aiknotsit.com"
+                      className="break-all font-['Inter'] text-[15px] text-slate-600 hover:text-[#0b4f4a] hover:underline"
+                    >
+                      support@aiknotsit.com
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h3 className="font-['Manrope'] font-bold text-2xl text-black mb-3">
-              Get In Touch
-            </h3>
-            <p className="font-['Inter'] text-slate-600 text-base leading-relaxed">
-              Phone:{" "}
-              <a href="tel:+919630466070" className="text-[#0b4f4a] font-semibold hover:underline">
-                +91 9630466070
-              </a>
-              <br />
-              Email:{" "}
-              <a href="mailto:support@aiknotsit.com" className="text-[#0b4f4a] font-semibold hover:underline">
-                support@aiknotsit.com
-              </a>
-            </p>
           </div>
         </div>
       </section>

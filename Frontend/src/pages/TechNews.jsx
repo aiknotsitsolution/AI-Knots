@@ -60,7 +60,11 @@ export default function TechNews() {
           </p>
         </div>
       </section>
-      <ArticleListing categories={categories} posts={articles} />
+      <ArticleListing
+        categories={categories}
+        posts={articles}
+        shareBasePath="/tech-news"
+      />
     </main>
   );
 }

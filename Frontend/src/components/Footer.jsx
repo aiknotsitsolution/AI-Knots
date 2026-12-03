@@ -1,12 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail } from "lucide-react";
+import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { services } from "../data/services";
 
 export default function Footer() {
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const updateBackToTopVisibility = () => {
+      setShowBackToTop(window.scrollY > 160);
+    };
+
+    updateBackToTopVisibility();
+    window.addEventListener("scroll", updateBackToTopVisibility, {
+      passive: true,
+    });
+    return () =>
+      window.removeEventListener("scroll", updateBackToTopVisibility);
+  }, []);
+
   return (
-    <footer className="w-full bg-white border-t border-[#f2f2f2] pt-[52px] pb-10">
-      <div className="max-w-[1304px] mx-auto px-6">
+    <footer className="w-full border-t border-[#f2f2f2] bg-white pt-[52px]">
+      <div className="mx-auto max-w-[1304px] px-6 pb-8">
         {/* Top Callout Heading */}
         <div className="text-center">
           <h2 className="type-section-title text-[clamp(1.36rem,2.3vw,1.98rem)] font-['Manrope'] font-bold text-black tracking-tight leading-[1.15]">
@@ -139,21 +154,34 @@ export default function Footer() {
               <h3 className="font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
                 Contact
               </h3>
-              <div className="flex items-center justify-center gap-2 text-[#475569] text-[15.2px]">
-                <Mail size={15.2} className="text-[#0b4f4a] shrink-0" />
-                <a
-                  href="mailto:support@aiknotsit.com"
-                  className="hover:text-[#0b4f4a] underline transition-colors break-all"
-                >
-                  support@aiknotsit.com
-                </a>
-              </div>
-              <Link
-                to="/contact"
-                className="font-['Outfit'] text-[15.2px] text-[#475569] hover:text-[#0b4f4a] transition-colors"
+              <a
+                href="https://maps.google.com/?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011"
+                target="_blank"
+                rel="noreferrer"
+                className="group flex w-full items-start gap-2 text-left text-[15.2px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
               >
-                Contact Support
-              </Link>
+                <MapPin size={15.2} className="mt-1 shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
+                <span>
+                  103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal -
+                  462011, Madhya Pradesh, India
+                </span>
+              </a>
+              <a
+                href="tel:+919630466070"
+                className="group flex items-center justify-center gap-2 text-[15.2px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+              >
+                <Phone size={15.2} className="shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
+                <span>+91 9630466070</span>
+              </a>
+              <a
+                href="mailto:support@aiknotsit.com"
+                className="group flex items-center justify-center gap-2 text-[15.2px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a]"
+              >
+                <Mail size={15.2} className="shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
+                <span className="break-all underline decoration-transparent transition-colors group-hover:decoration-current">
+                  support@aiknotsit.com
+                </span>
+              </a>
             </div>
 
             {/* Social Icons */}
@@ -212,15 +240,78 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
-        <hr className="border-0 border-t border-[#cccccc] mt-[29.6px]" />
+      </div>
 
-        {/* Copyright */}
-        <div className="text-center mt-[36px]">
-          <p className="font-['Inter'] font-normal text-[15.2px] text-[#475569]">
-            Copyright &copy; 2026 <span className="font-semibold text-[#1e1e1e]">AI KNOTS</span>. All Rights Reserved.
+      <div className="w-full border-t border-slate-200">
+        <div className="mx-auto flex max-w-[1304px] flex-col items-center justify-between gap-3 px-6 py-5 text-center sm:flex-row sm:text-left">
+          <p className="font-['Inter'] text-sm text-[#475569]">
+            © 2026{" "}
+            <Link
+              to="/"
+              className="inline-block font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+            >
+              AI Knots IT Solution
+            </Link>
+            . All rights reserved.
           </p>
+          <nav
+            aria-label="Footer legal links"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-['Inter'] text-sm text-[#475569] sm:justify-end"
+          >
+            <Link
+              to="/privacy-policy"
+              className="inline-block transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms-of-service"
+              className="inline-block transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+            >
+              Terms of Service
+            </Link>
+            <Link
+              to="/cookie-policy"
+              className="inline-block transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+            >
+              Cookie Policy
+            </Link>
+          </nav>
         </div>
+      </div>
+
+      <div className="fixed bottom-4 right-4 z-[60] flex items-center gap-3 sm:bottom-6 sm:right-6">
+        <a
+          href="https://wa.me/919630466070"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          title="Chat with us"
+          className="group flex size-14 items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
+        >
+          <MessageCircle
+            size={26}
+            strokeWidth={2}
+            className="transition-transform duration-200 group-hover:scale-110"
+            aria-hidden="true"
+          />
+        </a>
+        {showBackToTop && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+            title="Back to top"
+            className="group flex size-14 items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
+          >
+            <ArrowUp
+              size={26}
+              strokeWidth={2}
+              className="transition-transform duration-200 group-hover:scale-110"
+              aria-hidden="true"
+            />
+          </button>
+        )}
       </div>
     </footer>
   );
