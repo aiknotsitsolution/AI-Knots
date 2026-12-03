@@ -6,7 +6,7 @@
 30-11-2026  11:44 AM    <DIR>          .
 30-11-2026  12:04 PM    <DIR>          ..
 30-11-2026  10:58 AM               473 arrow-down.svg
-30-11-2026  10:58 AM           101,679 figma-logo.png
+30-11-2026  10:58 AM           101,679 logo-lighttheme.png
 30-11-2026  10:58 AM             1,019 footer-facebook.svg
 30-11-2026  10:58 AM             2,394 footer-instagram.svg
 30-11-2026  10:58 AM             1,373 footer-linkedin.svg

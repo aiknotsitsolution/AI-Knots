@@ -6,7 +6,7 @@ import RollingText from "./RollingText";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdown, setServicesDropdown] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const location = useLocation();
 
   const serviceLinks = services.map((service) => ({
@@ -27,9 +27,15 @@ export default function Header() {
     { name: "Blog", path: "/blog" },
     { name: "Ai Technology", path: "/ai-technology" },
     { name: "Tech News", path: "/tech-news" },
-    { name: "Careers", path: "/careers" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Contact", path: "/contact" },
+    {
+      name: "Contact",
+      path: "/contact",
+      hasDropdown: true,
+      subItems: [
+        { name: "Careers", path: "/careers" },
+        { name: "Gallery", path: "/gallery" },
+      ],
+    },
   ];
 
   const isActive = (path) => {
@@ -46,9 +52,9 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <img
-              src="/figma-logo.png"
+              src="/logo-lighttheme.png"
               alt="AI KNOTS IT Solution"
-              className="h-12 sm:h-14 w-auto object-contain"
+              className="h-14 sm:h-16 w-auto object-contain"
             />
           </Link>
 
@@ -84,8 +90,8 @@ export default function Header() {
                   <div
                     key={item.name}
                     className="relative"
-                    onMouseEnter={() => setServicesDropdown(true)}
-                    onMouseLeave={() => setServicesDropdown(false)}
+                    onMouseEnter={() => setOpenDropdown(item.name)}
+                    onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <Link
                       to={item.path}
@@ -99,13 +105,13 @@ export default function Header() {
                       <ChevronDown
                         size={12}
                         className={`transition-transform duration-200 ${
-                          servicesDropdown ? "rotate-180" : ""
+                          openDropdown === item.name ? "rotate-180" : ""
                         }`}
                       />
                     </Link>
 
-                    {servicesDropdown && (
-                      <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 z-50 animate-in fade-in duration-150">
+                    {openDropdown === item.name && (
+                      <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 z-50 animate-in fade-in duration-150">
                         {item.subItems.map((sub) => (
                           <Link
                             key={sub.name}
