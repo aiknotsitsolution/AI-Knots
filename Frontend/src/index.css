@@ -356,12 +356,18 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
   initial-value: 90deg;
 }
 
+@keyframes figma-card-border-spin {
+  from { --card-angle: 90deg; }
+  to { --card-angle: 450deg; }
+}
+
 /* ============================================================
    8. FIGMA GRADIENT BORDER CARDS
    ============================================================ */
 
 .figma-gradient-card {
   --card-angle: 90deg;
+  --card-border-paint: #ffffff;
 
   position: relative;
   width: 100%;
@@ -369,33 +375,17 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
 
   padding: var(--card-padding);
   border-radius: var(--card-radius);
-  border: 1.6px solid transparent;
+  border: 2.5px solid transparent;
 
   background:
     linear-gradient(135deg,
       var(--card-fill-start, #ffffff),
       var(--card-fill-end, #f8f8f8)) padding-box,
-
-    conic-gradient(from var(--card-angle),
-
-      rgba(64, 64, 64, 0.35) 0%,
-      rgba(64, 64, 64, 0.20) 9%,
-      rgba(255, 255, 255, 0.8) 17%,
-      rgba(255, 255, 255, 0.8) 30%,
-      rgba(255, 255, 255, 0) 34%,
-      rgba(255, 255, 255, 0) 44%,
-      rgba(64, 64, 64, 0.25) 52%,
-      rgba(205, 205, 205, 0.5) 56%,
-      rgba(205, 205, 205, 0.5) 60%,
-      rgba(255, 255, 255, 0) 64%,
-      rgba(255, 255, 255, 0) 82%,
-      rgba(255, 255, 255, 0) 91%,
-      rgba(64, 64, 64, 0.35) 100%) border-box;
+    var(--card-border-paint) border-box;
 
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.055);
 
   transition:
-    --card-angle 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s ease,
     transform 0.35s ease;
 }
@@ -404,8 +394,16 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
 
 @media (hover: hover) and (pointer: fine) {
   .figma-gradient-card:hover {
-    --card-angle: 270deg;
-
+    --card-border-paint: conic-gradient(
+      from var(--card-angle),
+      #c9e3e0 0deg,
+      #e5e9e8 72deg,
+      #bcd9d5 145deg,
+      #f2f4f3 220deg,
+      #bcd9d5 292deg,
+      #c9e3e0 360deg
+    );
+    animation: figma-card-border-spin 1.8s linear infinite;
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.11);
     transform: translateY(-2.4px);
   }
@@ -676,6 +674,7 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
 
   .figma-gradient-card:hover {
     --card-angle: 90deg;
+    animation: none !important;
     transform: none !important;
   }
 

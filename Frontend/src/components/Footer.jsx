@@ -29,7 +29,7 @@ export default function Footer() {
                 className="h-[80px] w-auto object-contain"
               />
             </Link>
-            <p className="font-['Outfit'] font-normal text-[15.2px] text-[#475569] leading-[1.45]">
+            <p className="w-full text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569] leading-[1.45]">
               We help businesses transform and grow through innovative technology,
               smart digital solutions, and intelligent automation that simplify operations
               and drive lasting results.
@@ -38,13 +38,23 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
+            <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
               Quick Links
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
+            <ul className="flex w-full flex-col items-start gap-3 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
               <li>
                 <Link to="/" className="hover:text-[#0b4f4a] transition-colors">
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" className="hover:text-[#0b4f4a] transition-colors">
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="hover:text-[#0b4f4a] transition-colors">
+                  Services
                 </Link>
               </li>
               <li>
@@ -58,16 +68,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-[#0b4f4a] transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="hover:text-[#0b4f4a] transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
                 <Link to="/ai-technology" className="hover:text-[#0b4f4a] transition-colors">
                   Ai technology
                 </Link>
@@ -77,29 +77,44 @@ export default function Footer() {
 
           {/* Col 3: Our Services */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
+            <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
               Our Services
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="hover:text-[#0b4f4a] transition-colors"
-                  >
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
+            <ul className="flex w-full flex-col items-start gap-3 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
+              {[...services]
+                .sort((a, b) => {
+                  const titleA =
+                    a.slug === "flow-management-system" ? a.shortTitle : a.title;
+                  const titleB =
+                    b.slug === "flow-management-system" ? b.shortTitle : b.title;
+                  return titleA.length - titleB.length;
+                })
+                .map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="hover:text-[#0b4f4a] transition-colors"
+                    >
+                      {service.slug === "flow-management-system"
+                        ? service.shortTitle
+                        : service.title}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
 
           {/* Col 4: Legal & Policies */}
           <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
+            <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
               Legal &amp; Policies
             </h3>
-            <ul className="flex flex-col gap-3 font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
+            <ul className="flex w-full flex-col items-start gap-3 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
+              <li>
+                <Link to="/cookie-policy" className="hover:text-[#0b4f4a] transition-colors">
+                  Cookie Policy
+                </Link>
+              </li>
               <li>
                 <Link to="/privacy-policy" className="hover:text-[#0b4f4a] transition-colors">
                   Legal Center
@@ -113,11 +128,6 @@ export default function Footer() {
               <li>
                 <Link to="/terms-of-service" className="hover:text-[#0b4f4a] transition-colors">
                   Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/cookie-policy" className="hover:text-[#0b4f4a] transition-colors">
-                  Cookie Policy
                 </Link>
               </li>
             </ul>
@@ -156,46 +166,46 @@ export default function Footer() {
                   href="https://wa.me/919630466070"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
+                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#25D366]"
                   aria-label="WhatsApp"
                 >
-                  <img src="/footer-whatsapp.svg" alt="WhatsApp" className="size-[26.4px] object-contain" />
+                  <img src="/footer-whatsapp.svg" alt="WhatsApp" className="size-[26.4px] object-contain transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert" />
                 </a>
                 <a
                   href="https://facebook.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
+                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#1877F2]"
                   aria-label="Facebook"
                 >
-                  <img src="/footer-facebook.svg" alt="Facebook" className="size-[26.4px] object-contain" />
+                  <img src="/footer-facebook.svg" alt="Facebook" className="size-[26.4px] object-contain transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert" />
                 </a>
                 <a
                   href="https://youtube.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
+                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#FF0000]"
                   aria-label="YouTube"
                 >
-                  <img src="/footer-youtube.svg" alt="YouTube" className="size-[26.4px] object-contain" />
+                  <img src="/footer-youtube.svg" alt="YouTube" className="size-[26.4px] object-contain transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert" />
                 </a>
                 <a
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
+                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#0A66C2]"
                   aria-label="LinkedIn"
                 >
-                  <img src="/footer-linkedin.svg" alt="LinkedIn" className="size-[26.4px] object-contain" />
+                  <img src="/footer-linkedin.svg" alt="LinkedIn" className="size-[26.4px] object-contain transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert" />
                 </a>
                 <a
                   href="https://instagram.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-0.5 rounded-full hover:bg-teal-50 transition-colors"
+                  className="group p-0.5 rounded-full bg-clip-padding transition-colors duration-200 hover:bg-gradient-to-tr hover:from-[#FEDA75] hover:via-[#D62976] hover:to-[#4F5BD5]"
                   aria-label="Instagram"
                 >
-                  <img src="/footer-instagram.svg" alt="Instagram" className="size-[26.4px] object-contain" />
+                  <img src="/footer-instagram.svg" alt="Instagram" className="size-[26.4px] object-contain transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert" />
                 </a>
               </div>
             </div>

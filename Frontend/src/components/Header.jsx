@@ -47,14 +47,14 @@ export default function Header() {
   return (
     <header className="w-full sticky top-0 z-50 bg-white">
       {/* Top Banner Bar - Exact Figma: bg-[rgba(15,118,110,0.2)] */}
-      <div className="w-full bg-[rgba(15,118,110,0.2)] px-6 sm:px-12 lg:px-20 py-3">
+      <div className="w-full bg-[rgba(15,118,110,0.2)] px-6 sm:px-12 lg:px-20 py-1">
         <div className="max-w-[1382.4px] mx-auto flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <img
               src="/logo-lighttheme.png"
               alt="AI KNOTS IT Solution"
-              className="h-14 sm:h-16 w-auto object-contain"
+              className="h-16 sm:h-20 w-auto object-contain"
             />
           </Link>
 
