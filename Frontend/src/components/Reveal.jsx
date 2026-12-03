@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from "react";
 export default function Reveal({
   as: Tag = "div",
   delay = 0,
+  threshold = 0.12,
+  rootMargin = "0px 0px -40px 0px",
   className = "",
   children,
   ...props
@@ -30,13 +32,13 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin }
     );
 
     observer.observe(node);
 
     return () => observer.disconnect();
-  }, []);
+  }, [rootMargin, threshold]);
 
   return (
     <Tag

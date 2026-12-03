@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import GradientCard from "../components/Home/GradientCard";
 import RollingText from "../components/RollingText";
+import PixelCurtainImage from "../components/PixelCurtainImage";
 
 export default function About() {
   const whyAiKnots = [
@@ -368,10 +369,11 @@ export default function About() {
           </div>
 
           <div className="w-full max-w-6xl mx-auto rounded-[19.2px] overflow-hidden shadow-lg border border-slate-200">
-            <img
+            <PixelCurtainImage
               src="/team-group.png"
               alt="AI Knots Team"
-              className="w-full h-auto object-cover"
+              className="w-full"
+              imageClassName="h-auto w-full object-cover"
             />
           </div>
         </div>
