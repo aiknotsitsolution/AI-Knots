@@ -605,6 +605,63 @@
   }
 }
 
+.hero-wall-fallback {
+  transition: opacity 260ms ease;
+}
+
+.hero-wall-fallback__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    270px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
+    rgba(11, 79, 74, 0.24) 0%,
+    rgba(11, 79, 74, 0.14) 38%,
+    rgba(11, 79, 74, 0.04) 68%,
+    rgba(11, 79, 74, 0) 100%
+  );
+}
+
+.hero-wall-fallback__bricks {
+  position: absolute;
+  inset: 0;
+  background-image: url('/hero-pattern.png');
+  background-size: 84px 88px;
+  background-repeat: repeat;
+  opacity: 0.14;
+  transform: scale(1.022);
+  transform-origin: var(--hero-mx, 50%) var(--hero-my, 45%);
+  -webkit-mask-image: radial-gradient(
+    155px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    155px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.hero-wall-fallback__relief {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      150px circle at calc(var(--hero-mx, 50%) - 12px) calc(var(--hero-my, 45%) - 18px),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    radial-gradient(
+      180px circle at calc(var(--hero-mx, 50%) + 12px) calc(var(--hero-my, 45%) + 18px),
+      rgba(15, 23, 42, 0.07) 0%,
+      rgba(11, 79, 74, 0.05) 45%,
+      rgba(0, 0, 0, 0) 78%
+    );
+}
+
 
 /* ============================================================
    2. ROOT VARIABLES - RESPONSIVE DESIGN SYSTEM
@@ -1190,7 +1247,8 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
     transform: none !important;
   }
 
-  .pixel-curtain__tiles {
+  .pixel-curtain__tiles,
+  .hero-wall-fallback {
     display: none;
   }
 

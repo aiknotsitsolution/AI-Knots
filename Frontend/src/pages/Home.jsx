@@ -50,6 +50,7 @@ export default function Home()
   const [displayIndex, setDisplayIndex] = useState(0);
   const [phase, setPhase] = useState("idle"); // "idle" | "exit" | "enter"
   const statsRef = useRef(null);
+  const heroRef = useRef(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
@@ -160,9 +161,9 @@ export default function Home()
       {/* ========================================================
           1. HERO SECTION (Exact Figma: Brick Wall Pattern, 48px Headline on One Line)
           ======================================================== */}
-      <section className="w-full relative pt-4 md:pt-6 pb-0 overflow-visible">
+      <section ref={heroRef} className="w-full relative pt-4 md:pt-6 pb-0 overflow-visible">
         {/* Exact Brick Background Pattern from Figma - soft low tint */}
-        <HeroPattern />
+        <HeroPattern interactive containerRef={heroRef} />
 
         <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 z-10">
           <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,0.9fr)] lg:gap-4">
