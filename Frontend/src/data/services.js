@@ -1,14 +1,13 @@
 /**
- * Service content is kept separate from presentation so the landing page and
- * the six detail pages can later be fed by Decap CMS without rewriting the UI.
+ * Service content is kept separate from presentation so the services overview
+ * can be fed by Decap CMS without rewriting the UI.
  *
- * Every service carries its own voice and structure. `icon` values are lucide
- * icon names resolved in ServiceDetail.jsx so each feature, benefit and use
- * case gets a symbol that matches its meaning.
+ * `icon` values are lucide icon names resolved by the services overview.
  */
 export const services = [
   {
     slug: "flow-management-system",
+    category: "Operations & Support",
     order: "01",
     title: "Flow Management System (FMS)",
     shortTitle: "Flow Management System",
@@ -186,6 +185,7 @@ export const services = [
   },
   {
     slug: "custom-software-development",
+    category: "Development",
     order: "02",
     title: "Custom Software Development",
     shortTitle: "Custom Software Development",
@@ -363,6 +363,7 @@ export const services = [
   },
   {
     slug: "testing-qa",
+    category: "Development",
     order: "03",
     title: "Testing & QA",
     shortTitle: "Testing & QA",
@@ -540,6 +541,7 @@ export const services = [
   },
   {
     slug: "l2-product-support",
+    category: "Operations & Support",
     order: "04",
     title: "L2 & Product Support",
     shortTitle: "L2 & Product Support",
@@ -717,6 +719,7 @@ export const services = [
   },
   {
     slug: "digital-marketing-seo",
+    category: "Digital Marketing",
     order: "05",
     title: "Digital Marketing & SEO",
     shortTitle: "Digital Marketing & SEO",
@@ -894,6 +897,7 @@ export const services = [
   },
   {
     slug: "ai-automation-solutions",
+    category: "Development",
     order: "06",
     title: "AI & Automation Solutions",
     shortTitle: "AI & Automation",
@@ -1071,7 +1075,11 @@ export const services = [
   },
 ];
 
-export const getServiceBySlug = (slug) =>
-  services.find((service) => service.slug === slug);
+export const serviceCategories = [
+  ...new Set(services.map((service) => service.category)),
+].map((category) => ({
+    name: category,
+    services: services.filter((service) => service.category === category),
+  }));
 
 export default services;

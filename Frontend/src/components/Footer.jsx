@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { services } from "../data/services";
+import { serviceCategories } from "../data/services";
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -95,28 +95,25 @@ export default function Footer() {
             <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
               Our Services
             </h3>
-            <ul className="flex w-full flex-col items-start gap-3 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
-              {[...services]
-                .sort((a, b) => {
-                  const titleA =
-                    a.slug === "flow-management-system" ? a.shortTitle : a.title;
-                  const titleB =
-                    b.slug === "flow-management-system" ? b.shortTitle : b.title;
-                  return titleA.length - titleB.length;
-                })
-                .map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="hover:text-[#0b4f4a] transition-colors"
-                    >
-                      {service.slug === "flow-management-system"
-                        ? service.shortTitle
-                        : service.title}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
+            {serviceCategories.map((category) => (
+              <div key={category.name} className="w-full">
+                <h4 className="mb-2 w-full text-left font-['Outfit'] text-xs font-semibold uppercase tracking-wide text-[#0b4f4a]">
+                  {category.name}
+                </h4>
+                <ul className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
+                  {category.services.map((service) => (
+                    <li key={service.slug}>
+                      <Link
+                        to={`/services#${service.slug}`}
+                        className="hover:text-[#0b4f4a] transition-colors"
+                      >
+                        {service.shortTitle}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
           {/* Col 4: Legal & Policies */}

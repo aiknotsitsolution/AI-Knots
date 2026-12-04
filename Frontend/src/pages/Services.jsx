@@ -1,5 +1,5 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight,
   Code2,
@@ -26,6 +26,19 @@ const iconMap = {
 };
 
 export default function Services() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const serviceId = location.hash.slice(1);
+    if (!serviceId) return undefined;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(serviceId)?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash]);
+
   return (
     <div className="w-full bg-[#f6f7f9]">
       <PageMeta
@@ -63,48 +76,46 @@ export default function Services() {
               const Icon = iconMap[service.icon] || Sparkles;
 
               return (
-                <Reveal key={service.slug} delay={index * 60}>
-                  <GradientCard className="flex h-full min-h-0 flex-col p-5 md:p-6">
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="group block overflow-hidden rounded-[14px] bg-slate-200"
-                      aria-label={`Explore ${service.shortTitle}`}
-                    >
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        loading="lazy"
-                        className="aspect-[1.8] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </Link>
-
-                    <div className="mt-5 flex items-start gap-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c9e1de] text-[#0b4f4a]">
-                        <Icon size={22} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="font-['Inter'] text-xs font-bold uppercase tracking-[0.16em] text-[#0b4f4a]">
-                          {service.order}
-                        </p>
-                        <h2 className="mt-1 font-['Manrope'] font-bold text-lg text-black md:text-xl">
-                          {service.title}
-                        </h2>
+                <div id={service.slug} key={service.slug} className="scroll-mt-32">
+                  <Reveal delay={index * 60}>
+                    <GradientCard className="flex h-full min-h-0 flex-col p-5 md:p-6">
+                      <div className="block overflow-hidden rounded-[14px] bg-slate-200">
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          loading="lazy"
+                          className="aspect-[1.8] w-full object-cover"
+                        />
                       </div>
-                    </div>
 
-                    <p className="mt-3 font-['Inter'] text-sm leading-relaxed text-[#404040]">
-                      {service.summary}
-                    </p>
+                      <div className="mt-5 flex items-start gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c9e1de] text-[#0b4f4a]">
+                          <Icon size={22} aria-hidden="true" />
+                        </span>
+                        <div>
+                          <p className="font-['Inter'] text-xs font-bold uppercase tracking-[0.16em] text-[#0b4f4a]">
+                            {service.order}
+                          </p>
+                          <h2 className="mt-1 font-['Manrope'] font-bold text-lg text-black md:text-xl">
+                            {service.title}
+                          </h2>
+                        </div>
+                      </div>
 
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-[#0b4f4a] px-5 py-2.5 font-['Inter'] text-sm font-semibold text-white transition-colors hover:bg-[#083c38]"
-                    >
-                      Explore service
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </GradientCard>
-                </Reveal>
+                      <p className="mt-3 font-['Inter'] text-sm leading-relaxed text-[#404040]">
+                        {service.summary}
+                      </p>
+
+                      <Link
+                        to="/contact"
+                        className="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-[#0b4f4a] px-5 py-2.5 font-['Inter'] text-sm font-semibold text-white transition-colors hover:bg-[#083c38]"
+                      >
+                        Discuss this service
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </GradientCard>
+                  </Reveal>
+                </div>
               );
             })}
           </div>

@@ -1,18 +1,13 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { services } from "../data/services";
+import { serviceCategories } from "../data/services";
 import RollingText from "./RollingText";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const location = useLocation();
-
-  const serviceLinks = services.map((service) => ({
-    name: service.title,
-    path: `/services/${service.slug}`,
-  }));
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -22,7 +17,17 @@ export default function Header() {
       name: "Services",
       path: "/services",
       hasDropdown: true,
-      subItems: serviceLinks,
+      subItems: [
+        ...serviceCategories,
+        {
+          name: "Design",
+          services: [
+            { slug: "ui-ux-design", shortTitle: "UI/UX Design", path: "/services/ui-ux-design" },
+            { slug: "web-design-development", shortTitle: "Web Design & Development", path: "/services" },
+            { slug: "branding", shortTitle: "Branding", path: "/services" },
+          ],
+        },
+      ],
     },
     { name: "Blog", path: "/blog" },
     { name: "Ai Technology", path: "/ai-technology" },
@@ -111,16 +116,34 @@ export default function Header() {
                     </Link>
 
                     {openDropdown === item.name && (
-                      <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 z-50 animate-in fade-in duration-150">
-                        {item.subItems.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            className="block px-5 py-3 text-base font-['Manrope'] font-semibold text-slate-700 hover:bg-teal-50 hover:text-[#0b4f4a] transition-colors"
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
+                      <div className="absolute left-0 top-full z-50 w-[min(46rem,calc(100vw-2rem))] rounded-2xl border border-slate-100 bg-white p-5 shadow-xl animate-in fade-in duration-150">
+                        <div className="grid grid-cols-3 gap-5">
+                          {item.subItems.map((category) => (
+                            <section key={category.name}>
+                              <h3 className="mb-2 font-['Inter'] text-xs font-bold uppercase tracking-wider text-[#0b4f4a]">
+                                {category.name}
+                              </h3>
+                              {category.services.map((service) => (
+                                <Link
+                                  key={service.slug}
+                                  to={service.path || `/services#${service.slug}`}
+                                  onClick={(event) => {
+                                    setOpenDropdown(null);
+                                    if (location.pathname === "/services" && !service.path) {
+                                      event.preventDefault();
+                                      document
+                                        .getElementById(service.slug)
+                                        ?.scrollIntoView({ behavior: "smooth" });
+                                    }
+                                  }}
+                                  className="block rounded-lg px-2 py-2 text-sm font-['Manrope'] font-semibold text-slate-700 hover:bg-teal-50 hover:text-[#0b4f4a] transition-colors"
+                                >
+                                  {service.shortTitle}
+                                </Link>
+                              ))}
+                            </section>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -162,15 +185,30 @@ export default function Header() {
 
               {item.subItems ? (
                 <div className="mb-2 ml-3 border-l border-[#0b4f4a]/20 pl-3">
-                  {item.subItems.map((sub) => (
-                    <Link
-                      key={sub.name}
-                      to={sub.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
-                    >
-                      {sub.name}
-                    </Link>
+                  {item.subItems.map((category) => (
+                    <section key={category.name} className="py-2">
+                      <h3 className="mb-1 font-['Inter'] text-xs font-bold uppercase tracking-wider text-[#0b4f4a]">
+                        {category.name}
+                      </h3>
+                      {category.services.map((service) => (
+                        <Link
+                          key={service.slug}
+                          to={service.path || `/services#${service.slug}`}
+                          onClick={(event) => {
+                            setMobileMenuOpen(false);
+                            if (location.pathname === "/services" && !service.path) {
+                              event.preventDefault();
+                              document
+                                .getElementById(service.slug)
+                                ?.scrollIntoView({ behavior: "smooth" });
+                            }
+                          }}
+                          className="block py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
+                        >
+                          {service.shortTitle}
+                        </Link>
+                      ))}
+                    </section>
                   ))}
                 </div>
               ) : null}

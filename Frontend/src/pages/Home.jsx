@@ -160,92 +160,93 @@ export default function Home()
       {/* ========================================================
           1. HERO SECTION (Exact Figma: Brick Wall Pattern, 48px Headline on One Line)
           ======================================================== */}
-      <section className="w-full relative pt-16 md:pt-24 pb-0 overflow-visible">
+      <section className="w-full relative pt-4 md:pt-6 pb-0 overflow-visible">
         {/* Exact Brick Background Pattern from Figma - soft low tint */}
         <HeroPattern />
 
-        <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col items-center text-center z-10">
-          {/* Section Tag Badge: bg-[rgba(15,118,110,0.2)] */}
-          <div className="inline-flex items-center gap-2.5 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-8 font-['Inter'] font-bold text-[12px] whitespace-nowrap">
-            <ShieldCheck size={17.5} className="text-[#0b4f4a]" />
-            <span>YOUR VISION, OUR EXPERTISE</span>
-          </div>
+        <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 z-10">
+          <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,0.9fr)] lg:gap-4">
+            <div className="flex flex-col items-start text-left">
+              <div className="inline-flex items-center gap-2.5 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-5 font-['Inter'] font-bold text-[12px] whitespace-nowrap">
+                <ShieldCheck size={17.5} className="text-[#0b4f4a]" />
+                <span>YOUR VISION, OUR EXPERTISE</span>
+              </div>
 
-          {/* ---- ROTATING HEADLINE ----
-              Static text + rotating word on ONE LINE.
-              The overflow-hidden inline-block slot clips vertical slide
-              without affecting surrounding line height.
-          ---- */}
-          <div className="mb-6 w-full flex justify-center">
-            <h1
-              className="font-['Manrope'] font-bold text-black tracking-tight text-center"
-              style={{ lineHeight: "1.3" }}
-            >
-              {/* Static part */}
-              We transform ideas into{" "}
-
-              {/* Rotating word — inline-block overflow-hidden keeps slide clipped
-                  without breaking the line. Height matches h1 line-height exactly. */}
-              <span
-                className="inline-block align-bottom overflow-hidden"
-                style={{
-                  height: "1.3em",
-                  verticalAlign: "bottom",
-                }}
-              >
-                <span className="sr-only" aria-live="polite" aria-atomic="true">
-                  {ROTATING_WORDS[displayIndex].text}
-                </span>
-                <span
-                  key={displayIndex}
-                  className={`block font-['Manrope'] font-bold tracking-tight whitespace-nowrap ${phase === "exit" ? "hero-word-exit" : "hero-word-enter"}`}
-                  style={{
-                    color: ROTATING_WORDS[displayIndex].color,
-                    lineHeight: "1.3",
-                  }}
-                  aria-hidden="true"
+              <div className="mb-4 w-full">
+                <h1
+                  className="max-w-[760px] text-left text-[clamp(1.7rem,2.5vw,2rem)] font-['Manrope'] font-bold tracking-tight text-black"
+                  style={{ lineHeight: "1.3" }}
                 >
-                  <span className="hero-word-slot">
-                    <span className="hero-word-measure">
+                  We transform ideas into{" "}
+                  <span
+                    className="inline-block align-bottom overflow-hidden"
+                    style={{
+                      height: "1.3em",
+                      verticalAlign: "bottom",
+                    }}
+                  >
+                    <span className="sr-only" aria-live="polite" aria-atomic="true">
                       {ROTATING_WORDS[displayIndex].text}
                     </span>
-                    <span className="hero-word-typed">
-                      {typedText}
-                      <span className="hero-word-cursor" />
+                    <span
+                      key={displayIndex}
+                      className={`block font-['Manrope'] font-bold tracking-tight whitespace-nowrap ${phase === "exit" ? "hero-word-exit" : "hero-word-enter"}`}
+                      style={{
+                        color: ROTATING_WORDS[displayIndex].color,
+                        lineHeight: "1.3",
+                      }}
+                      aria-hidden="true"
+                    >
+                      <span className="hero-word-slot">
+                        <span className="hero-word-measure">
+                          {ROTATING_WORDS[displayIndex].text}
+                        </span>
+                        <span className="hero-word-typed">
+                          {typedText}
+                          <span className="hero-word-cursor" />
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
-              </span>
-            </h1>
-          </div>
+                </h1>
+              </div>
 
-          {/* Subtitle - Exact Figma: text-[#475569] text-[28px] */}
-          <p className="type-lead font-['Inter'] font-normal text-[#475569] max-w-5xl mb-12">
-            We bring together creativity, technology, and strategy to build digital
-            experiences that solve real business challenges, strengthen your online
-            presence, and drive measurable growth.
-          </p>
+              <p className="type-lead mb-6 max-w-[680px] text-left font-['Inter'] font-normal text-[#475569]">
+                We bring together creativity, technology, and strategy to build digital
+                experiences that solve real business challenges, strengthen your online
+                presence, and drive measurable growth.
+              </p>
 
-          {/* CTA Buttons: Schedule a demo + Discover More (Exact Figma: h-[84px], rounded-[22px], text-[26px]) */}
-          <div className="flex flex-wrap items-center justify-center gap-6 mb-0">
-            <Link
-              to="/contact"
-              className="group inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[20.8px] px-10 sm:px-14 py-5 rounded-[17.6px] shadow-md transition-all transform hover:-translate-y-0.5"
-            >
-              <RollingText text="Schedule a demo" hoverText="Book your call" />
-              <ArrowRight size={21.2} />
-            </Link>
+              <div className="flex flex-wrap items-center justify-start gap-4">
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center justify-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-lg md:text-[20px] px-8 sm:px-10 py-4 rounded-[17.6px] shadow-md transition-all transform hover:-translate-y-0.5"
+                >
+                  <RollingText text="Schedule a demo" hoverText="Book your call" />
+                  <ArrowRight size={21.2} />
+                </Link>
 
-            <Link
-              to="/services"
-              className="inline-flex items-center justify-center bg-white border-[3.2px] border-[#0b4f4a] hover:bg-[#0b4f4a]/5 text-[#0b4f4a] font-['Poppins'] font-semibold text-xl sm:text-2xl md:text-[20.8px] px-10 sm:px-12 py-5 rounded-[17.6px] shadow-xs transition-all transform hover:-translate-y-0.5"
-            >
-              Discover More
-            </Link>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center justify-center bg-white/40 border-[2.4px] border-[#0b4f4a] hover:bg-[#0b4f4a]/5 text-[#0b4f4a] font-['Poppins'] font-semibold text-lg md:text-[20px] px-8 sm:px-9 py-4 rounded-[17.6px] shadow-xs transition-all transform hover:-translate-y-0.5"
+                >
+                  Discover More
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center lg:justify-end">
+              <img
+                src="/home/Home_dashboard.png"
+                alt="AI Knots dashboard showing customer insights, campaign performance, and automation tools"
+                className="h-auto w-full max-w-[430px] object-contain md:max-w-[490px]"
+                fetchPriority="high"
+              />
+            </div>
           </div>
 
           {/* 4 Feature Cards (Figma: rounded-[24px], border border-slate-200/80, shadow-[0px_8px_30px_rgba(0,0,0,0.06)]) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full relative z-30 lg:translate-y-1/2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full relative z-30 mt-3 lg:translate-y-1/4">
             <PlainCard className="bg-white p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] border-[1.6px] border-slate-200/80 flex flex-col items-center justify-center text-center min-h-[168px] hover:shadow-xl transition-all">
               <h3 className="font-['Manrope'] font-bold text-2xl lg:text-[20.8px] text-black mb-2">
                 AI &amp; Automation
