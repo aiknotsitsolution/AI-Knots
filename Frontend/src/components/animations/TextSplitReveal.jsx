@@ -1,5 +1,5 @@
-import React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import React, { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const supportedTags = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "span", "div", "strong"]);
 
@@ -15,7 +15,10 @@ export default function TextSplitReveal({
   className = "",
   ...props
 }) {
+  const containerRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const isInView = useInView(containerRef, { once, amount: 0.15 });
+  const shouldReveal = reduceMotion || trigger === "load" || isInView;
   const safeTag = supportedTags.has(as) ? as : "span";
   const MotionTag = motion[safeTag];
   const content = String(text ?? "");
@@ -36,6 +39,7 @@ export default function TextSplitReveal({
 
   return (
     <MotionTag
+      ref={containerRef}
       aria-label={content}
       className={className}
       {...props}
@@ -60,17 +64,10 @@ export default function TextSplitReveal({
                   <motion.span
                     className="inline-block"
                     initial={viewportAnimation.initial}
-                    {...(trigger === "load"
-                      ? { animate: viewportAnimation.animate }
-                      : { whileInView: viewportAnimation.animate })}
-                    viewport={
-                      trigger === "viewport"
-                        ? { once, amount: 0.2 }
-                        : undefined
-                    }
+                    animate={shouldReveal ? viewportAnimation.animate : viewportAnimation.initial}
                     transition={{
                       duration: reduceMotion ? 0 : duration / 1000,
-                      delay: reduceMotion ? 0 : (delay + index * stagger) / 1000,
+                      delay: shouldReveal && !reduceMotion ? (delay + index * stagger) / 1000 : 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
@@ -80,17 +77,10 @@ export default function TextSplitReveal({
                   <motion.span
                     className="inline-block"
                     initial={viewportAnimation.initial}
-                    {...(trigger === "load"
-                      ? { animate: viewportAnimation.animate }
-                      : { whileInView: viewportAnimation.animate })}
-                    viewport={
-                      trigger === "viewport"
-                        ? { once, amount: 0.2 }
-                        : undefined
-                    }
+                    animate={shouldReveal ? viewportAnimation.animate : viewportAnimation.initial}
                     transition={{
                       duration: reduceMotion ? 0 : duration / 1000,
-                      delay: reduceMotion ? 0 : (delay + index * stagger) / 1000,
+                      delay: shouldReveal && !reduceMotion ? (delay + index * stagger) / 1000 : 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >

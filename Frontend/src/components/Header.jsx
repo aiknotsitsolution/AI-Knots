@@ -1,13 +1,48 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { serviceCategories } from "../data/services";
 import RollingText from "./RollingText";
+import AnimatedNavLink from "./animations/AnimatedNavLink";
+
+const servicesMegaMenu = [
+  {
+    heading: "Design",
+    items: [
+      { label: "Ui/Ux Design", path: "/services/ui-ux-design" },
+      { label: "Web Design & Development", path: "/services/web-design-development" },
+      { label: "Branding", path: "/services/branding" },
+    ],
+  },
+  {
+    heading: "Development",
+    items: [
+      { label: "Software Development", path: "/services/software-development" },
+      { label: "Mobile App Development", path: "/services/mobile-app-development" },
+      { label: "E-Commerce", path: "/services/e-commerce" },
+      { label: "Custom ERP Software", path: "/services/custom-erp-software" },
+      { label: "Cloud Service", path: "/services/cloud-service" },
+      { label: "Ai & Machine Learning", path: "/services/ai-machine-learning" },
+    ],
+  },
+  {
+    heading: "Digital Marketing",
+    items: [
+      { label: "SEO Services", path: "/services/seo-services" },
+      { label: "Social Media Marketing", path: "/services/social-media-marketing" },
+      { label: "Paid Advertising", path: "/services/paid-advertising" },
+      { label: "Graphic Design", path: "/services" },
+      { label: "Local Marketing", path: "/services" },
+    ],
+  },
+];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const location = useLocation();
+  const headerRef = useRef(null);
+  const closeTimer = useRef(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -17,17 +52,7 @@ export default function Header() {
       name: "Services",
       path: "/services",
       hasDropdown: true,
-      subItems: [
-        ...serviceCategories,
-        {
-          name: "Design",
-          services: [
-            { slug: "ui-ux-design", shortTitle: "UI/UX Design", path: "/services/ui-ux-design" },
-            { slug: "web-design-development", shortTitle: "Web Design & Development", path: "/services" },
-            { slug: "branding", shortTitle: "Branding", path: "/services" },
-          ],
-        },
-      ],
+      megaMenu: servicesMegaMenu,
     },
     { name: "Blog", path: "/blog" },
     { name: "Ai Technology", path: "/ai-technology" },
@@ -49,8 +74,56 @@ export default function Header() {
     return false;
   };
 
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openMenu = (name) => {
+    clearCloseTimer();
+    setOpenDropdown(name);
+  };
+
+  const scheduleClose = () => {
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => setOpenDropdown(null), 250);
+  };
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduceMotion(mq.matches);
+    const handler = (event) => setReduceMotion(event.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  useEffect(() => {
+    const handlePointer = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        clearCloseTimer();
+        setOpenDropdown(null);
+      }
+    };
+    const handleKey = (event) => {
+      if (event.key === "Escape") {
+        clearCloseTimer();
+        setOpenDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointer);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handlePointer);
+      document.removeEventListener("keydown", handleKey);
+      clearCloseTimer();
+    };
+  }, []);
+
   return (
-    <header className="w-full sticky top-0 z-50 bg-white">
+    <header ref={headerRef} className="w-full sticky top-0 z-50 bg-white">
       {/* Top Banner Bar - Exact Figma: bg-[rgba(15,118,110,0.2)] */}
       <div className="w-full bg-[rgba(15,118,110,0.2)] px-6 sm:px-12 lg:px-20 py-1">
         <div className="max-w-[1382.4px] mx-auto flex items-center justify-between">
@@ -86,7 +159,7 @@ export default function Header() {
       {/* Navigation Bar - Exact Figma: Text-[#0b4f4a], Active=Black, Font=22px Manrope Bold */}
       <div className="w-full bg-white border-y border-[rgba(0,0,0,0.15)] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]">
         <div className="max-w-[1382.4px] mx-auto px-6 sm:px-12 lg:px-20">
-          <nav className="hidden min-[1280px]:flex items-center justify-center gap-10 min-[1366px]:gap-14 py-3">
+          <nav className="relative hidden min-[1280px]:flex items-center justify-center gap-10 min-[1366px]:gap-14 py-3">
             {navLinks.map((item) => {
               const active = isActive(item.path);
 
@@ -94,74 +167,119 @@ export default function Header() {
                 return (
                   <div
                     key={item.name}
-                    className="relative"
-                    onMouseEnter={() => setOpenDropdown(item.name)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    className={item.megaMenu ? undefined : "relative"}
+                    onMouseEnter={() => openMenu(item.name)}
+                    onMouseLeave={scheduleClose}
                   >
-                    <Link
-                      to={item.path}
-                      className={`flex items-center gap-1.5 font-['Manrope'] font-bold text-[12px] xl:text-[17.6px] transition-colors py-1 ${
+                    <AnimatedNavLink
+                      href={item.path}
+                      label={item.name}
+                      onFocus={() => openMenu(item.name)}
+                      aria-expanded={openDropdown === item.name}
+                      underline={active}
+                      className={`flex items-center gap-1.5 font-['Manrope'] font-bold text-[12px] xl:text-[17.6px] transition-colors py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B514B]/40 ${
                         active
-                          ? "text-black border-b-[1.6px] border-[#0b4f4a]"
+                          ? "text-black"
                           : "text-[#0b4f4a] hover:text-black"
                       }`}
                     >
-                      <span>{item.name}</span>
                       <ChevronDown
                         size={12}
                         className={`transition-transform duration-200 ${
                           openDropdown === item.name ? "rotate-180" : ""
                         }`}
                       />
-                    </Link>
+                    </AnimatedNavLink>
 
-                    {openDropdown === item.name && (
-                      <div className="absolute left-0 top-full z-50 w-[min(46rem,calc(100vw-2rem))] rounded-2xl border border-slate-100 bg-white p-5 shadow-xl animate-in fade-in duration-150">
-                        <div className="grid grid-cols-3 gap-5">
-                          {item.subItems.map((category) => (
-                            <section key={category.name}>
-                              <h3 className="mb-2 font-['Inter'] text-xs font-bold uppercase tracking-wider text-[#0b4f4a]">
-                                {category.name}
+                    <div
+                      aria-hidden={openDropdown !== item.name}
+                      inert={openDropdown !== item.name}
+                      style={{
+                        opacity: openDropdown === item.name ? 1 : 0,
+                        transform: "translateX(-50%)",
+                        transition: reduceMotion
+                          ? "none"
+                          : "opacity 200ms ease-out",
+                        pointerEvents:
+                          openDropdown === item.name ? "auto" : "none",
+                      }}
+                      className={`absolute left-1/2 top-full z-50 rounded-b-[18px] rounded-t-[6px] border border-[#E2EAE7] bg-white shadow-[0_20px_44px_-12px_rgba(11,81,75,0.20)] ${
+                        item.megaMenu
+                          ? "w-[min(44rem,calc(100vw-2rem))] p-5"
+                          : "w-[min(10.5rem,calc(100vw-2rem))] p-2"
+                      }`}
+                    >
+                      <div
+                        style={{
+                          transform: `translateY(${
+                            openDropdown === item.name ? 0 : -8
+                          }px)`,
+                          transition: reduceMotion
+                            ? "none"
+                            : "transform 200ms ease-out",
+                        }}
+                      >
+                      {item.megaMenu ? (
+                        <div className="grid grid-cols-3 items-start gap-6">
+                          {item.megaMenu.map((column) => (
+                            <section key={column.heading} className="min-w-0">
+                              <h3 className="mb-3 border-b border-[#E2EAE7] pb-2 font-['Manrope'] text-lg font-semibold text-[#0B514B]">
+                                {column.heading}
                               </h3>
-                              {category.services.map((service) => (
-                                <Link
-                                  key={service.slug}
-                                  to={service.path || `/services#${service.slug}`}
-                                  onClick={(event) => {
-                                    setOpenDropdown(null);
-                                    if (location.pathname === "/services" && !service.path) {
-                                      event.preventDefault();
-                                      document
-                                        .getElementById(service.slug)
-                                        ?.scrollIntoView({ behavior: "smooth" });
-                                    }
-                                  }}
-                                  className="block rounded-lg px-2 py-2 text-sm font-['Manrope'] font-semibold text-slate-700 hover:bg-teal-50 hover:text-[#0b4f4a] transition-colors"
-                                >
-                                  {service.shortTitle}
-                                </Link>
-                              ))}
+                              <ul className="space-y-0.5">
+                                {column.items.map((menuItem) => (
+                                  <li key={menuItem.label}>
+                                    <Link
+                                      to={menuItem.path}
+                                      onClick={() => {
+                                        clearCloseTimer();
+                                        setOpenDropdown(null);
+                                      }}
+                                      className="block rounded-md px-2.5 py-1.5 font-['Inter'] text-sm font-medium text-[#252525] transition-colors hover:bg-[#EAF4F1] hover:text-[#0B514B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B514B]/40"
+                                    >
+                                      {menuItem.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
                             </section>
                           ))}
                         </div>
+                      ) : (
+                        <div className="grid grid-cols-1 gap-1">
+                          {item.subItems.map((subItem) => (
+                            <Link
+                              key={subItem.name}
+                              to={subItem.path}
+                              onClick={() => {
+                                clearCloseTimer();
+                                setOpenDropdown(null);
+                              }}
+                              className="block rounded-md px-2 py-2 font-['Inter'] text-[15px] font-medium text-[#252525] transition-colors hover:bg-[#EAF4F1] hover:text-[#0B514B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B514B]/40"
+                            >
+                              {subItem.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
 
               return (
-                <Link
+                <AnimatedNavLink
                   key={item.name}
-                  to={item.path}
-                  className={`font-['Manrope'] font-bold text-[12px] xl:text-[17.6px] transition-colors py-1 ${
+                  href={item.path}
+                  label={item.name}
+                  underline={active}
+                  className={`font-['Manrope'] font-bold text-[12px] xl:text-[17.6px] transition-colors py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B514B]/40 ${
                     active
-                      ? "text-black border-b-[1.6px] border-[#0b4f4a]"
+                      ? "text-black"
                       : "text-[#0b4f4a] hover:text-black"
                   }`}
-                >
-                  {item.name}
-                </Link>
+                />
               );
             })}
           </nav>
@@ -183,32 +301,37 @@ export default function Header() {
                 {item.name}
               </Link>
 
-              {item.subItems ? (
+              {item.megaMenu ? (
                 <div className="mb-2 ml-3 border-l border-[#0b4f4a]/20 pl-3">
-                  {item.subItems.map((category) => (
-                    <section key={category.name} className="py-2">
+                  {item.megaMenu.map((column) => (
+                    <section key={column.heading} className="py-2">
                       <h3 className="mb-1 font-['Inter'] text-xs font-bold uppercase tracking-wider text-[#0b4f4a]">
-                        {category.name}
+                        {column.heading}
                       </h3>
-                      {category.services.map((service) => (
+                      {column.items.map((menuItem) => (
                         <Link
-                          key={service.slug}
-                          to={service.path || `/services#${service.slug}`}
-                          onClick={(event) => {
-                            setMobileMenuOpen(false);
-                            if (location.pathname === "/services" && !service.path) {
-                              event.preventDefault();
-                              document
-                                .getElementById(service.slug)
-                                ?.scrollIntoView({ behavior: "smooth" });
-                            }
-                          }}
+                          key={menuItem.label}
+                          to={menuItem.path}
+                          onClick={() => setMobileMenuOpen(false)}
                           className="block py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
                         >
-                          {service.shortTitle}
+                          {menuItem.label}
                         </Link>
                       ))}
                     </section>
+                  ))}
+                </div>
+              ) : item.subItems ? (
+                <div className="mb-2 ml-3 border-l border-[#0b4f4a]/20 pl-3">
+                  {item.subItems.map((subItem) => (
+                    <Link
+                      key={subItem.name}
+                      to={subItem.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
+                    >
+                      {subItem.name}
+                    </Link>
                   ))}
                 </div>
               ) : null}

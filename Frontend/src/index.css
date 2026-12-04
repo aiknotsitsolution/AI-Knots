@@ -78,55 +78,131 @@
 }
 
 .uiux-process-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 18rem;
-  row-gap: 3.5rem;
-  min-height: 700px;
-  padding: 1rem 0 3.5rem;
+  position: relative;
+  width: 100%;
+  max-width: 1024px;
+  aspect-ratio: 1024 / 674;
+  margin-inline: auto;
+}
+
+.uiux-process-grid--5 {
+  aspect-ratio: 1024 / 604;
+}
+
+.uiux-process-grid--5 .uiux-process-card {
+  height: 26.1%;
+}
+
+.uiux-process-grid--5 .uiux-process-card-1 {
+  top: 3.3%;
+}
+.uiux-process-grid--5 .uiux-process-card-2 {
+  top: 16.5%;
+}
+.uiux-process-grid--5 .uiux-process-card-3 {
+  top: 36.3%;
+}
+.uiux-process-grid--5 .uiux-process-card-4 {
+  top: 49.5%;
+}
+.uiux-process-grid--5 .uiux-process-card-5 {
+  top: 69.3%;
+}
+
+.uiux-process-grid--5 .uiux-process-svg {
+  top: 11.5%;
 }
 
 .uiux-process-card {
-  position: relative;
+  position: absolute;
+  width: 31.6%;
+  height: 23.4%;
   z-index: 2;
-  min-height: 112px;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  padding: 1.4rem;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
   opacity: 0;
   transition:
     opacity 700ms ease var(--process-delay),
     transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--process-delay);
 }
 
-.uiux-process-card-left {
-  grid-column: 1;
-  transform: translateX(-36px);
+.uiux-process .process-card {
+  min-height: 0;
+  height: 100%;
+  justify-content: center;
 }
 
-.uiux-process-card-right {
-  grid-column: 2;
-  transform: translateX(36px);
+.uiux-process-mobile-icon {
+  display: none;
 }
 
-.uiux-process.is-visible .uiux-process-card {
+.uiux-process-card-1 {
+  left: 1.4%;
+  top: 2.9%;
+  transform: translateX(-24px);
+}
+.uiux-process-card-2 {
+  right: 1.4%;
+  top: 14.8%;
+  transform: translateX(24px);
+}
+.uiux-process-card-3 {
+  left: 1.4%;
+  top: 32.5%;
+  transform: translateX(-24px);
+}
+.uiux-process-card-4 {
+  right: 1.4%;
+  top: 44.4%;
+  transform: translateX(24px);
+}
+.uiux-process-card-5 {
+  left: 1.4%;
+  top: 62.2%;
+  transform: translateX(-24px);
+}
+.uiux-process-card-6 {
+  right: 1.4%;
+  top: 73.9%;
+  transform: translateX(24px);
+}
+
+.uiux-process-grid.is-visible .uiux-process-card {
   opacity: 1;
   transform: translateX(0);
 }
 
+.uiux-process-svg {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 10.31%;
+  width: 31.68%;
+  aspect-ratio: 513 / 843;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 2.4s cubic-bezier(0.25, 0.85, 0.35, 1) 150ms;
+}
+
+.uiux-process-svg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.uiux-process-grid.is-visible .uiux-process-svg {
+  clip-path: inset(0 0 0 0);
+}
+
 .uiux-process-number {
   flex: 0 0 auto;
-  color: #20968c;
+  color: #0b514b;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(2.2rem, 4vw, 3.8rem);
-  line-height: 0.9;
+  font-size: 36px;
+  line-height: 1;
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.6rem;
 }
 
 .uiux-process-paths {
@@ -139,58 +215,66 @@
   overflow: visible;
 }
 
-.uiux-process-paths path,
-.uiux-process-paths circle {
+.uiux-process-paths path {
   fill: none;
-  stroke: #94cfca;
-  stroke-width: 3;
+  stroke: #9aa4ad;
+  stroke-width: 2.5;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 8 10;
+  stroke-dasharray: 7 9;
   stroke-linecap: round;
 }
 
-.uiux-process-paths circle {
-  fill: #f8ef75;
-  stroke: #b7a936;
-  stroke-width: 2;
-  stroke-dasharray: 0;
+.uiux-process-paths .uiux-target circle {
+  fill: none;
+  stroke: #f2c200;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.uiux-process-paths .uiux-target .uiux-target-dot {
+  fill: #f2c200;
+  stroke: none;
+}
+
+.uiux-process-paths .uiux-check circle {
+  fill: #f2c200;
+  stroke: none;
+}
+
+.uiux-process-paths .uiux-check path {
+  fill: none;
+  stroke: #0b514b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+}
+
+.uiux-process-paths .uiux-target,
+.uiux-process-paths .uiux-check {
   opacity: 0;
-  transform: scale(0);
-  transform-origin: center;
+  transform: scale(0.4);
   transform-box: fill-box;
+  transform-origin: center;
 }
 
-.uiux-process-paths path {
-  stroke-dasharray: 900;
-  stroke-dashoffset: 900;
-}
-
-.uiux-process.is-visible .uiux-process-paths path {
-  animation: uiux-draw-path 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.uiux-process.is-visible .uiux-process-paths circle {
+.uiux-process.is-visible .uiux-process-paths .uiux-target,
+.uiux-process.is-visible .uiux-process-paths .uiux-check {
   animation: uiux-marker-in 420ms ease forwards;
 }
 
-.uiux-process.is-visible .uiux-process-paths circle:nth-of-type(2) {
-  animation-delay: 420ms;
+.uiux-process.is-visible .uiux-process-paths .uiux-target:nth-of-type(2) {
+  animation-delay: 360ms;
 }
-
-.uiux-process.is-visible .uiux-process-paths circle:nth-of-type(3) {
-  animation-delay: 760ms;
+.uiux-process.is-visible .uiux-process-paths .uiux-target:nth-of-type(3) {
+  animation-delay: 620ms;
 }
-
-.uiux-process.is-visible .uiux-process-paths circle:nth-of-type(4) {
-  animation-delay: 1100ms;
+.uiux-process.is-visible .uiux-process-paths .uiux-target:nth-of-type(4) {
+  animation-delay: 880ms;
 }
-
-.uiux-process.is-visible .uiux-process-paths circle:nth-of-type(5) {
-  animation-delay: 1400ms;
-}
-
-@keyframes uiux-draw-path {
-  to { stroke-dashoffset: 0; }
+.uiux-process.is-visible .uiux-process-paths .uiux-check {
+  animation-delay: 1200ms;
 }
 
 @keyframes uiux-marker-in {
@@ -225,6 +309,27 @@
   transform: scale(1.18);
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .uiux-process .process-card {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .uiux-process-step-num {
+    font-size: 1.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .uiux-process-step-title {
+    font-size: 0.88rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .uiux-process-step-desc {
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+}
+
 @media (max-width: 767px) {
   .uiux-hero {
     min-height: 560px;
@@ -237,46 +342,90 @@
   .uiux-process-grid {
     display: flex;
     min-height: 0;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.1rem;
     padding: 0;
   }
 
   .uiux-process-grid::before {
     content: "";
     position: absolute;
-    left: 1.85rem;
-    top: 1.5rem;
-    bottom: 1.5rem;
+    left: 1.0625rem;
+    top: 2.5rem;
+    bottom: 2.5rem;
     width: 2px;
     background: repeating-linear-gradient(
       to bottom,
-      #94cfca 0,
-      #94cfca 8px,
-      transparent 8px,
-      transparent 15px
+      rgba(0, 0, 0, 0.35) 0,
+      rgba(0, 0, 0, 0.35) 6px,
+      transparent 6px,
+      transparent 12px
     );
+    z-index: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  }
+
+  .uiux-process-grid.is-visible::before {
+    transform: scaleY(1);
   }
 
   .uiux-process-card,
-  .uiux-process-card-left,
-  .uiux-process-card-right {
-    width: calc(100% - 3.5rem);
-    margin-left: 3.5rem;
-    grid-column: auto;
+  .uiux-process-grid--5 .uiux-process-card {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: calc(100% - 3.2rem);
+    height: auto;
+    margin-left: 3.2rem;
+    transform: translateY(16px);
   }
 
-  .uiux-process-card::before {
-    content: "";
+  .uiux-process-grid.is-visible .uiux-process-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .uiux-process .process-card {
+    height: auto;
+    min-height: 120px;
+  }
+
+  .uiux-process-svg {
+    display: none;
+  }
+
+  .uiux-process-mobile-icon {
     position: absolute;
-    left: -2.15rem;
-    top: 2rem;
-    width: 12px;
-    height: 12px;
-    border: 3px solid #fff;
-    border-radius: 999px;
-    background: #f1dc59;
-    box-shadow: 0 0 0 2px #b7a936;
+    left: -3.2rem;
+    top: 50%;
+    transform: translateY(-50%) scale(0.5);
+    opacity: 0;
+    width: 2.125rem;
+    height: 2.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    z-index: 1;
+    transition:
+      opacity 420ms ease var(--process-delay),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--process-delay);
+  }
+
+  .uiux-process-grid.is-visible .uiux-process-mobile-icon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .uiux-process-mobile-icon svg {
+    width: 100%;
+    height: 100%;
   }
 }
 
@@ -293,7 +442,8 @@
   .uiux-service-card,
   .uiux-process-card,
   .uiux-process-paths path,
-  .uiux-process-paths circle,
+  .uiux-process-paths .uiux-target,
+  .uiux-process-paths .uiux-check,
   .uiux-reason-card::before {
     animation: none !important;
     transition: none !important;
@@ -304,10 +454,28 @@
     transform: none !important;
   }
 
+  .uiux-process-svg {
+    clip-path: inset(0 0 0 0) !important;
+    transition: none !important;
+  }
+
+  .uiux-process-grid::before {
+    transform: scaleY(1) !important;
+    transition: none !important;
+  }
+
+  .uiux-process-mobile-icon {
+    opacity: 1 !important;
+    transform: translateY(-50%) scale(1) !important;
+    transition: none !important;
+  }
+
   .uiux-process-paths path,
-  .uiux-process-paths circle {
+  .uiux-process-paths .uiux-target,
+  .uiux-process-paths .uiux-check {
     stroke-dashoffset: 0;
     opacity: 1;
+    transform: scale(1);
   }
 }
 

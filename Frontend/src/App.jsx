@@ -12,6 +12,7 @@ import Careers from "./pages/Careers";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import UiUxDesign from "./pages/UiUxDesign";
+import ServiceDetailPage from "./pages/ServiceDetailPage";
 import NotFound from "./pages/NotFound";
 import { PrivacyPolicy, TermsOfService, CookiePolicy } from "./pages/Legal";
 
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="services/ui-ux-design" element={<UiUxDesign />} />
+          <Route path="services/:serviceSlug" element={<ServiceDetailPage />} />
           <Route
             path="services/*"
             element={<Navigate to="/services" replace />}
