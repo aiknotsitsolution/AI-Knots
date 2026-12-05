@@ -1,40 +1,44 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import {
+  Brain,
+  ChevronDown,
+  Cloud,
+  Code2,
+  Database,
+  Figma,
+  Globe,
+  MapPin,
+  Megaphone,
+  Menu,
+  Palette,
+  PenTool,
+  Search,
+  Share2,
+  ShoppingBag,
+  Smartphone,
+  X,
+} from "lucide-react";
 import RollingText from "./RollingText";
 import AnimatedNavLink from "./animations/AnimatedNavLink";
+import { servicesMegaMenu } from "../data/servicePages";
 
-const servicesMegaMenu = [
-  {
-    heading: "Design",
-    items: [
-      { label: "Ui/Ux Design", path: "/services/ui-ux-design" },
-      { label: "Web Design & Development", path: "/services/web-design-development" },
-      { label: "Branding", path: "/services/branding" },
-    ],
-  },
-  {
-    heading: "Development",
-    items: [
-      { label: "Software Development", path: "/services/software-development" },
-      { label: "Mobile App Development", path: "/services/mobile-app-development" },
-      { label: "E-Commerce", path: "/services/e-commerce" },
-      { label: "Custom ERP Software", path: "/services/custom-erp-software" },
-      { label: "Cloud Service", path: "/services/cloud-service" },
-      { label: "Ai & Machine Learning", path: "/services/ai-machine-learning" },
-    ],
-  },
-  {
-    heading: "Digital Marketing",
-    items: [
-      { label: "SEO Services", path: "/services/seo-services" },
-      { label: "Social Media Marketing", path: "/services/social-media-marketing" },
-      { label: "Paid Advertising", path: "/services/paid-advertising" },
-      { label: "Graphic Design", path: "/services" },
-      { label: "Local Marketing", path: "/services" },
-    ],
-  },
-];
+const serviceIconMap = {
+  Figma,
+  Globe,
+  Palette,
+  Code2,
+  Smartphone,
+  ShoppingBag,
+  Database,
+  Cloud,
+  Brain,
+  Search,
+  Share2,
+  Megaphone,
+  PenTool,
+  MapPin,
+};
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -205,7 +209,7 @@ export default function Header() {
                       }}
                       className={`absolute left-1/2 top-full z-50 rounded-b-[18px] rounded-t-[6px] border border-[#E2EAE7] bg-white shadow-[0_20px_44px_-12px_rgba(11,81,75,0.20)] ${
                         item.megaMenu
-                          ? "w-[min(44rem,calc(100vw-2rem))] p-5"
+                          ? "w-[min(48rem,calc(100vw-2rem))] p-5"
                           : "w-[min(10.5rem,calc(100vw-2rem))] p-2"
                       }`}
                     >
@@ -227,20 +231,31 @@ export default function Header() {
                                 {column.heading}
                               </h3>
                               <ul className="space-y-0.5">
-                                {column.items.map((menuItem) => (
-                                  <li key={menuItem.label}>
-                                    <Link
-                                      to={menuItem.path}
-                                      onClick={() => {
-                                        clearCloseTimer();
-                                        setOpenDropdown(null);
-                                      }}
-                                      className="block rounded-md px-2.5 py-1.5 font-['Inter'] text-sm font-medium text-[#252525] transition-colors hover:bg-[#EAF4F1] hover:text-[#0B514B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B514B]/40"
-                                    >
-                                      {menuItem.label}
-                                    </Link>
-                                  </li>
-                                ))}
+                                {column.items.map((menuItem) => {
+                                  const Icon = serviceIconMap[menuItem.icon];
+                                  return (
+                                    <li key={menuItem.label}>
+                                      <Link
+                                        to={menuItem.path}
+                                        onClick={() => {
+                                          clearCloseTimer();
+                                          setOpenDropdown(null);
+                                        }}
+                                        className="flex items-center gap-2.5 rounded-md px-2.5 py-1.5 font-['Inter'] text-sm font-medium text-[#252525] transition-colors hover:bg-[#EAF4F1] hover:text-[#0B514B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B514B]/40"
+                                      >
+                                        {Icon && (
+                                          <Icon
+                                            size={16}
+                                            strokeWidth={1.9}
+                                            className="shrink-0 text-[#0b4f4a]"
+                                            aria-hidden="true"
+                                          />
+                                        )}
+                                        <span>{menuItem.label}</span>
+                                      </Link>
+                                    </li>
+                                  );
+                                })}
                               </ul>
                             </section>
                           ))}
@@ -308,16 +323,27 @@ export default function Header() {
                       <h3 className="mb-1 font-['Inter'] text-xs font-bold uppercase tracking-wider text-[#0b4f4a]">
                         {column.heading}
                       </h3>
-                      {column.items.map((menuItem) => (
-                        <Link
-                          key={menuItem.label}
-                          to={menuItem.path}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="block py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
-                        >
-                          {menuItem.label}
-                        </Link>
-                      ))}
+                      {column.items.map((menuItem) => {
+                        const Icon = serviceIconMap[menuItem.icon];
+                        return (
+                          <Link
+                            key={menuItem.label}
+                            to={menuItem.path}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center gap-2.5 py-1.5 font-['Inter'] text-sm font-medium text-slate-600 hover:text-[#0b4f4a]"
+                          >
+                            {Icon && (
+                              <Icon
+                                size={15}
+                                strokeWidth={1.9}
+                                className="shrink-0 text-[#0b4f4a]"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{menuItem.label}</span>
+                          </Link>
+                        );
+                      })}
                     </section>
                   ))}
                 </div>

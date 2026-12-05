@@ -427,6 +427,60 @@ export default function ServiceDetailTemplate({ page }) {
         </div>
       </section>
 
+      {/* OPTIONAL CREATIVE SHOWCASE SECTION (Graphic Design) */}
+      {page.showcase && (
+        <section className="bg-white pb-16 pt-4 md:pb-20">
+          <div className="site-container">
+            <div className="mx-auto mb-12 max-w-5xl text-center">
+              <FadeUpReveal
+                as="p"
+                trigger="viewport"
+                duration={600}
+                distance={24}
+                className="inline-flex items-center gap-2.5 rounded-[8.8px] bg-[rgba(15,118,110,0.2)] px-5 py-2 font-['Inter'] text-[12px] font-bold text-[#0b4f4a]"
+              >
+                <ShieldCheck size={17} className="text-[#0b4f4a]" aria-hidden="true" />
+                <span>{page.showcase.badge}</span>
+              </FadeUpReveal>
+              <TextSplitReveal
+                as="h2"
+                text={page.showcase.title}
+                split="words"
+                trigger="viewport"
+                delay={150}
+                stagger={85}
+                duration={700}
+                className="type-section-title mt-5 text-black"
+              />
+              <TextSplitReveal
+                as="p"
+                text={page.showcase.subtitle}
+                split="words"
+                trigger="viewport"
+                delay={500}
+                stagger={28}
+                duration={550}
+                className="mx-auto mt-5 max-w-4xl font-['Inter'] text-slate-600"
+              />
+            </div>
+
+            <FadeUpReveal trigger="viewport" delay={200} duration={650} distance={28}>
+              <div className="grid grid-cols-1 gap-5 lg:h-[600px] lg:grid-cols-2">
+                <div className="min-h-[300px] rounded-[16px] bg-[#d9d9d9] lg:h-full" />
+                <div className="flex flex-col gap-4 lg:h-full">
+                  <div className="min-h-[160px] rounded-[16px] bg-[#d9d9d9] lg:flex-[344]" />
+                  <div className="grid grid-cols-2 gap-4 lg:flex-[298]">
+                    <div className="min-h-[140px] rounded-[16px] bg-[#d9d9d9]" />
+                    <div className="min-h-[140px] rounded-[16px] bg-[#d9d9d9]" />
+                  </div>
+                  <div className="min-h-[130px] rounded-[16px] bg-[#d9d9d9] lg:flex-[230]" />
+                </div>
+              </div>
+            </FadeUpReveal>
+          </div>
+        </section>
+      )}
+
       {/* WHY CHOOSE / BENEFITS SECTION */}
       <section className="bg-[#f7f8fa] py-16 md:py-20">
         <div className="site-container">

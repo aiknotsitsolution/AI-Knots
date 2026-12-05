@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { serviceCategories } from "../data/services";
+import { servicesMegaMenu } from "../data/servicePages";
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -34,7 +34,7 @@ export default function Footer() {
         <hr className="w-full h-[1px] min-h-[1px] border-0 bg-[#d1d5db] mt-[38px]" />
 
         {/* 5 Column Grid - Figma proportions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[324fr_143fr_220fr_193fr_240fr] gap-x-[46.4px] gap-y-12 mt-[36px] text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[270fr_120fr_410fr_150fr_230fr] gap-x-[36px] gap-y-12 mt-[36px] text-center">
           {/* Col 1: Brand & Description */}
           <div className="flex flex-col items-center gap-6 text-center">
             <Link to="/" className="inline-block">
@@ -90,30 +90,51 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Our Services */}
-          <div className="flex flex-col items-center gap-4 text-center">
+          {/* Col 3: Our Services (matches Header Services mega-menu) */}
+          <div className="flex flex-col items-start gap-4 text-left sm:col-span-2 lg:col-span-1">
             <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
               Our Services
             </h3>
-            {serviceCategories.map((category) => (
-              <div key={category.name} className="w-full">
+            <div className="grid w-full grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-5">
+                {[servicesMegaMenu[0], servicesMegaMenu[2]].map((category) => (
+                  <div key={category.heading} className="w-full">
+                    <h4 className="mb-2 w-full text-left font-['Outfit'] text-xs font-semibold uppercase tracking-wide text-[#0b4f4a]">
+                      {category.heading}
+                    </h4>
+                    <ul className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[14.6px] text-[#475569]">
+                      {category.items.map((item) => (
+                        <li key={item.path}>
+                          <Link
+                            to={item.path}
+                            className="hover:text-[#0b4f4a] transition-colors"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className="w-full">
                 <h4 className="mb-2 w-full text-left font-['Outfit'] text-xs font-semibold uppercase tracking-wide text-[#0b4f4a]">
-                  {category.name}
+                  {servicesMegaMenu[1].heading}
                 </h4>
-                <ul className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
-                  {category.services.map((service) => (
-                    <li key={service.slug}>
+                <ul className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[14.6px] text-[#475569]">
+                  {servicesMegaMenu[1].items.map((item) => (
+                    <li key={item.path}>
                       <Link
-                        to={`/services#${service.slug}`}
+                        to={item.path}
                         className="hover:text-[#0b4f4a] transition-colors"
                       >
-                        {service.shortTitle}
+                        {item.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
+            </div>
           </div>
 
           {/* Col 4: Legal & Policies */}

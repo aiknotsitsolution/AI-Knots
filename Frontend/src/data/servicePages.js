@@ -1,3 +1,35 @@
+export const servicesMegaMenu = [
+  {
+    heading: "Design",
+    items: [
+      { label: "Ui/Ux Design", path: "/services/ui-ux-design", icon: "Figma" },
+      { label: "Web Design & Development", path: "/services/web-design-development", icon: "Globe" },
+      { label: "Branding", path: "/services/branding", icon: "Palette" },
+    ],
+  },
+  {
+    heading: "Development",
+    items: [
+      { label: "Software Development", path: "/services/software-development", icon: "Code2" },
+      { label: "Mobile App Development", path: "/services/mobile-app-development", icon: "Smartphone" },
+      { label: "E-Commerce", path: "/services/e-commerce", icon: "ShoppingBag" },
+      { label: "Custom ERP Software", path: "/services/custom-erp-software", icon: "Database" },
+      { label: "Cloud Service", path: "/services/cloud-service", icon: "Cloud" },
+      { label: "Ai & Machine Learning", path: "/services/ai-machine-learning", icon: "Brain" },
+    ],
+  },
+  {
+    heading: "Digital Marketing",
+    items: [
+      { label: "SEO Services", path: "/services/seo-services", icon: "Search" },
+      { label: "Social Media Marketing", path: "/services/social-media-marketing", icon: "Share2" },
+      { label: "Paid Advertising", path: "/services/paid-advertising", icon: "Megaphone" },
+      { label: "Graphic Design", path: "/services/graphic-design", icon: "PenTool" },
+      { label: "Local Marketing", path: "/services/local-marketing", icon: "MapPin" },
+    ],
+  },
+];
+
 export const servicePages = [
   {
     slug: "web-design-development",
@@ -1761,6 +1793,318 @@ export const servicePages = [
         "Let's build targeted advertising campaigns that connect your business with the right audience and create opportunities for growth.",
       button: "Start Your Ad Campaign",
       buttonHover: "Launch ads",
+    },
+  },
+  {
+    slug: "graphic-design",
+    metaTitle: "Graphic Design Services",
+    metaDescription:
+      "Bring your ideas to life with visually compelling designs that communicate your brand's personality, capture attention, and create lasting impressions across every platform.",
+    hero: {
+      badge: "Graphic Design",
+      title: "Creative Designs That Make Your Brand Unforgettable.",
+      subtitle:
+        "Bring your ideas to life with visually compelling designs that communicate your brand's personality, capture attention, and create lasting impressions across every platform.",
+      primaryCta: "Get Started",
+      primaryHover: "Start designing",
+      secondaryCta: "Explore Our Services",
+      image: "/images/services/graphic-design-hero.webp",
+      imageAlt: "Graphic design studio workspace with color swatches and creative tools",
+    },
+    offers: {
+      badge: "What We Offer",
+      title: "Advertising Solutions That Drive Better Results",
+      subtitle:
+        "From search engine campaigns to social media advertisements, we create targeted advertising strategies that help your business reach the right people at the right time.",
+      items: [
+        {
+          title: "Logo Design",
+          description:
+            "Create distinctive and memorable logos that represent your brand's identity.",
+          image: "/services/cards/graphic-design-1.png",
+        },
+        {
+          title: "Brand Identity Design",
+          description:
+            "Build a consistent visual identity through typography, colors, brand elements.",
+          image: "/services/cards/graphic-design-2.png",
+        },
+        {
+          title: "Social Media Graphics",
+          description:
+            "Design engaging posts, stories, banners, and promotional creatives.",
+          image: "/services/cards/graphic-design-3.png",
+        },
+        {
+          title: "Packaging Design",
+          description:
+            "Create eye-catching packaging, boxes, labels, and retail-ready product visuals.",
+          image: "/services/cards/graphic-design-4.png",
+        },
+        {
+          title: "Poster & Print Design",
+          description:
+            "Develop impactful posters, brochures, flyers, and other marketing materials.",
+          image: "/services/cards/graphic-design-5.png",
+        },
+        {
+          title: "Digital Marketing Creatives",
+          description:
+            "Design promotional banners, advertisements, and email graphics.",
+          image: "/services/cards/graphic-design-6.png",
+        },
+      ],
+    },
+    process: {
+      badge: "Our Creative Design Process",
+      title: "From Initial Concept to Final Creation",
+      subtitle:
+        "Every great design begins with an idea. We turn that idea into a clear and engaging visual experience through a structured creative process.",
+      steps: [
+        {
+          number: "01",
+          title: "Understanding Your Vision",
+          description:
+            "Learn about your business, target audience, design requirements, and creative goals.",
+        },
+        {
+          number: "02",
+          title: "Research & Inspiration",
+          description:
+            "Explore visual references, competitors, trends, and creative directions.",
+        },
+        {
+          number: "03",
+          title: "Concept Development",
+          description:
+            "Create initial concepts, layouts, typography combinations, and visuals.",
+        },
+        {
+          number: "04",
+          title: "Design & Refinement",
+          description:
+            "Develop the selected concept and refine the details based on your feedback.",
+        },
+        {
+          number: "05",
+          title: "Final Delivery",
+          description:
+            "Prepare polished design files in the required formats for digital or print.",
+        },
+      ],
+    },
+    showcase: {
+      badge: "OUR CREATIVE SHOWCASE",
+      title: "Ideas Designed to Stand Out.",
+      subtitle:
+        "A strong visual showcase can make this page more engaging and help visitors understand the quality and variety of your design work.",
+    },
+    benefits: {
+      badge: "Platforms We Work With",
+      title: "Thoughtful Design. Powerful Visual Communication.",
+      subtitle:
+        "We combine creativity, design principles, and brand understanding to create visuals that communicate your message effectively.",
+      items: [
+        {
+          icon: "Target",
+          title: "Creative Thinking",
+          text: "Explore fresh ideas and directions that help your brand.",
+        },
+        {
+          icon: "Layers",
+          title: "Consistent Branding",
+          text: "Maintain a recognizable visual identity across different platforms.",
+        },
+        {
+          icon: "Eye",
+          title: "Attention to Detail",
+          text: "Focus on typography, spacing, colors, and composition.",
+        },
+        {
+          icon: "Sparkles",
+          title: "Audience-Focused",
+          text: "Create visuals that connect with your audience.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "01. What types of graphic design services do you provide?",
+        a: "We can cover logo design, brand identity, social media graphics, packaging, posters, brochures, and digital marketing creatives.",
+      },
+      {
+        q: "02. Can you create designs based on my existing brand identity?",
+        a: "Yes. We follow your existing brand guidelines—including colors, typography, logo usage, and tone—to produce cohesive marketing visuals.",
+      },
+      {
+        q: "03. Do you provide designs for both digital and print use?",
+        a: "Yes. We deliver web-optimized assets (PNG, SVG, WebP) alongside print-ready CMYK files with bleed and crop marks.",
+      },
+      {
+        q: "04. Can I request revisions to my designs?",
+        a: "Absolutely. Every project includes collaborative feedback and revision rounds so the final deliverables match your vision.",
+      },
+    ],
+    cta: {
+      badge: "THE FUTURE STARTS WITH AI",
+      title: "Have an Idea? Let's Design Something Remarkable.",
+      subtitle:
+        "Turn your vision into creative visuals that make your brand more recognizable, memorable, and impactful.",
+      button: "Start Your Project",
+      buttonHover: "Create with us",
+    },
+  },
+  {
+    slug: "local-marketing",
+    metaTitle: "Local Marketing Services",
+    metaDescription:
+      "Connect with customers in your area through targeted local marketing strategies that improve your visibility, strengthen your community presence, and bring more people to your business.",
+    hero: {
+      badge: "Local Marketing",
+      title: "Get Discovered Locally. Grow Your Business Everywhere.",
+      subtitle:
+        "Connect with customers in your area through targeted local marketing strategies that improve your visibility, strengthen your community presence, and bring more people to your business.",
+      primaryCta: "Get Started",
+      primaryHover: "Grow locally",
+      secondaryCta: "Explore Our Services",
+      image: "/images/services/local-marketing-hero.webp",
+      imageAlt: "Local business owner reviewing neighborhood customer engagement on a tablet",
+    },
+    offers: {
+      badge: "What We Offer",
+      title: "Local Marketing Solutions That Bring Customers Closer",
+      subtitle:
+        "From local search optimization to business listings, we help your business become easier to find and connect with the right customers in your service area.",
+      items: [
+        {
+          title: "Google Profile Optimization",
+          description:
+            "Optimize your business profile with accurate information and engaging photos.",
+          image: "/services/cards/local-marketing-1.png",
+        },
+        {
+          title: "Local SEO",
+          description:
+            "Improve your visibility in location-based searches and help nearby customers.",
+          image: "/services/cards/local-marketing-2.png",
+        },
+        {
+          title: "Local Business Listings",
+          description:
+            "Maintain consistent business information across relevant online platforms.",
+          image: "/services/cards/local-marketing-3.png",
+        },
+        {
+          title: "Local Paid Advertising",
+          description:
+            "Reach customers in selected locations through targeted digital advertising.",
+          image: "/services/cards/local-marketing-4.png",
+        },
+        {
+          title: "Reputation Management",
+          description:
+            "Monitor customer feedback and encourage genuine reviews to strengthen trust.",
+          image: "/services/cards/local-marketing-5.png",
+        },
+        {
+          title: "Local Social Media Marketing",
+          description:
+            "Create location-focused content and campaigns that engage nearby people.",
+          image: "/services/cards/local-marketing-6.png",
+        },
+      ],
+    },
+    process: {
+      badge: "Our Creative Design Process",
+      title: "From Initial Concept to Final Creation",
+      subtitle:
+        "Every great design begins with an idea. We turn that idea into a clear and engaging visual experience through a structured creative process.",
+      steps: [
+        {
+          number: "01",
+          title: "Understanding Your Vision",
+          description:
+            "Learn about your business, target audience, design requirements, and creative goals.",
+        },
+        {
+          number: "02",
+          title: "Research & Inspiration",
+          description:
+            "Explore visual references, competitors, trends, and creative directions.",
+        },
+        {
+          number: "03",
+          title: "Concept Development",
+          description:
+            "Create initial concepts, layouts, typography combinations, and visuals.",
+        },
+        {
+          number: "04",
+          title: "Design & Refinement",
+          description:
+            "Develop the selected concept and refine the details based on your feedback.",
+        },
+        {
+          number: "05",
+          title: "Final Delivery",
+          description:
+            "Prepare polished design files in the required formats for digital or print.",
+        },
+      ],
+    },
+    benefits: {
+      badge: "Platforms We Work With",
+      title: "Turn Local Searches Into Real Opportunities.",
+      subtitle:
+        "A strong local marketing strategy helps potential customers discover your business when they are searching for nearby products or services.",
+      items: [
+        {
+          icon: "Target",
+          title: "Local Visibility",
+          text: "Make your business easier to discover in local searches.",
+        },
+        {
+          icon: "BarChart3",
+          title: "Relevant Customers",
+          text: "Reach people searching for services within your locations.",
+        },
+        {
+          icon: "ShieldCheck",
+          title: "Business Credibility",
+          text: "Build trust through accurate listings and useful information.",
+        },
+        {
+          icon: "TrendingUp",
+          title: "Business Growth",
+          text: "Create more opportunities for enquiries, calls, and conversions.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "01. What is local marketing?",
+        a: "Local marketing focuses on promoting your business to nearby customers through Google Business Profile optimization, local SEO, directory listings, location-targeted ads, and review management.",
+      },
+      {
+        q: "02. What is Google Business Profile optimization?",
+        a: "It ensures your Google Search and Google Maps listing displays accurate business hours, categories, services, photos, and regular updates so nearby customers can find and contact you easily.",
+      },
+      {
+        q: "03. Can local marketing help small businesses?",
+        a: "Yes. Targeted local SEO, directory consistency, and neighborhood campaigns help small and multi-location businesses capture high-intent customers searching nearby.",
+      },
+      {
+        q: "04. How long does local SEO take to show results?",
+        a: "Initial profile and map visibility improvements often show within a few weeks, while stronger local keyword rankings build steadily over 2 to 4 months.",
+      },
+    ],
+    cta: {
+      badge: "THE FUTURE STARTS WITH AI",
+      title: "Make Your Business the Local Choice.",
+      subtitle:
+        "Let's help nearby customers discover your business, connect with your brand, and choose your services with confidence.",
+      button: "Start Your Project",
+      buttonHover: "Grow locally",
     },
   },
 ];
