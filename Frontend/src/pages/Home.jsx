@@ -309,7 +309,7 @@ export default function Home()
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 flex flex-col items-start gap-6">
-              <h3 className="font-['Manrope'] font-semibold text-2xl md:text-[27.2px] lg:text-[28.8px] text-black leading-snug">
+              <h3 className="font-['Manrope'] font-semibold text-2xl! md:text-[27.2px]! lg:text-[28.8px]! text-black leading-snug">
                 Building Smarter Digital Experiences That Move Businesses Forward with
                 Innovation and Excellence.
               </h3>
