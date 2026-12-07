@@ -16,7 +16,7 @@ export const homeContent = {
       "We bring together creativity, technology, and strategy to build digital experiences that solve real business challenges, strengthen your online presence, and drive measurable growth.",
     primaryCta: { label: "Schedule a demo", hoverLabel: "Book your call", to: "/contact" },
     secondaryCta: { label: "Discover More", to: "/services" },
-    dashboardImage: "/home/Home_dashboard.png",
+    dashboardImage: "/home/Home_dashboard.webp",
     dashboardAlt:
       "AI Knots dashboard showing customer insights, campaign performance, and automation tools",
     featureCards: [
@@ -49,7 +49,7 @@ export const homeContent = {
     bodyHighlight: "ever-changing digital world with confidence and growth.",
     ctaLabel: "Read Our Full Story",
     ctaTo: "/about",
-    image: "/who-we-are.png",
+    image: "/who-we-are.webp",
     imageAlt: "Who We Are - AI Knots",
   },
   automation: {
@@ -371,7 +371,7 @@ export const aboutContent = {
     highlight: "ever-changing digital world with confidence and growth.",
     closingParagraph:
       "Our approach brings together creativity and technical expertise to turn challenges into opportunities and ideas into practical solutions. As technology continues to evolve, we remain focused on helping businesses adapt, improve, and move forward. We strive to create solutions that not only meet today's needs but also prepare businesses for tomorrow's ever-changing digital world with confidence and growth.",
-    image: "/who-we-are.png",
+    image: "/who-we-are.webp",
     imageAlt: "AI Knots Team Collaboration",
   },
   whyAiKnots: [
@@ -461,28 +461,28 @@ export const aboutContent = {
       title: "Founder",
       experience: "15+ Years of Experience",
       desc: "A visionary leader with 15+ years of experience in IT and digital transformation.",
-      avatar: "/leadership/ghulam-haider.png",
+      avatar: "/leadership/ghulam-haider.webp",
     },
     {
       name: "Rakesh Nagar",
       title: "Chief Executive",
       experience: "15+ Years of Experience",
       desc: "Strategic leader with over 15 years of experience in driving business growth and innovation.",
-      avatar: "/leadership/rakesh-nagar.png",
+      avatar: "/leadership/rakesh-nagar.webp",
     },
     {
       name: "Alquma Jabeen",
       title: "Managing Director",
       experience: "7+ Years of Experience",
       desc: "With over 7 years of expertise in the Banking sector and 3+ years of experience in Business Process Outsourcing (BPO).",
-      avatar: "/leadership/alquma-jabeen.png",
+      avatar: "/leadership/alquma-jabeen.webp",
     },
     {
       name: "Azhar Uddin",
       title: "Chief Technical",
       experience: "7+ Years of Experience",
       desc: "Leading technical innovation, architecture, and engineering teams to deliver cutting-edge solutions.",
-      avatar: "/leadership/azhar-uddin.png",
+      avatar: "/leadership/azhar-uddin.webp",
     },
   ],
   cta: {

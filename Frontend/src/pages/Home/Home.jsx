@@ -27,6 +27,7 @@ import GradientCard from "../../components/Cards/GradientCard";
 import PlainCard from "../../components/Cards/PlainCard";
 import CountUp from "../../components/Animations/CountUp";
 import HeroPattern from "../../components/Sections/HeroPattern";
+import { PageMeta } from "../../components/Sections";
 import RollingText from "../../components/Animations/RollingText";
 import { homeContent } from "../../data/fallbackData";
 
@@ -154,6 +155,12 @@ export default function Home()
 
   return (
     <div className="w-full bg-white flex flex-col items-center">
+      <PageMeta
+        title={homeContent.meta.title}
+        description={homeContent.meta.description}
+        canonicalPath="/"
+      />
+
       {/* ========================================================
           1. HERO SECTION (Exact Figma: Brick Wall Pattern, 48px Headline on One Line)
           ======================================================== */}
@@ -234,7 +241,7 @@ export default function Home()
 
             <div className="flex items-center justify-center lg:justify-end">
               <img
-                src="/home/Home_dashboard.png"
+                src="/home/Home_dashboard.webp"
                 alt="AI Knots dashboard showing customer insights, campaign performance, and automation tools"
                 className="h-auto w-full max-w-[430px] object-contain md:max-w-[490px]"
                 fetchPriority="high"
@@ -335,7 +342,7 @@ export default function Home()
             <div className="lg:col-span-5 flex justify-center">
               <div className="w-full max-w-[404px] h-[304px] sm:h-[384px] md:h-[430.4px] rounded-[19.2px] overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
                 <img
-                  src="/who-we-are.png"
+                  src="/who-we-are.webp"
                   alt="Who We Are - AI Knots"
                   className="w-full h-full object-cover"
                 />
@@ -374,7 +381,7 @@ export default function Home()
               <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 Workflow Automation
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Connect tasks and processes seamlessly.
               </p>
             </GradientCard>
@@ -387,7 +394,7 @@ export default function Home()
               <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 AI Integration
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Make smarter, faster decisions with AI-powered insights.
               </p>
             </GradientCard>
@@ -399,7 +406,7 @@ export default function Home()
               <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 Process Optimization
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Eliminate repetitive manual business work.
               </p>
             </GradientCard>
@@ -411,7 +418,7 @@ export default function Home()
               <h4 className="font-['Manrope'] font-bold text-2xl lg:text-[19.2px] text-black mb-2">
                 Scalable Solutions
               </h4>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Build scalable systems that grow seamlessly with you.
               </p>
             </GradientCard>
@@ -462,7 +469,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 {homeContent.whyChoose.items[0].title}
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 {homeContent.whyChoose.items[0].description}
               </p>
             </GradientCard>
@@ -475,7 +482,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Development
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Custom software solutions built around your business needs.
               </p>
             </GradientCard>
@@ -488,7 +495,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Testing
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Ensure your software is reliable, secure, and bug-free.
               </p>
             </GradientCard>
@@ -501,7 +508,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 {homeContent.whyChoose.items[3].title}
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 {homeContent.whyChoose.items[3].description}
               </p>
             </GradientCard>
@@ -514,7 +521,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 {homeContent.whyChoose.items[4].title}
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 {homeContent.whyChoose.items[4].description}
               </p>
             </GradientCard>
@@ -531,7 +538,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Search Engine Optimization
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Boost your online visibility and reach a wider audience.
               </p>
             </GradientCard>
@@ -544,7 +551,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Social Media Marketing
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Engage your audience with meaningful content and creative campaigns.
               </p>
             </GradientCard>
@@ -557,7 +564,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Google &amp; Meta Ads Management
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Boost your ROI with smarter, targeted advertising.
               </p>
             </GradientCard>
@@ -570,7 +577,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Voice, Chat &amp; Email Bot
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Enhance customer engagement through personalized interactions.
               </p>
             </GradientCard>
@@ -586,7 +593,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Cataloguing &amp; Enrichment
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Organize, manage, and enhance your product data for better efficiency.
               </p>
             </GradientCard>
@@ -599,7 +606,7 @@ export default function Home()
               <h3 className="font-['Poppins'] font-semibold text-2xl lg:text-[19.2px] text-black mb-2">
                 Quality Assurance
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base lg:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base lg:text-[15px] leading-relaxed">
                 Ensure your software is reliable, secure, and performs flawlessly.
               </p>
             </GradientCard>
@@ -1026,10 +1033,12 @@ export default function Home()
               return (
                 <div key={faq.q} className="py-5">
                   <button
+                    id={`home-faq-button-${index}`}
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
                     aria-expanded={isOpen}
-                    className="w-full cursor-pointer text-left flex items-center justify-between gap-6 focus:outline-none"
+                    aria-controls={`home-faq-panel-${index}`}
+                    className="w-full cursor-pointer rounded-md text-left flex items-center justify-between gap-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b4f4a] focus-visible:ring-offset-2"
                   >
                     <span className="font-['Poppins'] font-semibold text-[17.6px] sm:text-[22.4px] md:text-[25.6px] text-black">
                       {faq.q}
@@ -1047,7 +1056,12 @@ export default function Home()
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pt-5 pr-10 text-[#313132] font-['Inter'] text-lg md:text-[19.2px] leading-[1.65]">
+                    <div
+                      id={`home-faq-panel-${index}`}
+                      role="region"
+                      aria-labelledby={`home-faq-button-${index}`}
+                      className="pt-5 pr-10 text-[#313132] font-['Inter'] text-lg md:text-[19.2px] leading-[1.65]"
+                    >
                       {faq.a}
                     </div>
                   )}

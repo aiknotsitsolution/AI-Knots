@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { Sparkles } from "lucide-react";
 import {
   useGetAiTechArticlesQuery,
@@ -13,7 +14,11 @@ import {
 import { StatusBanner } from "../../components/Cards";
 import ArticleDetailView from "../../components/ArticleDetailView";
 import ArticleListing from "../../components/ArticleListing";
+import { OtpVerificationModal } from "../../components/Modal";
 import { PageMeta } from "../../components/Sections";
+import { selectLikedIds, selectVerifiedReader } from "../../store/selectors";
+import { setItemLiked } from "../../store/slices/preferencesSlice";
+import { showToast } from "../../store/slices/uiSlice";
 import {
   ArticleGridSkeleton,
   CategoryPillsSkeleton,
@@ -153,6 +158,12 @@ function AiTechDetailView({ slug }) {
 
 export default function AiTechnology() {
   const { slug } = useParams();
+  const dispatch = useDispatch();
+  const likedIds = useSelector(selectLikedIds);
+  const verifiedReader = useSelector(selectVerifiedReader);
+  const [toggleAiTechLike, { isLoading: isLiking }] =
+    useToggleAiTechLikeMutation();
+  const [likeTarget, setLikeTarget] = useState(null);
 
   const {
     data: articles = [],
@@ -190,12 +201,60 @@ export default function AiTechnology() {
     }));
   }, [articles]);
 
+  const executeLike = async (post, reader) => {
+    const targetSlug = post.slug || post.id;
+    try {
+      const res = await toggleAiTechLike({
+        slug: targetSlug,
+        email: reader.email,
+        userId: reader.userId,
+      }).unwrap();
+      const liked =
+        typeof res?.liked === "boolean"
+          ? res.liked
+          : !likedIds.includes(post.id);
+      dispatch(setItemLiked({ id: post.id, liked }));
+      dispatch(
+        showToast({
+          type: "success",
+          message: liked ? "Article liked!" : "Like removed.",
+        })
+      );
+    } catch (err) {
+      dispatch(
+        showToast({
+          type: "error",
+          message:
+            err?.data?.message ||
+            "Could not update your like. Please verify your details and try again.",
+        })
+      );
+    }
+  };
+
+  const handleLikeClick = (post) => {
+    if (!articles.length) {
+      dispatch(
+        showToast({
+          type: "info",
+          message: "Likes are available on live published articles.",
+        })
+      );
+      return;
+    }
+    if (verifiedReader?.email) {
+      executeLike(post, verifiedReader);
+      return;
+    }
+    setLikeTarget(post);
+  };
+
   if (slug) {
     return <AiTechDetailView slug={slug} />;
   }
 
   return (
-    <main className="w-full bg-[#f6f7f9]">
+    <section className="w-full bg-[#f6f7f9]">
       <PageMeta
         title="AI Technology"
         description="Explore the latest ideas and developments in artificial intelligence, data, and smart technology."
@@ -214,7 +273,7 @@ export default function AiTechnology() {
             AI Technology
           </h1>
 
-          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[680px] leading-relaxed">
+          <p className="font-['Inter'] text-base md:text-[15px] text-[#475569] max-w-[680px] leading-relaxed">
             Explore the latest ideas and developments in artificial intelligence,
             data, and smart technology.
           </p>
@@ -255,8 +314,25 @@ export default function AiTechnology() {
           posts={listingPosts}
           shareBasePath="/ai-technology"
           basePath="/ai-technology"
+          likedIds={likedIds}
+          onLikeClick={handleLikeClick}
+          isLiking={isLiking}
         />
       )}
-    </main>
+
+      <OtpVerificationModal
+        open={Boolean(likeTarget)}
+        onClose={() => setLikeTarget(null)}
+        mode="ai-tech"
+        targetId={likeTarget?.slug || likeTarget?.id}
+        requireOtpStep={false}
+        title="Verify Your Details"
+        subtitle="Verify once to like this article."
+        onVerified={async (reader) => {
+          if (likeTarget) await executeLike(likeTarget, reader);
+          setLikeTarget(null);
+        }}
+      />
+    </section>
   );
 }

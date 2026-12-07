@@ -14,6 +14,7 @@ import { StatusBanner } from "./Cards";
 import { OtpVerificationModal } from "./Modal";
 import { PageMeta, ShareButton } from "./Sections";
 import { ArticleDetailSkeleton } from "./Skeleton";
+import { useModalAccessibility } from "../hooks";
 import { selectLikedIds, selectVerifiedReader } from "../store/selectors";
 import { setItemLiked, setVerifiedReader } from "../store/slices/preferencesSlice";
 import { showToast } from "../store/slices/uiSlice";
@@ -82,6 +83,7 @@ export default function ArticleDetailView({
   const [likeModalOpen, setLikeModalOpen] = useState(false);
 
   const reviewTrackRef = useRef(null);
+  const commentDialogRef = useRef(null);
   const commentInputActive = commentInputFocused || commentDraft.length > 0;
 
   const reviewCards = (resolvedArticle?.comments || []).map((comment, idx) => ({
@@ -243,6 +245,13 @@ export default function ArticleDetailView({
     setCommentError("");
   };
 
+  useModalAccessibility({
+    open: commentDialogOpen,
+    onClose: closeCommentDialog,
+    initialFocusRef: commentDialogRef,
+    containerRef: commentDialogRef,
+  });
+
   const submitComment = async (event) => {
     event.preventDefault();
     setCommentError("");
@@ -351,7 +360,7 @@ export default function ArticleDetailView({
 
   if (isError && !resolvedArticle) {
     return (
-      <main className="site-container py-20">
+      <section className="site-container py-20">
         <PageMeta
           title={notFoundTitle}
           canonicalPath={`${canonicalPrefix}/${slug}`}
@@ -370,13 +379,13 @@ export default function ArticleDetailView({
             </Link>
           }
         />
-      </main>
+      </section>
     );
   }
 
   if (!resolvedArticle) {
     return (
-      <main className="site-container py-20">
+      <section className="site-container py-20">
         <PageMeta
           title={notFoundTitle}
           canonicalPath={`${canonicalPrefix}/${slug}`}
@@ -395,7 +404,7 @@ export default function ArticleDetailView({
             </Link>
           }
         />
-      </main>
+      </section>
     );
   }
 
@@ -410,7 +419,7 @@ export default function ArticleDetailView({
   };
 
   return (
-    <main className="w-full bg-white">
+    <section className="w-full bg-white">
       <PageMeta
         title={resolvedArticle.title}
         description={resolvedArticle.excerpt}
@@ -516,6 +525,9 @@ export default function ArticleDetailView({
               <div
                 ref={reviewTrackRef}
                 onScroll={handleReviewScroll}
+                tabIndex={0}
+                role="region"
+                aria-label="Reader comments"
                 className="flex snap-x snap-mandatory gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {reviewCards.map((comment) => (
@@ -546,6 +558,7 @@ export default function ArticleDetailView({
 
               {maxReviewIndex > 0 && (
                 <div
+                  role="group"
                   className="mt-4 flex items-center justify-center gap-2"
                   aria-label="Comment cards pagination"
                 >
@@ -601,6 +614,8 @@ export default function ArticleDetailView({
           }}
         >
           <div
+            ref={commentDialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="comment-dialog-title"
@@ -706,7 +721,7 @@ export default function ArticleDetailView({
                       placeholder="Write your comment here..."
                       maxLength={1000}
                       required
-                      className={`w-full bg-transparent font-['Inter'] text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none ${
+                      className={`w-full bg-transparent font-['Inter'] text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b4f4a]/30 focus-visible:ring-offset-1 ${
                         commentInputActive
                           ? "min-h-28 resize-y rounded-lg border border-slate-300 bg-white p-3 text-left transition-colors focus:border-[#0b4f4a] focus:ring-2 focus:ring-[#0b4f4a]/20"
                           : "h-12 resize-none text-center placeholder:text-black"
@@ -783,6 +798,6 @@ export default function ArticleDetailView({
         subtitle="Verify once to like this article."
         onVerified={(reader) => executeLike(reader)}
       />
-    </main>
+    </section>
   );
 }

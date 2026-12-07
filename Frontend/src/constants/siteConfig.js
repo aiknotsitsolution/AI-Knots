@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   brandName: "AI KNOTS IT Solution",
   shortBrandName: "AI Knots IT Solution",
-  logo: "/logo-lighttheme.png",
-  darkLogo: "/logo-darktheme.png",
+  logo: "/logo-lighttheme.webp",
+  darkLogo: "/logo-darktheme.webp",
   defaultTitle:
     "AI KNOTS IT Solution - Technology That Moves Your Business Forward",
   defaultDescription:

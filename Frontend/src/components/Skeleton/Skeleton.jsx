@@ -88,7 +88,7 @@ export function ArticleGridSkeleton({
  */
 export function ArticleDetailSkeleton() {
   return (
-    <main className="w-full bg-white" role="status" aria-label="Loading article">
+    <div className="w-full bg-white" role="status" aria-label="Loading article">
       <SkeletonBlock className="h-[clamp(180px,35vw,480px)] w-full rounded-none" />
 
       <div className="site-container py-6 md:py-10">
@@ -137,7 +137,7 @@ export function ArticleDetailSkeleton() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

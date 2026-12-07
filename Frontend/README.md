@@ -1,4 +1,4 @@
-# AI Knots IT Solution — Modern Frontend (`Frontend-AI`)
+# AI Knots IT Solution — Modern Frontend (`Frontend`)
 
 Scalable React 19 + Vite + Tailwind CSS v4 + Redux Toolkit + RTK Query frontend for **AI Knots IT Solution**, integrated with the production Express/MongoDB backend (`https://api.aiknotsit.com`) and structured with Decap-CMS-compatible static collections for marketing pages.
 
@@ -8,18 +8,19 @@ Scalable React 19 + Vite + Tailwind CSS v4 + Redux Toolkit + RTK Query frontend 
 
 - **Framework:** React 19 (`react`, `react-dom`)
 - **Bundler:** Vite 6 (`vite`, `@vitejs/plugin-react`)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`, CSS design tokens in `src/styles/variables.css`, responsive utilities & animations in `src/index.css`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`, design tokens, responsive utilities & animations in `src/index.css`)
 - **State & Data Fetching:** Redux Toolkit & RTK Query (`@reduxjs/toolkit`, `react-redux`)
 - **Routing & Code Splitting:** React Router DOM v7 (`react-router-dom`) with `React.lazy()` + `<Suspense>`
 - **Icons & Motion:** `lucide-react`, `motion` (`motion/react`), plus custom WebGL2 interactive `HeroPattern` with CSS radial fallback
 - **Security & Spam Protection:** `dompurify` HTML sanitization for CMS/API bodies and `react-google-recaptcha` on inquiry submission
+- **Testing:** Vitest + React Testing Library + jsdom (configured in `vite.config.js`)
 
 ---
 
 ## 2. Folder Architecture
 
 ```text
-Frontend-AI/
+Frontend/
 ├── public/
 │   ├── admin/config.yml          # Decap CMS schema aligned with static marketing data
 │   ├── favicon.ico
@@ -35,19 +36,19 @@ Frontend-AI/
 │   │   ├── Forms/                # ContactForm (API + reCAPTCHA), JobApplicationModal (FormData upload)
 │   │   ├── Input/                # Accessible Input, Select, Textarea
 │   │   ├── Modal/                # Accessible Modal + OtpVerificationModal (Blog & AI Tech OTP flow)
-│   │   └── Sections/             # ErrorBoundary, HeroPattern, PageIntro, PageMeta, ServiceDetailTemplate, ShareButton, ToastRegion
+│   │   └── Sections/             # ErrorBoundary, HeroPattern, PageMeta, ShareButton, ToastRegion
 │   ├── constants/                # appConfig.js, apiEndpoints.js, siteConfig.js
-│   ├── data/                     # fallbackData.js, navigationData.js, servicesData.js
+│   ├── data/                     # fallbackData.js, navigationData.js, servicePages.js, servicesData.js
 │   ├── hooks/                    # useIsMobile, useReducedMotionPref, useModalAccessibility
 │   ├── layouts/                  # Header, Navbar (desktop mega-menu + mobile drawer), Footer, MainLayout
-│   ├── pages/                    # Home, About, Services, ServiceDetails, RecentWork, AiTechnology, TechNews, Blog, BlogDetails, Careers, Gallery, Contact, Legal, NotFound
+│   ├── pages/                    # Home, About, Services, ServiceDetailPage, RecentWork, AiTechnology, TechNews, Blog, BlogDetails, Careers, Gallery, Contact, Legal, NotFound
 │   ├── routes/                   # AppRoutes.jsx (lazy-loaded route registry)
 │   ├── services/
 │   │   ├── api/                  # apiClient.js & RTK Query endpoints (blogsApi, aiTechApi, techNewsApi, recentWorkApi, galleryApi, careersApi, contactApi)
 │   │   └── cms/                  # cmsConfig.js, cmsService.js
 │   ├── store/                    # store.js, baseApi.js, uiSlice.js, preferencesSlice.js, selectors/index.js
-│   ├── styles/                   # variables.css, animations.css, responsive.css
-│   ├── utils/                    # formatters.js, helpers.js, validators.js
+│   ├── test/                     # setup.js (Testing Library / jest-dom)
+│   ├── utils/                    # formatters.js, helpers.js, validators.js (+ colocated *.test.js)
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
@@ -88,8 +89,8 @@ Verified against `Server/server.js` and live production HTTP responses on `https
 | AI Technology List / Categories / Detail | `/api/technology/product`, `/api/technology/category`, `/api/technology/product/technology/:slug` | `GET` | Dedicated listing & `/ai-technology/:slug` detail views |
 | AI Tech View / OTP / Like / Comment | `/api/technology/product/technology/:slug/view`, `send-otp`, `like`, `comment` | `PUT` / `POST` | Integrated via RTK Query & `OtpVerificationModal` |
 | Tech News & Categories | `/tech`, `/api/category` | `GET` | Supports pagination & external source links |
-| Recent Work & Categories | `/recentwork`, `/recentworkcategory` | `GET` | Real delivered portfolio items with case detail modal & live links |
-| Gallery | `/api/gallery` | `GET` | Multi-album company photography with lightbox viewer |
+| Recent Work & Categories | `/recentwork`, `/recentworkcategory` | `GET` | Real delivered portfolio items with live project links |
+| Gallery | `/api/gallery` | `GET` | Multi-album company photography grid |
 | Careers & Job Application | `/jobapply`, `/category/jobapply`, `/jobapplication/apply/:jobId` | `GET` / `POST` | Multipart FormData resume upload (`PDF`/`DOC`/`DOCX`) |
 | Contact Inquiry | `/api/contact/create` | `POST` | Sends `{ username, email, phone, subject, message, captcha }` |
 
@@ -113,14 +114,14 @@ All routes are declared in `src/routes/AppRoutes.jsx` with `React.lazy()` and `<
 
 - `/` — Home (WebGL2 interactive hero canvas, rotating headlines, CountUp metrics, client testimonials, FAQ accordion)
 - `/about` — About Us (Mission, vision, values, approach, leadership team)
-- `/services` — Unified 12-service overview with category filter pills
-- `/services/ui-ux-design` & `/services/:serviceSlug` — All 12 service detail pages rendered via `ServiceDetailTemplate`
+- `/services` — Unified 14-service overview across 3 categories with filter pills
+- `/services/ui-ux-design` & `/services/:serviceSlug` — Dedicated UI/UX page and 13 service detail pages rendered via `ServiceDetailTemplate`
 - `/recent-work` — Dynamic portfolio showcase from `/recentwork`
 - `/ai-technology` & `/ai-technology/:slug` — AI Technology listing & interactive detail views
 - `/tech-news` — Paginated Tech News hub
 - `/blog` & `/blog/:slug` — Blog listing & full article reader with OTP-gated like & comment discussion
 - `/careers` — Company culture + live job listings + resume upload modal
-- `/gallery` — Album gallery & keyboard-accessible photo lightbox
+- `/gallery` — Album gallery grid
 - `/contact` — Direct office channels, Bhopal Google Map, & live `ContactForm`
 - `/privacy-policy`, `/terms-of-service`, `/cookie-policy` — Legal documentation
 - `*` — 404 Not Found page
@@ -141,4 +142,10 @@ npm run build
 
 # Preview production build locally
 npm run preview
+
+# Run the test suite once
+npm test
+
+# Run tests in watch mode
+npm run test:watch
 ```

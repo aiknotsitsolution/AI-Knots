@@ -12,7 +12,13 @@ export default function Modal({
   closeLabel = "Close dialog",
 }) {
   const closeBtnRef = useRef(null);
-  useModalAccessibility({ open, onClose, initialFocusRef: closeBtnRef });
+  const dialogRef = useRef(null);
+  useModalAccessibility({
+    open,
+    onClose,
+    initialFocusRef: closeBtnRef,
+    containerRef: dialogRef,
+  });
 
   if (!open) return null;
 
@@ -27,6 +33,8 @@ export default function Modal({
       }}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className={`relative max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-[20px] bg-white p-6 shadow-2xl md:p-8`}
       >
         <div className="mb-5 flex items-start justify-between gap-4">

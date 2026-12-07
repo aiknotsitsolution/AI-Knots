@@ -1,8 +1,8 @@
 backend:
   name: github
-  branch: main
+  branch: master
 
-media_folder: "Frontend-AI/public/uploads"
+media_folder: "Frontend/public/uploads"
 public_folder: "/uploads"
 
 collections:
@@ -11,10 +11,10 @@ collections:
     files:
       - label: "Site Configuration"
         name: "site_config"
-        file: "Frontend-AI/src/constants/siteConfig.js"
-      - label: "Home & About Content"
+        file: "Frontend/src/constants/siteConfig.js"
+      - label: "Home, About & Legal Content"
         name: "fallback_data"
-        file: "Frontend-AI/src/data/fallbackData.js"
+        file: "Frontend/src/data/fallbackData.js"
       - label: "Services Catalog"
         name: "services_data"
-        file: "Frontend-AI/src/data/servicesData.js"
+        file: "Frontend/src/data/servicesData.js"

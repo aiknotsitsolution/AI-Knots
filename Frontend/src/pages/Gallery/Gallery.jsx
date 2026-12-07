@@ -7,19 +7,19 @@ import { GalleryGridSkeleton } from "../../components/Skeleton";
 
 const moments = [
   {
-    src: "/team/team-lounge.jpg",
+    src: "/team/team-lounge.webp",
     alt: "A team member working in the office lounge",
   },
   {
-    src: "/team/team-brainstorm.png",
+    src: "/team/team-brainstorm.webp",
     alt: "Colleagues collaborating around a table",
   },
   {
-    src: "/team/designer-working.jpg",
+    src: "/team/designer-working.webp",
     alt: "A designer working on a laptop",
   },
   {
-    src: "/team/design-session.jpg",
+    src: "/team/design-session.webp",
     alt: "A creative design session in progress",
   },
 ];

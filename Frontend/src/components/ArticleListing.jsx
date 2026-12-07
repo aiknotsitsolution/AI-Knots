@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { CalendarDays, Eye, Heart, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import { LikeDialog, ShareButton } from "./Sections";
+import { ShareButton } from "./Sections";
 import { getSafeExternalUrl } from "../utils/helpers";
 
 export default function ArticleListing({
@@ -17,6 +17,9 @@ export default function ArticleListing({
   onCategoryChange,
   isFetching = false,
   onSelectPost,
+  likedIds = [],
+  onLikeClick,
+  isLiking = false,
 }) {
   const clampClass = (lines) =>
     ({
@@ -28,8 +31,6 @@ export default function ArticleListing({
       6: "line-clamp-6",
     }[lines] || "");
   const [internalCategory, setInternalCategory] = useState("All");
-  const [likedPosts, setLikedPosts] = useState([]);
-  const [pendingLikeId, setPendingLikeId] = useState(null);
 
   const isControlled = typeof onCategoryChange === "function";
   const activeCategory = isControlled
@@ -50,32 +51,6 @@ export default function ArticleListing({
     } else {
       setInternalCategory(category);
     }
-  };
-
-  const toggleLike = (id) => {
-    setLikedPosts((current) =>
-      current.includes(id)
-        ? current.filter((postId) => postId !== id)
-        : [...current, id]
-    );
-  };
-
-  const handleLikeClick = (postId) => {
-    if (likedPosts.includes(postId)) {
-      toggleLike(postId);
-      return;
-    }
-
-    setPendingLikeId(postId);
-  };
-
-  const confirmLike = () => {
-    if (pendingLikeId === null) return;
-
-    setLikedPosts((current) =>
-      current.includes(pendingLikeId) ? current : [...current, pendingLikeId]
-    );
-    setPendingLikeId(null);
   };
 
   return (
@@ -106,7 +81,7 @@ export default function ArticleListing({
             }`}
           >
             {visiblePosts.map((post) => {
-              const liked = likedPosts.includes(post.id);
+              const liked = likedIds.includes(post.id);
               const externalHref = getSafeExternalUrl(post.externalUrl || post.link);
               const postHref =
                 post.href || `${basePath}/${post.slug || post.id}`;
@@ -165,7 +140,7 @@ export default function ArticleListing({
                     <h2 className={`font-['Manrope'] font-bold text-lg md:text-[15.2px] text-black mb-2 ${clampClass(titleLines)}`}>
                       {post.title}
                     </h2>
-                    <p className="flex items-center gap-2 font-['Inter'] text-sm text-[#64748b] mb-2">
+                    <p className="flex items-center gap-2 font-['Inter'] text-sm text-[#475569] mb-2">
                       <CalendarDays size={12} aria-hidden="true" />
                       {post.date}
                     </p>
@@ -202,10 +177,11 @@ export default function ArticleListing({
                       {showLikes && (
                         <button
                           type="button"
-                          onClick={() => handleLikeClick(post.id)}
+                          onClick={() => onLikeClick?.(post)}
+                          disabled={isLiking}
                           aria-label={liked ? "Unlike article" : "Like article"}
                           aria-pressed={liked}
-                          className={`w-12 h-12 flex items-center justify-center rounded-[11.2px] transition-colors ${
+                          className={`w-12 h-12 flex items-center justify-center rounded-[11.2px] transition-colors disabled:opacity-60 ${
                             liked
                               ? "bg-[#0b4f4a] text-white"
                               : "bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf]"
@@ -242,11 +218,6 @@ export default function ArticleListing({
           )}
         </div>
       </section>
-      <LikeDialog
-        open={pendingLikeId !== null}
-        onClose={() => setPendingLikeId(null)}
-        onConfirm={confirmLike}
-      />
     </>
   );
 }

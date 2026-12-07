@@ -17,8 +17,10 @@ import {
   Telescope,
 } from "lucide-react";
 import GradientCard from "../../components/Cards/GradientCard";
+import { PageMeta } from "../../components/Sections";
 import RollingText from "../../components/Animations/RollingText";
 import PixelCurtainImage from "../../components/Animations/PixelCurtainImage";
+import { aboutContent } from "../../data/fallbackData";
 
 export default function About() {
   const whyAiKnots = [
@@ -101,34 +103,39 @@ export default function About() {
       title: "(Founder)",
       experience: "15+ Years of Experience",
       desc: "A visionary leader with 15+ years of experience in IT and digital transformation.",
-      avatar: "/leadership/ghulam-haider.png",
+      avatar: "/leadership/ghulam-haider.webp",
     },
     {
       name: "Rakesh Nagar",
       title: "(Chief Executive)",
       experience: "15+ Years of Experience",
       desc: "Strategic leader with over 15 years of experience in driving business growth and innovation.",
-      avatar: "/leadership/rakesh-nagar.png",
+      avatar: "/leadership/rakesh-nagar.webp",
     },
     {
       name: "Alquma Jabeen",
       title: "(Managing Director)",
       experience: "7+ Years of Experience",
       desc: "With over 7 years of expertise in the Banking sector and 3+ years of experience in Business Process Outsourcing (BPO).",
-      avatar: "/leadership/alquma-jabeen.png",
+      avatar: "/leadership/alquma-jabeen.webp",
     },
     {
       name: "Azhar Uddin",
       title: "(Chief Technical)",
       experience: "7+ Years of Experience",
       desc: "Leading technical innovation, architecture, and engineering teams to deliver cutting-edge solutions.",
-      avatar: "/leadership/azhar-uddin.png",
+      avatar: "/leadership/azhar-uddin.webp",
     },
   ];
 
   return (
     <div className="w-full bg-white flex flex-col items-center">
-      
+      <PageMeta
+        title={aboutContent.meta.title}
+        description={aboutContent.meta.description}
+        canonicalPath="/about"
+      />
+
 {/* 1. WHO WE ARE SECTION */}
 <section className="w-full pt-16 md:pt-24 pb-16 md:pb-20 bg-white">
   <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
@@ -170,7 +177,7 @@ export default function About() {
       <div className="lg:col-span-5 flex justify-center">
         <div className="w-full max-w-[480px] h-[352px] sm:h-[336px] rounded-[4px] overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
           <img
-            src="/who-we-are.png"
+            src="/who-we-are.webp"
             alt="AI Knots Team Collaboration"
             className="w-full h-full object-cover"
           />
@@ -248,7 +255,7 @@ export default function About() {
               <h3 className="font-['Manrope'] font-bold text-2xl md:text-3xl text-black mb-4">
                 Our Mission
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base md:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base md:text-[15px] leading-relaxed">
                 To empower businesses with practical technology and innovative digital solutions that simplify everyday operations, solve complex challenges, improve efficiency, and create new opportunities for sustainable growth.
               </p>
             </GradientCard>
@@ -260,7 +267,7 @@ export default function About() {
               <h3 className="font-['Manrope'] font-bold text-2xl md:text-3xl text-black mb-4">
                 Our Vision
               </h3>
-              <p className="font-['Inter'] text-[#475569] text-base md:text-[12px] leading-relaxed">
+              <p className="font-['Inter'] text-[#475569] text-base md:text-[15px] leading-relaxed">
                 To become a trusted technology partner, helping businesses embrace innovation, simplify processes, and build a smarter, connected, and digitally empowered future through practical solutions that drive growth and success.
               </p>
             </GradientCard>
@@ -370,7 +377,7 @@ export default function About() {
 
           <div className="w-full max-w-6xl mx-auto rounded-[19.2px] overflow-hidden shadow-lg border border-slate-200">
             <PixelCurtainImage
-              src="/team-group.png"
+              src="/team-group.webp"
               alt="AI Knots Team"
               className="w-full"
               imageClassName="h-auto w-full object-cover"
@@ -422,10 +429,10 @@ export default function About() {
           {/* Content */}
           <div className="flex flex-col flex-1 min-w-0">
 
-            <h3 className="font-['Manrope'] font-bold text-lg md:text-[12px] text-black leading-snug">
+            <h3 className="font-['Manrope'] font-bold text-lg md:text-[15px] text-black leading-snug">
               {leader.name}
-              <span className="font-normal text-sm md:text-[12px] text-[#333] ml-2">
-                ({leader.title})
+              <span className="font-normal text-sm md:text-[13px] text-[#333] ml-2">
+                {leader.title}
               </span>
             </h3>
 

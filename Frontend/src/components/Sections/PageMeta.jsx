@@ -19,7 +19,7 @@ export default function PageMeta({
   description,
   canonicalPath,
   ogType = "website",
-  ogImage = "/logo-lighttheme.png",
+  ogImage = "/logo-lighttheme.webp",
   structuredData,
 }) {
   useEffect(() => {
@@ -33,6 +33,7 @@ export default function PageMeta({
     upsertMetaTag("property", "og:title", fullTitle);
     upsertMetaTag("property", "og:description", metaDesc);
     upsertMetaTag("property", "og:type", ogType);
+    upsertMetaTag("property", "og:site_name", SITE_CONFIG.brandName);
 
     const path =
       canonicalPath ||
@@ -49,6 +50,7 @@ export default function PageMeta({
     upsertMetaTag("name", "twitter:card", "summary_large_image");
     upsertMetaTag("name", "twitter:title", fullTitle);
     upsertMetaTag("name", "twitter:description", metaDesc);
+    upsertMetaTag("name", "twitter:image", resolvedImage);
 
     let canonicalEl = document.head.querySelector('link[rel="canonical"]');
     if (!canonicalEl) {

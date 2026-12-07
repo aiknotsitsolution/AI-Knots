@@ -123,7 +123,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => dispatch(toggleMobileMenu())}
-              className="rounded-xl p-2 text-[#0b4f4a] hover:bg-white/40 focus:outline-none min-[1280px]:hidden"
+              className="rounded-xl p-2 text-[#0b4f4a] hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b4f4a]/40 focus-visible:ring-offset-2 min-[1280px]:hidden"
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"

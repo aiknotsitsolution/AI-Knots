@@ -35,7 +35,7 @@ export default function Select({
         onChange={onChange}
         required={required}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-[12px] border bg-white px-4 py-3.5 font-['Inter'] text-[15px] text-black outline-none transition-colors focus:border-[#0b4f4a] ${
+        className={`w-full rounded-[12px] border bg-white px-4 py-3.5 font-['Inter'] text-[15px] text-black outline-none transition-colors focus:border-[#0b4f4a] focus:ring-2 focus:ring-[#0b4f4a]/20 ${
           error ? "border-[#d01424]" : "border-[#dbe2e5]"
         } ${selectClassName}`}
         {...rest}

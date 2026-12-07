@@ -22,42 +22,42 @@ const services = [
     title: "Mobile App Design",
     description:
       "Intuitive mobile experiences designed for seamless interactions across devices.",
-    image: "/services/mobile_app_design.png",
+    image: "/services/mobile_app_design.webp",
     alt: "Mobile app design screens on a smartphone",
   },
   {
     title: "Website Design",
     description:
       "Responsive websites that combine beautiful visuals.",
-    image: "/services/website_design.png",
+    image: "/services/website_design.webp",
     alt: "Responsive website design displayed on devices",
   },
   {
     title: "Dashboard & SaaS Design",
     description:
       "Organized, data-driven interfaces that simplify complex workflows.",
-    image: "/services/dashboard&saasdesign.png",
+    image: "/services/dashboard&saasdesign.webp",
     alt: "Analytics dashboard and SaaS interface design",
   },
   {
     title: "UX Research & Strategy",
     description:
       "Research-backed design decisions that improve usability and user satisfaction.",
-    image: "/services/UX_research.png",
+    image: "/services/UX_research.webp",
     alt: "UX research and strategy planning session",
   },
   {
     title: "Redesign Services",
     description:
       "Modernize outdated designs with better usability, structure, and 2026 trends.",
-    image: "/services/redesign_services.png",
+    image: "/services/redesign_services.webp",
     alt: "Modern redesign of an outdated interface",
   },
   {
     title: "User Testing",
     description:
       "Rigorous usability testing to identify issues and ensure high-performing.",
-    image: "/services/User_testing.png",
+    image: "/services/User_testing.webp",
     alt: "Usability testing session with a participant",
   },
 ];

@@ -82,7 +82,7 @@ export const navigationData = {
       isMegaMenu: true,
     },
     { name: "Blog", path: "/blog" },
-    { name: "Ai Technology", path: "/ai-technology" },
+    { name: "AI Technology", path: "/ai-technology" },
     { name: "Tech News", path: "/tech-news" },
     {
       name: "Contact",

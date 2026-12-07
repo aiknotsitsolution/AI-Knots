@@ -8,11 +8,17 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import {
   useGetBlogCategoriesQuery,
   useGetBlogsQuery,
+  useToggleBlogLikeMutation,
 } from "../../services/api";
-import { LikeDialog, PageMeta, ShareButton } from "../../components/Sections";
+import { OtpVerificationModal } from "../../components/Modal";
+import { PageMeta, ShareButton } from "../../components/Sections";
+import { selectLikedIds, selectVerifiedReader } from "../../store/selectors";
+import { setItemLiked } from "../../store/slices/preferencesSlice";
+import { showToast } from "../../store/slices/uiSlice";
 import { StatusBanner } from "../../components/Cards";
 import {
   ArticleGridSkeleton,
@@ -31,9 +37,13 @@ const FALLBACK_CATEGORIES = [
 ];
 
 export default function Blog() {
+  const dispatch = useDispatch();
+  const likedIds = useSelector(selectLikedIds);
+  const verifiedReader = useSelector(selectVerifiedReader);
+  const [toggleBlogLike, { isLoading: isLiking }] = useToggleBlogLikeMutation();
+
   const [activeCategory, setActiveCategory] = useState("All");
-  const [likedPosts, setLikedPosts] = useState([]);
-  const [pendingLikeId, setPendingLikeId] = useState(null);
+  const [likeTarget, setLikeTarget] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
 
   const {
@@ -83,28 +93,50 @@ export default function Blog() {
     ? Math.max(1, fallbackTotalPages)
     : Math.max(1, data?.pagination?.totalPages || 1);
 
-  const toggleLike = (id) => {
-    setLikedPosts((current) =>
-      current.includes(id)
-        ? current.filter((postId) => postId !== id)
-        : [...current, id]
-    );
+  const executeLike = async (post, reader) => {
+    try {
+      const res = await toggleBlogLike({
+        postId: post.id,
+        email: reader.email,
+        userId: reader.userId,
+        slug: post.slug || post.id,
+      }).unwrap();
+      const liked =
+        typeof res?.liked === "boolean" ? res.liked : !likedIds.includes(post.id);
+      dispatch(setItemLiked({ id: post.id, liked }));
+      dispatch(
+        showToast({
+          type: "success",
+          message: liked ? "Article liked!" : "Like removed.",
+        })
+      );
+    } catch (err) {
+      dispatch(
+        showToast({
+          type: "error",
+          message:
+            err?.data?.message ||
+            "Could not update your like. Please verify your details and try again.",
+        })
+      );
+    }
   };
 
-  const handleLikeClick = (postId) => {
-    if (likedPosts.includes(postId)) {
-      toggleLike(postId);
+  const handleLikeClick = (post) => {
+    if (usingFallback) {
+      dispatch(
+        showToast({
+          type: "info",
+          message: "Likes are available on live published articles.",
+        })
+      );
       return;
     }
-    setPendingLikeId(postId);
-  };
-
-  const confirmLike = () => {
-    if (pendingLikeId === null) return;
-    setLikedPosts((current) =>
-      current.includes(pendingLikeId) ? current : [...current, pendingLikeId]
-    );
-    setPendingLikeId(null);
+    if (verifiedReader?.email) {
+      executeLike(post, verifiedReader);
+      return;
+    }
+    setLikeTarget(post);
   };
 
   const handleCategoryChange = (category) => {
@@ -119,7 +151,7 @@ export default function Blog() {
   };
 
   return (
-    <main className="w-full bg-[#f6f7f9]">
+    <section className="w-full bg-[#f6f7f9]">
       <PageMeta
         title="Blog"
         description="Read the latest articles, guides, and insights on technology, digital growth, and innovation from AI Knots IT Solution."
@@ -138,7 +170,7 @@ export default function Blog() {
             Featured Article
           </h1>
 
-          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[680px] leading-relaxed">
+          <p className="font-['Inter'] text-base md:text-[15px] text-[#475569] max-w-[680px] leading-relaxed">
             We bring together technical expertise and creative thinking to deliver solutions that address business challenges and create new opportunities.
           </p>
         </div>
@@ -226,7 +258,7 @@ export default function Blog() {
                     </h2>
 
                     {/* AUTHOR */}
-                    <p className="font-['Inter'] text-sm text-[#64748b] mb-2">
+                    <p className="font-['Inter'] text-sm text-[#475569] mb-2">
                       By {post.author}
                     </p>
 
@@ -245,10 +277,16 @@ export default function Blog() {
                       </Link>
 
                       <button
-                        onClick={() => handleLikeClick(post.id)}
-                        aria-label="Like article"
-                        aria-pressed={likedPosts.includes(post.id)}
-                        className={`w-[38.4px] h-[38.4px] flex items-center justify-center rounded-[11.2px] transition-all ${likedPosts.includes(post.id)
+                        type="button"
+                        onClick={() => handleLikeClick(post)}
+                        disabled={isLiking}
+                        aria-label={
+                          likedIds.includes(post.id)
+                            ? "Unlike article"
+                            : "Like article"
+                        }
+                        aria-pressed={likedIds.includes(post.id)}
+                        className={`w-[38.4px] h-[38.4px] flex items-center justify-center rounded-[11.2px] transition-all disabled:opacity-60 ${likedIds.includes(post.id)
                             ? "bg-[#0b4f4a] text-white"
                             : "bg-[#c9e1de] text-[#0b4f4a] hover:bg-[#b2d4cf]"
                           }`}
@@ -256,7 +294,7 @@ export default function Blog() {
                         <Heart
                           size={17.5}
                           fill={
-                            likedPosts.includes(post.id)
+                            likedIds.includes(post.id)
                               ? "currentColor"
                               : "none"
                           }
@@ -331,11 +369,18 @@ export default function Blog() {
         </div>
       </section>
 
-      <LikeDialog
-        open={pendingLikeId !== null}
-        onClose={() => setPendingLikeId(null)}
-        onConfirm={confirmLike}
+      <OtpVerificationModal
+        open={Boolean(likeTarget)}
+        onClose={() => setLikeTarget(null)}
+        mode="blog"
+        targetId={likeTarget?.id}
+        title="Verify Your Details"
+        subtitle="Verify once to like this article."
+        onVerified={async (reader) => {
+          if (likeTarget) await executeLike(likeTarget, reader);
+          setLikeTarget(null);
+        }}
       />
-    </main>
+    </section>
   );
 }

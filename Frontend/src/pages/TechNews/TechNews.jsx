@@ -139,7 +139,7 @@ export default function TechNews() {
   };
 
   return (
-    <main className="w-full bg-[#f6f7f9]">
+    <section className="w-full bg-[#f6f7f9]">
       <PageMeta
         title="Tech News"
         description="Read the latest updates across artificial intelligence, cybersecurity, cloud computing, and modern software."
@@ -158,7 +158,7 @@ export default function TechNews() {
             Tech News &amp; Innovation Dispatches
           </h1>
 
-          <p className="font-['Inter'] text-base md:text-[12px] text-[#475569] max-w-[680px] leading-relaxed">
+          <p className="font-['Inter'] text-base md:text-[15px] text-[#475569] max-w-[680px] leading-relaxed">
             Read the latest updates across artificial intelligence, cybersecurity,
             cloud computing, and modern software.
           </p>
@@ -315,6 +315,6 @@ export default function TechNews() {
           </div>
         )}
       </Modal>
-    </main>
+    </section>
   );
 }

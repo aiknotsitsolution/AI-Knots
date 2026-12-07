@@ -37,12 +37,12 @@ export default function Footer() {
         <hr className="w-full h-[1px] min-h-[1px] border-0 bg-[#d1d5db] mt-[38px]" />
 
         {/* 5 Column Grid - Figma proportions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[270fr_120fr_410fr_150fr_230fr] gap-x-[36px] gap-y-12 mt-[36px] text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[270fr_120fr_410fr_230fr] gap-x-[36px] gap-y-12 mt-[36px] text-center">
           {/* Col 1: Brand & Description */}
           <div className="flex flex-col items-center gap-6 text-center">
             <Link to="/" className="inline-block">
               <img
-                src={isDark ? "/logo-darktheme.png" : "/logo-lighttheme.png"}
+                src={isDark ? "/logo-darktheme.webp" : "/logo-lighttheme.webp"}
                 alt="AI KNOTS IT Solution"
                 className="h-[80px] w-auto object-contain"
               />
@@ -87,7 +87,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/ai-technology" className="hover:text-[#0b4f4a] transition-colors">
-                  Ai technology
+                  AI Technology
                 </Link>
               </li>
             </ul>
@@ -140,36 +140,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 4: Legal & Policies */}
-          <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
-              Legal &amp; Policies
-            </h3>
-            <ul className="flex w-full flex-col items-start gap-3 text-left font-['Outfit'] font-normal text-[15.2px] text-[#475569]">
-              <li>
-                <Link to="/cookie-policy" className="hover:text-[#0b4f4a] transition-colors">
-                  Cookie Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy-policy" className="hover:text-[#0b4f4a] transition-colors">
-                  Legal Center
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy-policy" className="hover:text-[#0b4f4a] transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms-of-service" className="hover:text-[#0b4f4a] transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 5: Contact & Social */}
+          {/* Col 4: Contact & Social */}
           <div className="flex flex-col items-center gap-4 text-center">
             <div className="flex flex-col items-center gap-3 w-full text-center">
               <h3 className="font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
@@ -308,10 +279,10 @@ export default function Footer() {
           rel="noreferrer"
           aria-label="Chat with us on WhatsApp"
           title="Chat with us"
-          className="group flex size-14 items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
+          className="group flex size-[60px] items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
         >
           <MessageCircle
-            size={26}
+            size={30}
             strokeWidth={2}
             className="transition-transform duration-200 group-hover:scale-110"
             aria-hidden="true"
@@ -323,10 +294,10 @@ export default function Footer() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
             title="Back to top"
-            className="group flex size-14 items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
+            className="group flex size-[60px] items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
           >
             <ArrowUp
-              size={26}
+              size={30}
               strokeWidth={2}
               className="transition-transform duration-200 group-hover:scale-110"
               aria-hidden="true"

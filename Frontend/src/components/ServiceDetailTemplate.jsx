@@ -89,11 +89,25 @@ export default function ServiceDetailTemplate({ page }) {
     return () => observer.disconnect();
   }, []);
 
-  const isGrid2x2 = page.benefits.layout === "grid-2x2";
+  // All current service pages use a 5-step process. A 6-step layout is
+  // intentionally not bundled here until real 6-step service content exists.
+  const benefitsLayout = page.benefits?.layout || "grid-4";
+  const HeroBadgeIcon = benefitIcons[page.hero.badgeIcon] || ShieldCheck;
+
+  const benefitsGridClass =
+    benefitsLayout === "grid-2x2"
+      ? "mx-auto grid max-w-[1040px] grid-cols-1 gap-6 md:grid-cols-2"
+      : benefitsLayout === "grid-3"
+      ? "mx-auto grid max-w-[1040px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      : "mx-auto grid max-w-[1120px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4";
 
   return (
     <div className="uiux-page w-full overflow-hidden bg-white">
-      <PageMeta title={page.metaTitle} description={page.metaDescription} />
+      <PageMeta
+        title={page.metaTitle}
+        description={page.metaDescription}
+        canonicalPath={`/services/${page.slug}`}
+      />
 
       {/* HERO SECTION */}
       <section className="uiux-hero relative isolate flex min-h-[680px] items-center overflow-hidden">
@@ -106,7 +120,7 @@ export default function ServiceDetailTemplate({ page }) {
         <div className="site-container relative z-10 pt-6 pb-20 md:pt-8 md:pb-40">
           <div className="uiux-hero-content mx-auto max-w-[1100px] text-center text-black">
             <p className="uiux-hero-badge mb-8 inline-flex items-center gap-2.5 rounded-[8.8px] bg-[rgba(15,118,110,0.2)] px-5 py-2 font-['Inter'] text-[12px] font-bold text-[#0b4f4a]">
-              <ShieldCheck size={17} className="text-[#0b4f4a]" aria-hidden="true" />
+              <HeroBadgeIcon size={17} className="text-[#0b4f4a]" aria-hidden="true" />
               <span>{page.hero.badge}</span>
             </p>
             <TextSplitReveal
@@ -217,7 +231,7 @@ export default function ServiceDetailTemplate({ page }) {
                       {item.description}
                     </p>
                     <Link
-                      to="/contact"
+                      to={`/contact?service=${encodeURIComponent(item.title)}`}
                       className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B514B] px-4 py-3 font-['Inter'] text-sm font-semibold text-white transition-colors hover:bg-[#083a36]"
                     >
                       Read More
@@ -482,6 +496,7 @@ export default function ServiceDetailTemplate({ page }) {
       )}
 
       {/* WHY CHOOSE / BENEFITS SECTION */}
+      {page.benefits && (
       <section className="bg-[#f7f8fa] py-16 md:py-20">
         <div className="site-container">
           <div className="mx-auto mb-12 max-w-4xl text-center">
@@ -517,13 +532,7 @@ export default function ServiceDetailTemplate({ page }) {
             />
           </div>
 
-          <div
-            className={
-              isGrid2x2
-                ? "mx-auto grid max-w-[1040px] grid-cols-1 gap-6 md:grid-cols-2"
-                : "mx-auto grid max-w-[1120px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-            }
-          >
+          <div className={benefitsGridClass}>
             {page.benefits.items.map((benefit, index) => {
               const Icon = benefitIcons[benefit.icon] || Sparkles;
               return (
@@ -544,7 +553,11 @@ export default function ServiceDetailTemplate({ page }) {
                     </h3>
                     <p
                       className={`${
-                        isGrid2x2 ? "max-w-[390px]" : "max-w-[240px]"
+                        benefitsLayout === "grid-2x2"
+                          ? "max-w-[390px]"
+                          : benefitsLayout === "grid-3"
+                          ? "max-w-[270px]"
+                          : "max-w-[240px]"
                       } font-['Inter'] text-[12px] leading-[1.5] text-[#475569]`}
                     >
                       {benefit.text}
@@ -556,8 +569,10 @@ export default function ServiceDetailTemplate({ page }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQ SECTION */}
+      {Array.isArray(page.faqs) && page.faqs.length > 0 && (
       <section className="bg-[#f7f8fa] pb-16 pt-4 md:pb-20">
         <div className="mx-auto max-w-[1040px] px-6 sm:px-10">
           <div className="mb-12 flex flex-col items-center text-center">
@@ -600,10 +615,12 @@ export default function ServiceDetailTemplate({ page }) {
                 return (
                   <div key={faq.q} className="py-5">
                     <button
+                      id={`service-faq-button-${index}`}
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : index)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-6 text-left focus:outline-none"
+                      aria-controls={`service-faq-panel-${index}`}
+                      className="flex w-full items-center justify-between gap-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b4f4a]"
                     >
                       <span className="font-['Poppins'] text-[16px] font-semibold text-black sm:text-[18px]">
                         {faq.q}
@@ -621,7 +638,12 @@ export default function ServiceDetailTemplate({ page }) {
                       </span>
                     </button>
                     {isOpen && (
-                      <div className="pr-10 pt-3 font-['Inter'] text-[14px] leading-[1.65] text-[#475569]">
+                      <div
+                        id={`service-faq-panel-${index}`}
+                        role="region"
+                        aria-labelledby={`service-faq-button-${index}`}
+                        className="pr-10 pt-3 font-['Inter'] text-[14px] leading-[1.65] text-[#475569]"
+                      >
                         {faq.a}
                       </div>
                     )}
@@ -632,8 +654,10 @@ export default function ServiceDetailTemplate({ page }) {
           </FadeUpReveal>
         </div>
       </section>
+      )}
 
       {/* BOTTOM CTA BANNER */}
+      {page.cta && (
       <section className="w-full bg-[#c9dede] py-16 text-black md:py-20">
         <div className="site-container flex flex-col items-center text-center">
           <FadeUpReveal
@@ -680,6 +704,7 @@ export default function ServiceDetailTemplate({ page }) {
           </FadeUpReveal>
         </div>
       </section>
+      )}
     </div>
   );
 }

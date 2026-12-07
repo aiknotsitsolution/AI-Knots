@@ -1,5 +1,15 @@
 import DOMPurify from "dompurify";
 
+DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+  if (node.tagName !== "A" || node.getAttribute("target") !== "_blank") return;
+  const rel = new Set(
+    (node.getAttribute("rel") || "").split(/\s+/).filter(Boolean)
+  );
+  rel.add("noopener");
+  rel.add("noreferrer");
+  node.setAttribute("rel", [...rel].join(" "));
+});
+
 export function sanitizeHtml(dirtyHtml) {
   if (!dirtyHtml || typeof dirtyHtml !== "string") return "";
   return DOMPurify.sanitize(dirtyHtml, {

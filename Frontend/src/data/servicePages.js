@@ -57,37 +57,37 @@ export const servicePages = [
           title: "Business Website Design",
           description:
             "Professional websites that build credibility and showcase your brand.",
-          image: "/services/cards/web-design-1.png",
+          image: "/services/cards/web-design-1.webp",
         },
         {
           title: "E-commerce Development",
           description:
             "Seamless online stores designed to simplify shopping and increase sales.",
-          image: "/services/cards/web-design-2.png",
+          image: "/services/cards/web-design-2.webp",
         },
         {
           title: "Web Application Development",
           description:
             "Custom web applications built around your workflows and business goals.",
-          image: "/services/cards/web-design-3.png",
+          image: "/services/cards/web-design-3.webp",
         },
         {
           title: "Responsive Web Design",
           description:
             "Improve loading speed, usability, and overall website performance.",
-          image: "/services/cards/web-design-4.png",
+          image: "/services/cards/web-design-4.webp",
         },
         {
           title: "CMS Development",
           description:
             "Easy-to-manage websites that let you update and control your content.",
-          image: "/services/cards/web-design-5.png",
+          image: "/services/cards/web-design-5.webp",
         },
         {
           title: "Website Optimization",
           description:
             "Improve loading speed, usability, and overall website performance.",
-          image: "/services/cards/web-design-6.png",
+          image: "/services/cards/web-design-3.webp",
         },
       ],
     },
@@ -215,37 +215,37 @@ export const servicePages = [
           title: "Logo Design",
           description:
             "Unique and memorable logos that represent your brand's personality.",
-          image: "/services/cards/branding-1.png",
+          image: "/services/cards/branding-1.webp",
         },
         {
           title: "Visual Identity Design",
           description:
             "Consistent colors, typography, and visual elements that define your brand.",
-          image: "/services/cards/branding-2.png",
+          image: "/services/cards/branding-2.webp",
         },
         {
           title: "Stationery Design",
           description:
             "Professional business cards, letterheads, and branded materials.",
-          image: "/services/cards/branding-3.png",
+          image: "/services/cards/branding-3.webp",
         },
         {
           title: "Packaging Design",
           description:
             "Eye-catching packaging that communicates your brand on every shelf.",
-          image: "/services/cards/branding-4.png",
+          image: "/services/cards/branding-4.webp",
         },
         {
           title: "Social Media Branding",
           description:
             "Recognizable social media visuals that maintain brand consistency.",
-          image: "/services/cards/branding-5.png",
+          image: "/services/cards/branding-5.webp",
         },
         {
           title: "Brand Guidelines",
           description:
             "Clear brand standards to maintain consistency across every platform.",
-          image: "/services/cards/branding-6.png",
+          image: "/services/cards/branding-6.webp",
         },
       ],
     },
@@ -368,37 +368,37 @@ export const servicePages = [
           title: "Custom Software Development",
           description:
             "Purpose-built software designed around your business processes and goals.",
-          image: "/services/cards/software-development-1.png",
+          image: "/services/cards/software-development-1.webp",
         },
         {
           title: "SaaS Development",
           description:
             "Scalable cloud-based software products designed for growing businesses.",
-          image: "/services/cards/software-development-2.png",
+          image: "/services/cards/software-development-2.webp",
         },
         {
           title: "Enterprise Software",
           description:
             "Integrated solutions that streamline operations and improve organization.",
-          image: "/services/cards/software-development-3.png",
+          image: "/services/cards/software-development-3.webp",
         },
         {
           title: "Application Development",
           description:
             "Functional applications that connect your business with customers and teams.",
-          image: "/services/cards/software-development-4.png",
+          image: "/services/cards/software-development-4.webp",
         },
         {
           title: "API & System Integration",
           description:
             "Connect different platforms and systems for smoother data exchange.",
-          image: "/services/cards/software-development-5.png",
+          image: "/services/cards/software-development-5.webp",
         },
         {
           title: "Software Maintenance",
           description:
             "Keep your software secure, updated, and performing reliably.",
-          image: "/services/cards/software-development-6.png",
+          image: "/services/cards/software-development-6.webp",
         },
       ],
     },
@@ -521,37 +521,37 @@ export const servicePages = [
           title: "Android App Development",
           description:
             "Powerful Android applications designed for performance, usability, and flexibility.",
-          image: "/services/cards/mobile-app-development-1.png",
+          image: "/services/cards/mobile-app-development-1.webp",
         },
         {
           title: "iOS App Development",
           description:
             "Smooth and engaging iPhone applications built around the Apple ecosystem.",
-          image: "/services/cards/mobile-app-development-2.png",
+          image: "/services/cards/mobile-app-development-2.webp",
         },
         {
           title: "Cross-Platform Development",
           description:
             "Efficient applications that deliver consistent experiences across platforms.",
-          image: "/services/cards/mobile-app-development-3.png",
+          image: "/services/cards/mobile-app-development-3.webp",
         },
         {
           title: "App UI/UX Design",
           description:
             "User-friendly interfaces and seamless journeys that make interaction simple.",
-          image: "/services/cards/mobile-app-development-4.png",
+          image: "/services/cards/mobile-app-development-4.webp",
         },
         {
           title: "E-commerce App Development",
           description:
             "Feature-rich shopping apps that simplify product discovery and online purchases.",
-          image: "/services/cards/mobile-app-development-5.png",
+          image: "/services/cards/mobile-app-development-5.webp",
         },
         {
           title: "App Maintenance & Support",
           description:
             "Keep your application updated, secure, and running smoothly.",
-          image: "/services/cards/mobile-app-development-6.png",
+          image: "/services/cards/mobile-app-development-6.webp",
         },
       ],
     },
@@ -674,37 +674,37 @@ export const servicePages = [
           title: "E-commerce Website",
           description:
             "Professional online stores designed to showcase products and simplify shopping.",
-          image: "/services/cards/e-commerce-1.png",
+          image: "/services/cards/custom-erp-software-1.webp",
         },
         {
           title: "E-commerce Mobile Apps",
           description:
             "Seamless shopping applications that connect your store with customers.",
-          image: "/services/cards/e-commerce-2.png",
+          image: "/services/cards/custom-erp-software-2.webp",
         },
         {
           title: "Payment Gateway Integration",
           description:
             "Secure and convenient payment experiences for smooth transactions.",
-          image: "/services/cards/e-commerce-3.png",
+          image: "/services/cards/custom-erp-software-3.webp",
         },
         {
           title: "Inventory & Order Management",
           description:
             "Manage products, stock, orders, and customer information efficiently.",
-          image: "/services/cards/e-commerce-4.png",
+          image: "/services/cards/custom-erp-software-4.webp",
         },
         {
           title: "Cart & Checkout Optimization",
           description:
             "Create simple purchasing journeys that reduce friction and improve conversions.",
-          image: "/services/cards/e-commerce-5.png",
+          image: "/services/cards/custom-erp-software-5.webp",
         },
         {
           title: "E-commerce Optimization",
           description:
             "Improve store performance, usability, and the overall shopping experience.",
-          image: "/services/cards/e-commerce-6.png",
+          image: "/services/cards/custom-erp-software-6.webp",
         },
       ],
     },
@@ -827,37 +827,37 @@ export const servicePages = [
           title: "Customer Relationship",
           description:
             "Organize customer information, track interactions, and manage relationships.",
-          image: "/services/cards/custom-erp-software-1.png",
+          image: "/services/cards/custom-erp-software-1.webp",
         },
         {
           title: "Inventory Management",
           description:
             "Monitor stock levels, manage product information, and streamline inventory.",
-          image: "/services/cards/custom-erp-software-2.png",
+          image: "/services/cards/custom-erp-software-2.webp",
         },
         {
           title: "Sales & Order Management",
           description:
             "Track sales activities, manage orders, and simplify the complete sales process.",
-          image: "/services/cards/custom-erp-software-3.png",
+          image: "/services/cards/custom-erp-software-3.webp",
         },
         {
           title: "Employee Management",
           description:
             "Manage employee records, attendance, roles, and internal workflows efficiently.",
-          image: "/services/cards/custom-erp-software-4.png",
+          image: "/services/cards/custom-erp-software-4.webp",
         },
         {
           title: "Financial Management",
           description:
             "Organize financial records, invoices, expenses, and business transactions.",
-          image: "/services/cards/custom-erp-software-5.png",
+          image: "/services/cards/custom-erp-software-5.webp",
         },
         {
           title: "Reports & Analytics",
           description:
             "Access meaningful business insights and informed decisions with real-time reports.",
-          image: "/services/cards/custom-erp-software-6.png",
+          image: "/services/cards/custom-erp-software-6.webp",
         },
       ],
     },
@@ -980,37 +980,37 @@ export const servicePages = [
           title: "Cloud Migration",
           description:
             "Move your applications, data, and business systems to the cloud.",
-          image: "/services/cards/cloud-service-1.png",
+          image: "/services/cards/cloud-service-1.webp",
         },
         {
           title: "Cloud Hosting",
           description:
             "Host websites and applications on flexible cloud infrastructure.",
-          image: "/services/cards/cloud-service-2.png",
+          image: "/services/cards/cloud-service-2.webp",
         },
         {
           title: "Cloud Storage & Backup",
           description:
             "Store, organize, and back up important business data with cloud-based solutions.",
-          image: "/services/cards/cloud-service-3.png",
+          image: "/services/cards/cloud-service-3.webp",
         },
         {
           title: "Cloud Security",
           description:
             "Protect cloud environments with access controls and security configurations.",
-          image: "/services/cards/cloud-service-4.png",
+          image: "/services/cards/cloud-service-4.webp",
         },
         {
           title: "Cloud Infrastructure Management",
           description:
             "Monitor and manage cloud resources to maintain reliable and efficient operations.",
-          image: "/services/cards/cloud-service-5.png",
+          image: "/services/cards/cloud-service-5.webp",
         },
         {
           title: "Cloud Optimization",
           description:
             "Improve resource utilization, manage infrastructure costs, and support growth.",
-          image: "/services/cards/cloud-service-6.png",
+          image: "/services/cards/cloud-service-6.webp",
         },
       ],
     },
@@ -1133,37 +1133,37 @@ export const servicePages = [
           title: "AI Chatbot Development",
           description:
             "Build intelligent chatbots that answer queries and assist customers.",
-          image: "/services/cards/ai-machine-learning-1.png",
+          image: "/services/cards/ai-machine-learning-1.webp",
         },
         {
           title: "Machine Learning Solutions",
           description:
             "Develop models that identify patterns, learn from data, and improve.",
-          image: "/services/cards/ai-machine-learning-2.png",
+          image: "/services/cards/ai-machine-learning-2.webp",
         },
         {
           title: "AI-Powered Automation",
           description:
             "Automate repetitive tasks and streamline everyday business workflows.",
-          image: "/services/cards/ai-machine-learning-3.png",
+          image: "/services/cards/ai-machine-learning-3.webp",
         },
         {
           title: "Natural Language Processing",
           description:
             "Enable software to understand, analyze, and process human language.",
-          image: "/services/cards/ai-machine-learning-4.png",
+          image: "/services/cards/ai-machine-learning-4.webp",
         },
         {
           title: "Computer Vision",
           description:
             "Develop intelligent systems that interpret images, videos, and visual information.",
-          image: "/services/cards/ai-machine-learning-5.png",
+          image: "/services/cards/ai-machine-learning-5.webp",
         },
         {
           title: "AI Data Analytics",
           description:
             "Transform business data into meaningful insights for informed decision-making.",
-          image: "/services/cards/ai-machine-learning-6.png",
+          image: "/services/cards/ai-machine-learning-6.webp",
         },
       ],
     },
@@ -1286,37 +1286,37 @@ export const servicePages = [
           title: "Search Engine Optimization",
           description:
             "Improve your website's visibility and attract organic traffic through SEO.",
-          image: "/services/cards/seo-services-1.png",
+          image: "/services/cards/seo-services-1.webp",
         },
         {
           title: "Social Media Marketing",
           description:
             "Build brand awareness and engage your audience through social media campaigns.",
-          image: "/services/cards/seo-services-2.png",
+          image: "/services/cards/seo-services-2.webp",
         },
         {
           title: "Pay-Per-Click Advertising",
           description:
             "Reach potential customers with targeted paid advertising campaigns.",
-          image: "/services/cards/seo-services-3.png",
+          image: "/services/cards/seo-services-3.webp",
         },
         {
           title: "Content Marketing",
           description:
             "Create valuable content that attracts audiences and builds trust.",
-          image: "/services/cards/seo-services-4.png",
+          image: "/services/cards/seo-services-4.webp",
         },
         {
           title: "Technical SEO",
           description:
             "Improve website structure, loading speed, indexing, and technical performance.",
-          image: "/services/cards/seo-services-5.png",
+          image: "/services/cards/seo-services-5.webp",
         },
         {
           title: "Email Marketing",
           description:
             "Connect with your audience through personalized email campaigns.",
-          image: "/services/cards/seo-services-6.png",
+          image: "/services/cards/seo-services-6.webp",
         },
       ],
     },
@@ -1439,37 +1439,37 @@ export const servicePages = [
           title: "Social Media Strategy",
           description:
             "Create a clear social media roadmap that fits your brand identity and business goals.",
-          image: "/services/cards/social-media-marketing-1.png",
+          image: "/services/cards/paid-advertising-1.webp",
         },
         {
           title: "Content Creation & Design",
           description:
             "Create eye-catching graphics, reels, videos, and posts that capture attention.",
-          image: "/services/cards/social-media-marketing-2.png",
+          image: "/services/cards/paid-advertising-2.webp",
         },
         {
           title: "Social Media Management",
           description:
             "Manage your social accounts with consistent posting and content scheduling.",
-          image: "/services/cards/social-media-marketing-3.png",
+          image: "/services/cards/paid-advertising-3.webp",
         },
         {
           title: "Paid Social Media Advertising",
           description:
             "Run targeted advertising campaigns to reach relevant audiences.",
-          image: "/services/cards/social-media-marketing-4.png",
+          image: "/services/cards/paid-advertising-4.webp",
         },
         {
           title: "Audience Engagement",
           description:
             "Build stronger relationships through comments and community interaction.",
-          image: "/services/cards/social-media-marketing-5.png",
+          image: "/services/cards/paid-advertising-5.webp",
         },
         {
           title: "Analytics & Reporting",
           description:
             "Track engagement, reach, impressions, and campaign performance.",
-          image: "/services/cards/social-media-marketing-6.png",
+          image: "/services/cards/paid-advertising-6.webp",
         },
       ],
     },
@@ -1482,32 +1482,32 @@ export const servicePages = [
         {
           title: "Instagram",
           description: "Visual storytelling and engagement",
-          icon: "/services/platforms/instagram.png",
+          icon: "/services/platforms/instagram.webp",
         },
         {
           title: "Facebook",
           description: "Community and brand awareness",
-          icon: "/services/platforms/facebook.png",
+          icon: "/services/platforms/facebook.webp",
         },
         {
           title: "LinkedIn",
           description: "Professional brand building",
-          icon: "/services/platforms/linkedin.png",
+          icon: "/services/platforms/linkedin.webp",
         },
         {
           title: "YouTube",
           description: "Video content and discovery",
-          icon: "/services/platforms/youtube.png",
+          icon: "/services/platforms/youtube.webp",
         },
         {
           title: "Pinterest",
           description: "Visual inspiration and discovery",
-          icon: "/services/platforms/pinterest.png",
+          icon: "/services/platforms/pinterest.webp",
         },
         {
           title: "X",
           description: "Real-time conversations",
-          icon: "/services/platforms/x.png",
+          icon: "/services/platforms/x.webp",
         },
       ],
     },
@@ -1630,37 +1630,37 @@ export const servicePages = [
           title: "Google Search Ads",
           description:
             "Reach customers actively searching for products and services.",
-          image: "/services/cards/paid-advertising-1.png",
+          image: "/services/cards/paid-advertising-1.webp",
         },
         {
           title: "Social Media Ads",
           description:
             "Promote your brand across social platforms with engaging creatives.",
-          image: "/services/cards/paid-advertising-2.png",
+          image: "/services/cards/paid-advertising-2.webp",
         },
         {
           title: "Display Advertising",
           description:
             "Increase brand awareness through visually engaging advertisements.",
-          image: "/services/cards/paid-advertising-3.png",
+          image: "/services/cards/paid-advertising-3.webp",
         },
         {
           title: "Video Advertising",
           description:
             "Capture attention and communicate your brand message through targeted video.",
-          image: "/services/cards/paid-advertising-4.png",
+          image: "/services/cards/paid-advertising-4.webp",
         },
         {
           title: "Remarketing Campaigns",
           description:
             "Reconnect with previous website visitors and interested audiences.",
-          image: "/services/cards/paid-advertising-5.png",
+          image: "/services/cards/paid-advertising-5.webp",
         },
         {
           title: "Campaign Optimization",
           description:
             "Monitor campaign performance and improve targeting and bidding strategies.",
-          image: "/services/cards/paid-advertising-6.png",
+          image: "/services/cards/paid-advertising-6.webp",
         },
       ],
     },
@@ -1673,32 +1673,32 @@ export const servicePages = [
         {
           title: "Google Ads",
           description: "Search and display campaigns",
-          icon: "/services/platforms/google-ads.png",
+          icon: "/services/platforms/google-ads.webp",
         },
         {
           title: "Meta Ads",
           description: "Facebook and Instagram ads",
-          icon: "/services/platforms/meta-ads.png",
+          icon: "/services/platforms/meta-ads.webp",
         },
         {
           title: "LinkedIn Ads",
           description: "Professional audience targeting",
-          icon: "/services/platforms/linkedin-ads.png",
+          icon: "/services/platforms/linkedin.webp",
         },
         {
           title: "YouTube Ads",
           description: "Video-based advertising",
-          icon: "/services/platforms/youtube-ads.png",
+          icon: "/services/platforms/youtube.webp",
         },
         {
           title: "Microsoft Ads",
           description: "Search audience campaigns",
-          icon: "/services/platforms/microsoft-ads.png",
+          icon: "/services/platforms/microsoft-ads.webp",
         },
         {
           title: "X Ads",
           description: "Promoted posts and real-time reach",
-          icon: "/services/platforms/x.png",
+          icon: "/services/platforms/x.webp",
         },
       ],
     },
@@ -1821,37 +1821,37 @@ export const servicePages = [
           title: "Logo Design",
           description:
             "Create distinctive and memorable logos that represent your brand's identity.",
-          image: "/services/cards/graphic-design-1.png",
+          image: "/services/cards/graphic-design-1.webp",
         },
         {
           title: "Brand Identity Design",
           description:
             "Build a consistent visual identity through typography, colors, brand elements.",
-          image: "/services/cards/graphic-design-2.png",
+          image: "/services/cards/branding-3.webp",
         },
         {
           title: "Social Media Graphics",
           description:
             "Design engaging posts, stories, banners, and promotional creatives.",
-          image: "/services/cards/graphic-design-3.png",
+          image: "/services/cards/graphic-design-3.webp",
         },
         {
           title: "Packaging Design",
           description:
             "Create eye-catching packaging, boxes, labels, and retail-ready product visuals.",
-          image: "/services/cards/graphic-design-4.png",
+          image: "/services/cards/graphic-design-4.webp",
         },
         {
           title: "Poster & Print Design",
           description:
             "Develop impactful posters, brochures, flyers, and other marketing materials.",
-          image: "/services/cards/graphic-design-5.png",
+          image: "/services/cards/graphic-design-5.webp",
         },
         {
           title: "Digital Marketing Creatives",
           description:
             "Design promotional banners, advertisements, and email graphics.",
-          image: "/services/cards/graphic-design-6.png",
+          image: "/services/cards/graphic-design-6.webp",
         },
       ],
     },
@@ -1980,37 +1980,37 @@ export const servicePages = [
           title: "Google Profile Optimization",
           description:
             "Optimize your business profile with accurate information and engaging photos.",
-          image: "/services/cards/local-marketing-1.png",
+          image: "/services/cards/local-marketing-1.webp",
         },
         {
           title: "Local SEO",
           description:
             "Improve your visibility in location-based searches and help nearby customers.",
-          image: "/services/cards/local-marketing-2.png",
+          image: "/services/cards/local-marketing-2.webp",
         },
         {
           title: "Local Business Listings",
           description:
             "Maintain consistent business information across relevant online platforms.",
-          image: "/services/cards/local-marketing-3.png",
+          image: "/services/cards/local-marketing-3.webp",
         },
         {
           title: "Local Paid Advertising",
           description:
             "Reach customers in selected locations through targeted digital advertising.",
-          image: "/services/cards/local-marketing-4.png",
+          image: "/services/cards/local-marketing-4.webp",
         },
         {
           title: "Reputation Management",
           description:
             "Monitor customer feedback and encourage genuine reviews to strengthen trust.",
-          image: "/services/cards/local-marketing-5.png",
+          image: "/services/cards/local-marketing-5.webp",
         },
         {
           title: "Local Social Media Marketing",
           description:
             "Create location-focused content and campaigns that engage nearby people.",
-          image: "/services/cards/local-marketing-6.png",
+          image: "/services/cards/local-marketing-6.webp",
         },
       ],
     },

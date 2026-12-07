@@ -32,7 +32,7 @@ export function validateJobApplication({ name, email, phone, resume }) {
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ];
   const extOk = /\.(pdf|doc|docx)$/i.test(resume.name || "");
-  if (!allowedTypes.includes(resume.type) && !extOk) {
+  if (!extOk || (resume.type && !allowedTypes.includes(resume.type))) {
     return "Resume must be a PDF, DOC, or DOCX file.";
   }
   if (resume.size > 10 * 1024 * 1024) {

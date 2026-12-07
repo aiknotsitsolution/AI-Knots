@@ -43,7 +43,7 @@ const fallbackOpportunities = [
   {
     category: "Design",
     title: "UI/UX Designer",
-    src: "/team/ideation-workshop.jpg",
+    src: "/team/ideation-workshop.webp",
     alt: "Team members reviewing user interface sketches",
     description: "",
   },
@@ -65,7 +65,7 @@ const fallbackOpportunities = [
 
 const opportunityImages = [
   {
-    src: "/team/ideation-workshop.jpg",
+    src: "/team/ideation-workshop.webp",
     alt: "Team members reviewing user interface sketches",
   },
   {
@@ -80,32 +80,32 @@ const opportunityImages = [
 
 const teamPhotos = [
   {
-    src: "/team/team-lounge.jpg",
+    src: "/team/team-lounge.webp",
     alt: "Team member working from a comfortable office lounge",
     className: "min-h-[288px] md:min-h-[336px]",
   },
   {
-    src: "/team/designer-working.jpg",
+    src: "/team/designer-working.webp",
     alt: "Designer working at a laptop",
     className: "min-h-[136px]",
   },
   {
-    src: "/team/team-collaboration.jpg",
+    src: "/team/team-collaboration.webp",
     alt: "Colleagues collaborating around a laptop",
     className: "min-h-[136px]",
   },
   {
-    src: "/team/developer-working.jpg",
+    src: "/team/developer-working.webp",
     alt: "Developer working on a laptop",
     className: "min-h-[136px]",
   },
   {
-    src: "/team/office-culture.jpg",
+    src: "/team/office-culture.webp",
     alt: "A glimpse of the team's everyday work environment",
     className: "min-h-[136px]",
   },
   {
-    src: "/team/ideation-workshop.jpg",
+    src: "/team/ideation-workshop.webp",
     alt: "Team members sharing ideas in a creative workshop",
     className: "min-h-[136px]",
   },
@@ -243,7 +243,7 @@ export default function Careers() {
                     <h3 className="mb-3 font-['Manrope'] font-bold text-black">
                       {title}
                     </h3>
-                    <p className="mb-4 font-['Inter'] text-[length:var(--font-body)] text-[#64748b]">
+                    <p className="mb-4 font-['Inter'] text-[length:var(--font-body)] text-[#475569]">
                       Full-time / Internship
                     </p>
                     {description ? (

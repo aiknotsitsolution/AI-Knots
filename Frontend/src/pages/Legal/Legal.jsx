@@ -1,5 +1,5 @@
 import React from "react";
-import { cmsService } from "../../services/cms/cmsService";
+import { legalContent } from "../../data/fallbackData";
 import { PageMeta } from "../../components/Sections";
 import NotFound from "../NotFound";
 
@@ -10,7 +10,7 @@ const ROUTE_BY_TYPE = {
 };
 
 export default function Legal({ type = "privacy" }) {
-  const doc = cmsService.getLegalContent(type);
+  const doc = legalContent[type] || null;
   if (!doc) return <NotFound />;
 
   return (
@@ -26,29 +26,37 @@ export default function Legal({ type = "privacy" }) {
       </p>
       <div className="space-y-6 text-slate-700 leading-relaxed">
         {doc.intro && <p>{doc.intro}</p>}
-        {doc.sections.map((section) => (
-          <React.Fragment key={section.heading}>
-            <h2 className="font-['Manrope'] font-bold text-2xl text-black">
-              {section.heading}
-            </h2>
-            <p>
-              {section.body.includes("support@aiknotsit.com") ? (
-                <>
-                  {section.body.replace("support@aiknotsit.com", "")}
-                  <a
-                    href="mailto:support@aiknotsit.com"
-                    className="text-[#0b4f4a] underline"
-                  >
-                    support@aiknotsit.com
-                  </a>
-                  .
-                </>
-              ) : (
-                section.body
-              )}
-            </p>
-          </React.Fragment>
-        ))}
+        {doc.sections.map((section) => {
+          const email = "support@aiknotsit.com";
+          const hasEmail = section.body.includes(email);
+          const [beforeEmail, afterEmail] = hasEmail
+            ? section.body.split(email)
+            : [section.body, ""];
+
+          return (
+            <React.Fragment key={section.heading}>
+              <h2 className="font-['Manrope'] font-bold text-2xl text-black">
+                {section.heading}
+              </h2>
+              <p>
+                {hasEmail ? (
+                  <>
+                    {beforeEmail}
+                    <a
+                      href={`mailto:${email}`}
+                      className="text-[#0b4f4a] underline"
+                    >
+                      {email}
+                    </a>
+                    {afterEmail}
+                  </>
+                ) : (
+                  section.body
+                )}
+              </p>
+            </React.Fragment>
+          );
+        })}
       </div>
     </div>
   );

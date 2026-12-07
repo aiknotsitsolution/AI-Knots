@@ -69,7 +69,7 @@ export default function Navbar({
     return (
       <div
         id="mobile-navigation-drawer"
-        className="min-[1280px]:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-xl space-y-3"
+        className="min-[1280px]:hidden max-h-[70dvh] overflow-y-auto overscroll-contain bg-white border-b border-slate-200 px-6 py-5 shadow-xl space-y-3"
       >
         {navLinks.map((item) => (
           <div key={item.name}>
