@@ -1,5 +1,5 @@
 import React from "react";
-import HeroPattern from "./HeroPattern";
+import HeroPattern from "./Sections/HeroPattern";
 
 export function PageIntro({
   eyebrow,

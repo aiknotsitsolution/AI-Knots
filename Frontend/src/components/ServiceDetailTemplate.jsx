@@ -32,10 +32,10 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import PageMeta from "./PageMeta";
-import RollingText from "./RollingText";
-import GradientCard from "./Home/GradientCard";
-import { TextSplitReveal, FadeUpReveal } from "./animations";
+import PageMeta from "./Sections/PageMeta";
+import RollingText from "./Animations/RollingText";
+import GradientCard from "./Cards/GradientCard";
+import { TextSplitReveal, FadeUpReveal } from "./Animations";
 import process5StepsSvg from "../assets/our-process-5steps.svg?raw";
 
 const benefitIcons = {
@@ -114,9 +114,9 @@ export default function ServiceDetailTemplate({ page }) {
               text={page.hero.title}
               split="words"
               trigger="load"
-              delay={500}
-              stagger={105}
-              duration={700}
+              delay={100}
+              stagger={45}
+              duration={480}
               className="mx-auto max-w-[1080px] text-[clamp(2.4rem,3.8vw,3.25rem)] leading-[1.12] tracking-[-0.03em] text-black"
             />
             <TextSplitReveal
@@ -124,9 +124,9 @@ export default function ServiceDetailTemplate({ page }) {
               text={page.hero.subtitle}
               split="words"
               trigger="load"
-              delay={1550}
-              stagger={30}
-              duration={550}
+              delay={220}
+              stagger={16}
+              duration={420}
               className="mx-auto mt-6 max-w-3xl font-['Inter'] text-[18px] leading-7 text-slate-700 md:text-[20px]"
             />
             <div className="uiux-hero-actions mt-6 flex flex-wrap justify-center gap-3">
@@ -569,7 +569,7 @@ export default function ServiceDetailTemplate({ page }) {
               className="mb-4 inline-flex items-center gap-2 rounded-[8.8px] bg-[rgba(15,118,110,0.2)] px-5 py-2 font-['Inter'] text-[12px] font-bold text-[#0b4f4a]"
             >
               <ShieldCheck size={16} className="text-[#0b4f4a]" aria-hidden="true" />
-              <span>CLIENT EXPERIENCES</span>
+              <span>FAQ</span>
             </FadeUpReveal>
             <TextSplitReveal
               as="h2"

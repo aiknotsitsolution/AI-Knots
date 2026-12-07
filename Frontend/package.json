@@ -1,7 +1,7 @@
 {
-  "name": "aiknots-website",
+  "name": "aiknots-frontend-ai",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,14 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
+    "@reduxjs/toolkit": "^2.6.1",
+    "dompurify": "^3.2.4",
     "lucide-react": "^0.475.0",
     "motion": "^14.14.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-google-recaptcha": "^3.1.0",
-    "react-router-dom": "^7.1.5",
-    "tailwind-merge": "^3.0.1"
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.1.5"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.6",

@@ -1,0 +1,58 @@
+# AI Knots IT Solution
+
+> AI Knots IT Solution is a Bhopal-based digital agency that designs and builds websites, mobile apps, custom software, ERP platforms, cloud solutions, AI/ML products, and digital marketing programs for growing businesses. This file summarises the site for large language models and AI agents.
+
+## Main pages
+
+- [Home](https://aiknotsit.com/): Overview of the company, services, process, selected work, testimonials, and latest insights.
+- [About Us](https://aiknotsit.com/about): Who AI Knots is, the team's philosophy, and how the company works with clients.
+- [Recent Work](https://aiknotsit.com/recent-work): Portfolio of delivered projects across interiors, enterprises, education, and events.
+- [Services](https://aiknotsit.com/services): All design, development, and digital marketing services in one place.
+- [Blog](https://aiknotsit.com/blog): Long-form articles on technology, web development, AI, and digital marketing.
+- [AI Technology](https://aiknotsit.com/ai-technology): Curated articles on AI, emerging technology, and automation.
+- [Tech News](https://aiknotsit.com/tech-news): Short technology news dispatches.
+- [Careers](https://aiknotsit.com/careers): Open roles and the company culture.
+- [Gallery](https://aiknotsit.com/gallery): Photos from team events, festivals, and office life.
+- [Contact](https://aiknotsit.com/contact): Enquiry form, map, phone, and email.
+- [Privacy Policy](https://aiknotsit.com/privacy-policy)
+- [Cookie Policy](https://aiknotsit.com/cookie-policy)
+- [Terms of Service](https://aiknotsit.com/terms-of-service)
+
+## Services
+
+### Design
+
+- [UI/UX Design](https://aiknotsit.com/services/ui-ux-design)
+- [Web Design & Development](https://aiknotsit.com/services/web-design-development)
+- [Branding](https://aiknotsit.com/services/branding)
+
+### Development
+
+- [Software Development](https://aiknotsit.com/services/software-development)
+- [Mobile App Development](https://aiknotsit.com/services/mobile-app-development)
+- [E-Commerce](https://aiknotsit.com/services/e-commerce)
+- [Custom ERP Software](https://aiknotsit.com/services/custom-erp-software)
+- [Cloud Service](https://aiknotsit.com/services/cloud-service)
+- [AI & Machine Learning](https://aiknotsit.com/services/ai-machine-learning)
+
+### Digital Marketing
+
+- [SEO Services](https://aiknotsit.com/services/seo-services)
+- [Social Media Marketing](https://aiknotsit.com/services/social-media-marketing)
+- [Paid Advertising](https://aiknotsit.com/services/paid-advertising)
+- [Graphic Design](https://aiknotsit.com/services/graphic-design)
+- [Local Marketing](https://aiknotsit.com/services/local-marketing)
+
+## Company
+
+- Name: AI Knots IT Solution
+- Location: 103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal, Madhya Pradesh 462011, India
+- Phone: +91 9630466070
+- Email: support@aiknotsit.com
+- Website: https://aiknotsit.com
+
+## Notes
+
+- Pages are public and require no login.
+- Blog and AI Technology articles are served dynamically; the list pages and individual article pages are the canonical entry points.
+- Contact enquiries are handled through the form on the Contact page.

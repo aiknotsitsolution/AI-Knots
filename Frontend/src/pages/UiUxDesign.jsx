@@ -11,10 +11,10 @@ import {
   Sprout,
   Workflow,
 } from "lucide-react";
-import PageMeta from "../components/PageMeta";
-import RollingText from "../components/RollingText";
-import GradientCard from "../components/Home/GradientCard";
-import { TextSplitReveal, FadeUpReveal } from "../components/animations";
+import PageMeta from "../components/Sections/PageMeta";
+import RollingText from "../components/Animations/RollingText";
+import GradientCard from "../components/Cards/GradientCard";
+import { TextSplitReveal, FadeUpReveal } from "../components/Animations";
 import processPathSvg from "../assets/our-design-process.svg?raw";
 
 const services = [
@@ -173,9 +173,9 @@ export default function UiUxDesign() {
               text="Design Experiences That Make Every Interaction Matter."
               split="words"
               trigger="load"
-              delay={500}
-              stagger={105}
-              duration={700}
+              delay={100}
+              stagger={45}
+              duration={480}
               className="mx-auto max-w-[1080px] text-[clamp(2.4rem,3.8vw,3.25rem)] leading-[1.12] tracking-[-0.03em] text-black"
             />
             <TextSplitReveal
@@ -183,9 +183,9 @@ export default function UiUxDesign() {
               text="We create intuitive, visually engaging, and user-focused digital experiences that help businesses connect with their audiences."
               split="words"
               trigger="load"
-              delay={1550}
-              stagger={30}
-              duration={550}
+              delay={220}
+              stagger={16}
+              duration={420}
               className="mx-auto mt-6 max-w-3xl font-['Inter'] text-[18px] leading-7 text-slate-700 md:text-[20px]"
             />
             <div className="uiux-hero-actions mt-6 flex flex-wrap justify-center gap-3">

@@ -1813,9 +1813,9 @@ export const servicePages = [
     },
     offers: {
       badge: "What We Offer",
-      title: "Advertising Solutions That Drive Better Results",
+      title: "Creative Design Solutions That Strengthen Your Brand",
       subtitle:
-        "From search engine campaigns to social media advertisements, we create targeted advertising strategies that help your business reach the right people at the right time.",
+        "From memorable logos and packaging to digital marketing creatives, we design cohesive visuals tailored to your brand and audience.",
       items: [
         {
           title: "Logo Design",
@@ -1897,10 +1897,10 @@ export const servicePages = [
       badge: "OUR CREATIVE SHOWCASE",
       title: "Ideas Designed to Stand Out.",
       subtitle:
-        "A strong visual showcase can make this page more engaging and help visitors understand the quality and variety of your design work.",
+        "Explore selected creative directions across brand identity, packaging, and campaign visuals.",
     },
     benefits: {
-      badge: "Platforms We Work With",
+      badge: "Why Choose AI KNOTS",
       title: "Thoughtful Design. Powerful Visual Communication.",
       subtitle:
         "We combine creativity, design principles, and brand understanding to create visuals that communicate your message effectively.",
@@ -1946,7 +1946,7 @@ export const servicePages = [
       },
     ],
     cta: {
-      badge: "THE FUTURE STARTS WITH AI",
+      badge: "CREATIVE EXCELLENCE",
       title: "Have an Idea? Let's Design Something Remarkable.",
       subtitle:
         "Turn your vision into creative visuals that make your brand more recognizable, memorable, and impactful.",
@@ -2015,45 +2015,45 @@ export const servicePages = [
       ],
     },
     process: {
-      badge: "Our Creative Design Process",
-      title: "From Initial Concept to Final Creation",
+      badge: "Our Local Marketing Process",
+      title: "From Local Discovery to Measurable Enquiries",
       subtitle:
-        "Every great design begins with an idea. We turn that idea into a clear and engaging visual experience through a structured creative process.",
+        "A structured local growth approach designed to make your business easy to find, trust, and choose in your service area.",
       steps: [
         {
           number: "01",
-          title: "Understanding Your Vision",
+          title: "Local Audit & Research",
           description:
-            "Learn about your business, target audience, design requirements, and creative goals.",
+            "Review your service locations, local competitors, search demand, and existing business listings.",
         },
         {
           number: "02",
-          title: "Research & Inspiration",
+          title: "Profile & Listing Setup",
           description:
-            "Explore visual references, competitors, trends, and creative directions.",
+            "Optimize your Google Business Profile and standardize your business details across local directories.",
         },
         {
           number: "03",
-          title: "Concept Development",
+          title: "Local SEO & Content",
           description:
-            "Create initial concepts, layouts, typography combinations, and visuals.",
+            "Strengthen location-targeted pages, keywords, and local social content to capture nearby search intent.",
         },
         {
           number: "04",
-          title: "Design & Refinement",
+          title: "Targeted Local Campaigns",
           description:
-            "Develop the selected concept and refine the details based on your feedback.",
+            "Launch location-focused paid ads and community outreach to connect with customers in priority areas.",
         },
         {
           number: "05",
-          title: "Final Delivery",
+          title: "Reviews & Optimization",
           description:
-            "Prepare polished design files in the required formats for digital or print.",
+            "Track calls, direction requests, and local rankings while growing genuine customer reviews.",
         },
       ],
     },
     benefits: {
-      badge: "Platforms We Work With",
+      badge: "Why Choose AI KNOTS",
       title: "Turn Local Searches Into Real Opportunities.",
       subtitle:
         "A strong local marketing strategy helps potential customers discover your business when they are searching for nearby products or services.",
@@ -2099,7 +2099,7 @@ export const servicePages = [
       },
     ],
     cta: {
-      badge: "THE FUTURE STARTS WITH AI",
+      badge: "GROW YOUR LOCAL PRESENCE",
       title: "Make Your Business the Local Choice.",
       subtitle:
         "Let's help nearby customers discover your business, connect with your brand, and choose your services with confidence.",
