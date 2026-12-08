@@ -340,11 +340,21 @@ export default function Home()
             </div>
 
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[404px] h-[304px] sm:h-[384px] md:h-[430.4px] rounded-[19.2px] overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
-                <img
-                  src="/who-we-are.webp"
-                  alt="Who We Are - AI Knots"
-                  className="w-full h-full object-cover"
+              <div className="relative flex w-full max-w-[440px] items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(15,118,110,0.16)_0%,rgba(20,184,166,0.06)_50%,transparent_72%)] blur-xl dark:bg-[radial-gradient(circle,rgba(20,184,166,0.22)_0%,rgba(15,118,110,0.08)_50%,transparent_72%)]"
+                />
+                <video
+                  src="/home/Robot2-eErN8a3K.webm"
+                  poster="/home/robot-poster.webp"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="AI Knots animated assistant"
+                  className="relative z-10 h-auto w-full max-h-[420px] object-contain drop-shadow-[0_18px_32px_rgba(11,79,74,0.16)]"
                 />
               </div>
             </div>

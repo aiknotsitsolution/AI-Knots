@@ -35,17 +35,17 @@ export default function Modal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`relative max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-[20px] bg-white p-6 shadow-2xl md:p-8`}
+        className={`relative flex max-h-[88vh] w-full ${maxWidthClass} flex-col overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-2xl`}
       >
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <div>
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4 md:px-7 md:py-5">
+          <div className="min-w-0">
             {title && (
-              <h2 className="font-['Manrope'] text-[22px] font-bold leading-snug text-black">
+              <h2 className="font-['Manrope'] text-[20px] font-bold leading-snug text-black md:text-[22px]">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-1 font-['Inter'] text-[14px] text-slate-600">
+              <p className="mt-1 font-['Inter'] text-[13px] font-medium text-slate-500 md:text-[14px]">
                 {description}
               </p>
             )}
@@ -55,12 +55,14 @@ export default function Modal({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 hover:text-black"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-[#e2eee8] hover:text-[#0b4f4a]"
           >
             <X size={18} aria-hidden="true" />
           </button>
         </div>
-        {children}
+        <div className="flex-1 overflow-y-auto px-6 py-5 md:px-7 md:py-6">
+          {children}
+        </div>
       </div>
     </div>
   );

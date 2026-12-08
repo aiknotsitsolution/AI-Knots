@@ -614,11 +614,11 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    270px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
-    rgba(11, 79, 74, 0.24) 0%,
-    rgba(11, 79, 74, 0.14) 38%,
-    rgba(11, 79, 74, 0.04) 68%,
-    rgba(11, 79, 74, 0) 100%
+    122px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
+    rgba(var(--hero-glow-rgb, 11, 148, 136), 0.48) 0%,
+    rgba(var(--hero-glow-rgb, 11, 148, 136), 0.26) 40%,
+    rgba(var(--hero-glow-rgb, 11, 148, 136), 0.08) 70%,
+    rgba(var(--hero-glow-rgb, 11, 148, 136), 0) 100%
   );
 }
 
@@ -632,13 +632,13 @@
   transform: scale(1.022);
   transform-origin: var(--hero-mx, 50%) var(--hero-my, 45%);
   -webkit-mask-image: radial-gradient(
-    155px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
+    88px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
     rgba(0, 0, 0, 1) 0%,
     rgba(0, 0, 0, 0.5) 45%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: radial-gradient(
-    155px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
+    88px circle at var(--hero-mx, 50%) var(--hero-my, 45%),
     rgba(0, 0, 0, 1) 0%,
     rgba(0, 0, 0, 0.5) 45%,
     rgba(0, 0, 0, 0) 100%
@@ -1290,8 +1290,14 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
 }
 
 /* Safe prose styling for sanitized CMS/API HTML bodies */
+.rich-html-content > *:first-child {
+  margin-top: 0;
+}
+.rich-html-content > *:last-child {
+  margin-bottom: 0;
+}
 .rich-html-content p {
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   line-height: 1.7;
 }
 .rich-html-content h2,
@@ -1518,8 +1524,23 @@ html.dark .button-primary:hover {
   background-color: #0d9488;
 }
 
-html.dark .bg-\[rgba\(15\,118\,110\,0\.2\)\] {
+html.dark .bg-\[rgba\(15\,118\,110\,0\.2\)\],
+html.dark .bg-\[rgba\(15\,118\,110\,0\.12\)\] {
   background-color: rgba(20, 184, 166, 0.16);
+}
+
+html.dark .bg-teal-50,
+html.dark .bg-emerald-50 {
+  background-color: rgba(15, 118, 110, 0.2);
+}
+
+html.dark .text-emerald-950 {
+  color: #ccfbf1;
+}
+
+html.dark .border-teal-200,
+html.dark .border-emerald-200 {
+  border-color: rgba(94, 234, 212, 0.32);
 }
 
 html.dark .bg-\[rgba\(255\,255\,255\,0\.62\)\],
@@ -1535,9 +1556,13 @@ html.dark .bg-white\/80 {
 }
 
 html.dark .hover\:bg-\[\#EAF4F1\]:hover,
+html.dark .hover\:bg-\[\#f0f7f6\]:hover,
+html.dark .hover\:bg-\[\#e2eee8\]:hover,
 html.dark .hover\:bg-\[\#b2d4cf\]:hover,
 html.dark .hover\:bg-slate-50:hover,
-html.dark .hover\:bg-slate-100:hover {
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-black\/5:hover {
   background-color: #193e3c;
 }
 
@@ -1605,7 +1630,10 @@ html.dark .border-red-200 {
 }
 
 /* Borders & dividers */
+html.dark .border-slate-100,
 html.dark .border-slate-200,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-200\/80,
 html.dark .border-slate-300,
 html.dark .border-black\/8,
 html.dark .border-black\/10,
@@ -1618,6 +1646,7 @@ html.dark .border-\[\#f2f2f2\] {
 }
 
 html.dark .border-\[\#0b4f4a\],
+html.dark .hover\:border-\[\#0b4f4a\]:hover,
 html.dark .border-\[\#0b4f4a\]\/20,
 html.dark .border-\[\#0b4f4a\]\/25 {
   border-color: rgba(94, 234, 212, 0.35);
@@ -1639,6 +1668,12 @@ html.dark select {
   background-color: #0b1417;
   color: #f1f5f9;
   border-color: #284148;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: #14b8a6;
 }
 
 html.dark input::placeholder,

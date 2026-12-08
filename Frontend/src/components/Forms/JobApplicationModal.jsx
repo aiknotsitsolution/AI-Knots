@@ -73,6 +73,8 @@ export default function JobApplicationModal({ open, onClose, job }) {
     }
   };
 
+  const hasDescription = Boolean(job?.description?.trim());
+
   return (
     <Modal
       open={open}
@@ -83,6 +85,7 @@ export default function JobApplicationModal({ open, onClose, job }) {
           ? `${job.category}${job.endDate ? ` • Closes ${job.endDate}` : ""}`
           : "Submit your details and resume (PDF, DOC, or DOCX up to 10 MB)."
       }
+      maxWidthClass={hasDescription && !submittedMsg ? "max-w-3xl" : "max-w-lg"}
     >
       {submittedMsg ? (
         <div role="status" className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
@@ -106,7 +109,19 @@ export default function JobApplicationModal({ open, onClose, job }) {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div className={hasDescription ? "grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.05fr] md:items-start" : ""}>
+          {hasDescription && (
+            <div className="rounded-2xl border border-slate-200/80 bg-[#f8fafc] p-4 md:max-h-[60vh] md:overflow-y-auto">
+              <h3 className="mb-2.5 font-['Manrope'] text-sm font-bold uppercase tracking-wider text-[#0b4f4a]">
+                Position Details
+              </h3>
+              <p className="whitespace-pre-line font-['Inter'] text-[13.5px] leading-relaxed text-slate-700">
+                {job.description.trim()}
+              </p>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
           <Input
             label="Full Name"
             name="applicantName"
@@ -202,6 +217,7 @@ export default function JobApplicationModal({ open, onClose, job }) {
             </button>
           </div>
         </form>
+        </div>
       )}
     </Modal>
   );

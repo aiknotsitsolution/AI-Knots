@@ -131,10 +131,18 @@ export default function ArticleListing({
                       <span className="bg-[#c9e1de] text-[#0b4f4a] px-4 py-1 rounded-lg text-[12px] font-bold font-['Inter']">
                         {post.category}
                       </span>
-                      <span className="flex items-center gap-1 text-sm text-[#404040]">
-                        <Eye size={12} aria-hidden="true" />
-                        {post.views}
-                      </span>
+                      <div className="flex items-center gap-3 text-sm text-[#404040]">
+                        <span className="flex items-center gap-1" title="Views">
+                          <Eye size={12} aria-hidden="true" />
+                          {post.views}
+                        </span>
+                        {showLikes && typeof post.likes === "number" && (
+                          <span className="flex items-center gap-1" title="Likes">
+                            <Heart size={12} className="text-[#0b4f4a]" aria-hidden="true" />
+                            {post.likes}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <h2 className={`font-['Manrope'] font-bold text-lg md:text-[15.2px] text-black mb-2 ${clampClass(titleLines)}`}>

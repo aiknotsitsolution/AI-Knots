@@ -344,11 +344,11 @@ export default function Contact() {
           </div>
 
           {/* Interactive Google Map / Office Showcase */}
-          <div className="lg:col-span-5 rounded-[22.4px] overflow-hidden border border-slate-200 shadow-sm h-[320px] lg:h-auto min-h-[336px] relative bg-slate-100">
+          <div className="lg:col-span-5 rounded-[22.4px] overflow-hidden border border-slate-200 shadow-sm h-[320px] lg:h-auto min-h-[336px] relative bg-slate-100 dark:bg-[#0d191d]">
             <iframe
               title="AI KNOTS Bhopal Office Location"
               src={contactPageContent.info.mapsEmbedUrl}
-              className="w-full h-full border-0"
+              className="w-full h-full border-0 transition-[filter] duration-300 dark:invert-[0.92] dark:hue-rotate-180 dark:contrast-[0.92] dark:brightness-[0.92]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             ></iframe>

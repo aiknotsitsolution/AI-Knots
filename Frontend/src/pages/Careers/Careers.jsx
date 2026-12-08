@@ -181,7 +181,9 @@ export default function Careers() {
                       {title}
                     </h3>
                     <p className="mb-4 font-['Inter'] text-[length:var(--font-body)] text-[#475569]">
-                      Full-time / Internship
+                      {job?.endDate
+                        ? `Apply by ${job.endDate}`
+                        : "Full-time / Internship"}
                     </p>
                     {description ? (
                       <p className="type-lead mb-5 flex-1 font-['Inter'] text-[#334155] line-clamp-3">

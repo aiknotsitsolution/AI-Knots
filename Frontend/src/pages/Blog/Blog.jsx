@@ -6,6 +6,7 @@ import {
   MessageCircle,
   ChevronLeft,
   ChevronRight,
+  CalendarDays,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -241,10 +242,18 @@ export default function Blog() {
                         {post.category}
                       </span>
 
-                      <span className="flex items-center gap-1 text-sm text-[#404040]">
-                        <Eye size={12} className="text-[#404040]" />
-                        {post.views}
-                      </span>
+                      <div className="flex items-center gap-3 text-sm text-[#404040]">
+                        <span className="flex items-center gap-1" title="Views">
+                          <Eye size={12} className="text-[#404040]" aria-hidden="true" />
+                          {post.views}
+                        </span>
+                        {typeof post.likes === "number" && (
+                          <span className="flex items-center gap-1" title="Likes">
+                            <Heart size={12} className="text-[#0b4f4a]" aria-hidden="true" />
+                            {post.likes}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     {/* TITLE */}
@@ -252,10 +261,16 @@ export default function Blog() {
                       {post.title}
                     </h2>
 
-                    {/* AUTHOR */}
-                    <p className="font-['Inter'] text-sm text-[#475569] mb-2">
-                      By {post.author}
-                    </p>
+                    {/* AUTHOR & DATE */}
+                    <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-['Inter'] text-sm text-[#475569]">
+                      <span>By {post.author}</span>
+                      {post.date && (
+                        <span className="inline-flex items-center gap-1 text-xs">
+                          <CalendarDays size={12} className="text-[#0b4f4a]" aria-hidden="true" />
+                          {post.date}
+                        </span>
+                      )}
+                    </div>
 
                     {/* DESCRIPTION */}
                     <p className="font-['Inter'] text-[12px] text-[#404040] leading-[1.6] mb-3 line-clamp-2">

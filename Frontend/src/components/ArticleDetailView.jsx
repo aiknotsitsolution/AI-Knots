@@ -724,7 +724,7 @@ export default function ArticleDetailView({
                       className={`w-full bg-transparent font-['Inter'] text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b4f4a]/30 focus-visible:ring-offset-1 ${
                         commentInputActive
                           ? "min-h-28 resize-y rounded-lg border border-slate-300 bg-white p-3 text-left transition-colors focus:border-[#0b4f4a] focus:ring-2 focus:ring-[#0b4f4a]/20"
-                          : "h-12 resize-none text-center placeholder:text-black"
+                          : "h-12 resize-none text-center placeholder:text-black dark:!bg-transparent dark:placeholder:text-slate-200"
                       }`}
                     />
                   </div>
