@@ -1,0 +1,148 @@
+{
+  "id": "ui-ux-design",
+  "order": "01",
+  "shortTitle": "UI/UX Design",
+  "category": "Design & Identity",
+  "icon": "Figma",
+  "slug": "ui-ux-design",
+  "metaTitle": "UI/UX Design",
+  "metaDescription": "UI/UX design services for intuitive interfaces, usable journeys, wireframes, prototypes, and scalable design systems.",
+  "hero": {
+    "badge": "DIGITAL PRODUCT DESIGN",
+    "badgeIcon": "Figma",
+    "title": "Design Experiences That Make Every Interaction Matter.",
+    "subtitle": "We create intuitive, visually engaging, and user-focused digital experiences that help businesses connect with their audiences.",
+    "primaryCta": "Discuss Your Project",
+    "primaryHover": "Start a project",
+    "secondaryCta": "Explore Our Services",
+    "image": "/images/ui-ux-design/hero-uiux-workshop-free.webp",
+    "imageAlt": "People collaborating over mobile app wireframes and sticky notes"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Everything You Need to Create Better Digital Experiences",
+    "subtitle": "From early concepts to polished interfaces, we design digital products that balance usability, functionality, and visual appeal.",
+    "items": [
+      {
+        "title": "Mobile App Design",
+        "description": "Intuitive mobile experiences designed for seamless interactions across devices.",
+        "image": "/services/mobile_app_design.webp",
+        "alt": "Mobile app design screens on a smartphone"
+      },
+      {
+        "title": "Website Design",
+        "description": "Responsive websites that combine visual clarity with high-converting user journeys.",
+        "image": "/services/website_design.webp",
+        "alt": "Responsive website design displayed on devices"
+      },
+      {
+        "title": "Dashboard & SaaS Design",
+        "description": "Organized, data-driven interfaces that simplify complex workflows.",
+        "image": "/services/dashboard&saasdesign.webp",
+        "alt": "Analytics dashboard and SaaS interface design"
+      },
+      {
+        "title": "UX Research & Strategy",
+        "description": "Research-backed design decisions that improve usability and user satisfaction.",
+        "image": "/services/UX_research.webp",
+        "alt": "UX research and strategy planning session"
+      },
+      {
+        "title": "Redesign Services",
+        "description": "Modernize outdated designs with better usability, structure, and modern design standards.",
+        "image": "/services/redesign_services.webp",
+        "alt": "Modern redesign of an outdated interface"
+      },
+      {
+        "title": "User Testing",
+        "description": "Rigorous usability testing to identify friction early and ensure high-performing experiences.",
+        "image": "/services/User_testing.webp",
+        "alt": "Usability testing session with a participant"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Design Process",
+    "title": "From First Idea to Final Experience",
+    "subtitle": "A practical process that connects insight, interface, interaction, and delivery.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discover",
+        "description": "Understand your business, users, and project goals."
+      },
+      {
+        "number": "02",
+        "title": "Research",
+        "description": "Identify user needs, challenges, and opportunities."
+      },
+      {
+        "number": "03",
+        "title": "Wireframe",
+        "description": "Structure layouts and map user journeys."
+      },
+      {
+        "number": "04",
+        "title": "Design",
+        "description": "Create polished, consistent visual interfaces."
+      },
+      {
+        "number": "05",
+        "title": "Prototype",
+        "description": "Bring interactions and user flows to life."
+      },
+      {
+        "number": "06",
+        "title": "Deliver",
+        "description": "Prepare organized design files for development."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Where Innovation Meets Possibility.",
+    "title": "Why Choose AI KNOTS IT SOLUTION?",
+    "subtitle": "We combine innovative technology, creative thinking, and industry expertise to deliver smart solutions that simplify workflows, drive growth, and create lasting business value.",
+    "layout": "grid-3",
+    "items": [
+      {
+        "icon": "Workflow",
+        "title": "Certified UI/UX Designers",
+        "text": "Access to expert, certified professionals with years of experience."
+      },
+      {
+        "icon": "Sprout",
+        "title": "Highly Customized Solutions",
+        "text": "Tailored designs that align perfectly with your brand and goals."
+      },
+      {
+        "icon": "RotateCw",
+        "title": "On-Time Project Delivery",
+        "text": "We stick to timelines without compromising quality."
+      },
+      {
+        "icon": "Headphones",
+        "title": "95% Client Retention Rate",
+        "text": "Long-term partnerships built on trust and results."
+      },
+      {
+        "icon": "Box",
+        "title": "Transparent Billing Process",
+        "text": "Transparent pricing with no hidden costs or surprises."
+      },
+      {
+        "isSeoIcon": true,
+        "title": "No Contract Lock-Ins",
+        "text": "Flexible plans that fit your needs, goals, and budget."
+      }
+    ]
+  },
+  "cta": {
+    "badge": "LET'S BUILD SOMETHING MEANINGFUL",
+    "title": "Your Next Big Idea Deserves the Right Technology Partner.",
+    "subtitle": "Let's discuss your goals and find the right digital solutions to move your business forward.",
+    "button": "Start a Conversation",
+    "buttonHover": "Let's talk"
+  },
+  "title": "UI/UX Design",
+  "summary": "We create intuitive, visually engaging, and user-focused digital experiences that help businesses connect with their audiences."
+}

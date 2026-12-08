@@ -1,0 +1,148 @@
+{
+  "id": "web-design-development",
+  "order": "02",
+  "shortTitle": "Web Design & Development",
+  "category": "Design & Identity",
+  "icon": "Globe",
+  "slug": "web-design-development",
+  "metaTitle": "Web Design & Development",
+  "metaDescription": "We design and develop powerful, responsive websites that combine engaging visuals, seamless functionality, and exceptional performance to help businesses grow online.",
+  "hero": {
+    "badge": "WEB DESIGN & DEVELOPMENT",
+    "title": "Websites That Look Great. Perform Even Better.",
+    "subtitle": "We design and develop powerful, responsive websites that combine engaging visuals, seamless functionality, and exceptional performance to help businesses grow online.",
+    "primaryCta": "Start Your Project",
+    "primaryHover": "Let's build together",
+    "secondaryCta": "Explore Our Work",
+    "image": "/images/services/web-design-development-hero.webp",
+    "imageAlt": "Web design and development team collaborating on a website project"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Complete Website Solutions for Every Business",
+    "subtitle": "From engaging landing pages to advanced web platforms, we build digital experiences tailored to your business needs.",
+    "items": [
+      {
+        "title": "Business Website Design",
+        "description": "Professional websites that build credibility and showcase your brand.",
+        "image": "/services/cards/web-design-1.webp"
+      },
+      {
+        "title": "E-commerce Development",
+        "description": "Seamless online stores designed to simplify shopping and increase sales.",
+        "image": "/services/cards/web-design-2.webp"
+      },
+      {
+        "title": "Web Application Development",
+        "description": "Custom web applications built around your workflows and business goals.",
+        "image": "/services/cards/web-design-3.webp"
+      },
+      {
+        "title": "Responsive Web Design",
+        "description": "Improve loading speed, usability, and overall website performance.",
+        "image": "/services/cards/web-design-4.webp"
+      },
+      {
+        "title": "CMS Development",
+        "description": "Easy-to-manage websites that let you update and control your content.",
+        "image": "/services/cards/web-design-5.webp"
+      },
+      {
+        "title": "Website Optimization",
+        "description": "Improve loading speed, usability, and overall website performance.",
+        "image": "/services/cards/web-design-3.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Development Process",
+    "title": "From Concept to a Fully Functional Website",
+    "subtitle": "A structured approach that turns your ideas into reliable digital experiences.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Planning & Discovery",
+        "description": "Understand your requirements, audience, and business objectives."
+      },
+      {
+        "number": "02",
+        "title": "Design & Wireframing",
+        "description": "Create page structures, layouts, and visual directions."
+      },
+      {
+        "number": "03",
+        "title": "Development",
+        "description": "Build responsive, functional, and scalable website experiences."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Optimization",
+        "description": "Test functionality, compatibility, speed, and usability."
+      },
+      {
+        "number": "05",
+        "title": "Launch & Support",
+        "description": "Deploy your website and provide ongoing technical assistance."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "More Than Just a Website. A Digital Foundation for Growth.",
+    "subtitle": "We combine thoughtful design and reliable development to create websites that work as hard as your business does.",
+    "layout": "grid-2x2",
+    "items": [
+      {
+        "icon": "MonitorSmartphone",
+        "title": "Responsive by Design",
+        "text": "We create responsive digital experiences that adapt beautifully to different screen sizes while maintaining consistent design, smooth navigation, and effortless usability."
+      },
+      {
+        "icon": "Target",
+        "title": "Performance Focused",
+        "text": "From optimized images to clean code and efficient functionality, we ensure your website performs smoothly and delivers a reliable experience."
+      },
+      {
+        "icon": "Lock",
+        "title": "Secure & Reliable",
+        "text": "We build websites with a strong focus on stability, security, and reliability, ensuring your digital platform remains protected, performs consistently, and supports your business as it grows."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Growth Ready",
+        "text": "We create flexible digital solutions that adapt to your changing business needs, support future growth, and scale effortlessly as your goals evolve."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. How long does it take to develop a website?",
+      "a": "Timelines depend on the website's complexity, features, and overall requirements."
+    },
+    {
+      "q": "02. Will my website work on mobile devices?",
+      "a": "Yes. Every website we build is fully responsive and tested across mobile, tablet, and desktop screen sizes."
+    },
+    {
+      "q": "03. Can I update my website content myself?",
+      "a": "Yes. We can build with a CMS or structured content setup so your team can update pages, text, and media easily."
+    },
+    {
+      "q": "04. Do you provide website maintenance?",
+      "a": "Yes, we offer ongoing maintenance, updates, backups, and performance monitoring after launch."
+    },
+    {
+      "q": "05. Does AI KNOTS provide customer support and training?",
+      "a": "Yes, we provide team walkthroughs, documentation, and dedicated post-launch support whenever you need assistance."
+    }
+  ],
+  "cta": {
+    "badge": "YOUR NEXT DIGITAL MOVE",
+    "title": "Ready to Build a Website That Moves Your Business Forward?",
+    "subtitle": "Let's turn your vision into a powerful online presence with the right blend of design and technology.",
+    "button": "Start a Conversation",
+    "buttonHover": "Let's Build Your Website"
+  },
+  "title": "Web Design & Development",
+  "summary": "We design and develop powerful, responsive websites that combine engaging visuals, seamless functionality, and exceptional performance to help businesses grow online."
+}

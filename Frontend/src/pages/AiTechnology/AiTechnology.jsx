@@ -23,49 +23,11 @@ import {
   ArticleGridSkeleton,
   CategoryPillsSkeleton,
 } from "../../components/Skeleton";
+import aiTechPageContent from "../../data/pages/aiTechnology.json";
 
-const FALLBACK_ARTICLES = [
-  {
-    id: 4,
-    title: "How Artificial Intelligence Is Transforming Businesses",
-    category: "Technology Trends",
-    author: "AI Knots Editorial",
-    date: "Jun 26, 2026",
-    views: "03",
-    image: "/blog/01-future-smart-cities.webp",
-    description:
-      "Discover how artificial intelligence is transforming modern businesses through automation, intelligent decision-making, and innovative digital solutions.",
-  },
-  {
-    id: 1,
-    title: "Future of Smart Cities",
-    category: "Technology Trends",
-    author: "AI Knots Editorial",
-    date: "Jun 26, 2026",
-    views: "03",
-    image: "/blog/02-website-development.webp",
-    description:
-      "Explore how smart cities leverage connected infrastructure, AI analytics, and sustainable technology to improve urban living.",
-  },
-  {
-    id: 14,
-    title: "Smart Technology and the Rise of Connected Cities",
-    category: "Technology Trends",
-    author: "AI Knots Editorial",
-    date: "Jun 26, 2026",
-    views: "03",
-    image: "/blog/03-smart-city-technology.webp",
-    description:
-      "Discover how IoT, smart infrastructure, and connected technologies are transforming urban environments into more efficient and sustainable cities.",
-  },
-];
+const FALLBACK_ARTICLES = aiTechPageContent.fallbackArticles;
 
-const FALLBACK_CATEGORIES = [
-  "All",
-  "Healthcare Technology",
-  "Data Analysis",
-  "Technology Trends",
-];
+const FALLBACK_CATEGORIES = aiTechPageContent.fallbackCategories;
 
 function AiTechDetailView({ slug }) {
   const {
@@ -256,8 +218,8 @@ export default function AiTechnology() {
   return (
     <section className="w-full bg-[#f6f7f9]">
       <PageMeta
-        title="AI Technology"
-        description="Explore the latest ideas and developments in artificial intelligence, data, and smart technology."
+        title={aiTechPageContent.meta.title}
+        description={aiTechPageContent.meta.description}
         canonicalPath="/ai-technology"
       />
 
@@ -266,16 +228,15 @@ export default function AiTechnology() {
         <div className="site-container flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
             <Sparkles size={12} aria-hidden="true" />
-            <span>ARTIFICIAL INTELLIGENCE</span>
+            <span>{aiTechPageContent.hero.badge}</span>
           </div>
 
           <h1 className="font-['Manrope'] font-bold text-black mb-4">
-            AI Technology
+            {aiTechPageContent.hero.title}
           </h1>
 
           <p className="font-['Inter'] text-base md:text-[15px] text-[#475569] max-w-[680px] leading-relaxed">
-            Explore the latest ideas and developments in artificial intelligence,
-            data, and smart technology.
+            {aiTechPageContent.hero.description}
           </p>
         </div>
       </section>

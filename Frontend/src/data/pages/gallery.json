@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Gallery",
+    "description": "Behind-the-scenes moments, team workshops, and company highlights at AI Knots IT Solution."
+  },
+  "hero": {
+    "eyebrow": "OUR MOMENTS",
+    "title": "A Glimpse Into Life at AI Knots.",
+    "description": "Explore the moments, experiences, and collaborations that bring our team, culture, and creativity to life."
+  },
+  "fallbackMoments": [
+    {
+      "src": "/team/team-lounge.webp",
+      "alt": "A team member working in the office lounge"
+    },
+    {
+      "src": "/team/team-brainstorm.webp",
+      "alt": "Colleagues collaborating around a table"
+    },
+    {
+      "src": "/team/designer-working.webp",
+      "alt": "A designer working on a laptop"
+    },
+    {
+      "src": "/team/design-session.webp",
+      "alt": "A creative design session in progress"
+    }
+  ]
+}

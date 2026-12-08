@@ -1,0 +1,143 @@
+{
+  "id": "software-development",
+  "order": "04",
+  "shortTitle": "Software Development",
+  "category": "Engineering & Platforms",
+  "icon": "Code2",
+  "slug": "software-development",
+  "metaTitle": "Custom Software Development",
+  "metaDescription": "We develop custom software solutions that simplify complex processes, improve productivity, and help businesses operate smarter through technology.",
+  "hero": {
+    "badge": "CUSTOM SOFTWARE DEVELOPMENT",
+    "title": "Smart Software. Built Around Your Business.",
+    "subtitle": "We develop custom software solutions that simplify complex processes, improve productivity, and help businesses operate smarter through technology.",
+    "primaryCta": "Discuss Your Project",
+    "primaryHover": "Start building",
+    "secondaryCta": "Explore Our Solutions",
+    "image": "/images/services/software-development-hero.webp",
+    "imageAlt": "Software developer writing clean application code on a laptop"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Powerful Software Solutions for Modern Businesses",
+    "subtitle": "From custom business applications to enterprise platforms, we develop technology tailored to your unique requirements.",
+    "items": [
+      {
+        "title": "Custom Software Development",
+        "description": "Purpose-built software designed around your business processes and goals.",
+        "image": "/services/cards/software-development-1.webp"
+      },
+      {
+        "title": "SaaS Development",
+        "description": "Scalable cloud-based software products designed for growing businesses.",
+        "image": "/services/cards/software-development-2.webp"
+      },
+      {
+        "title": "Enterprise Software",
+        "description": "Integrated solutions that streamline operations and improve organization.",
+        "image": "/services/cards/software-development-3.webp"
+      },
+      {
+        "title": "Application Development",
+        "description": "Functional applications that connect your business with customers and teams.",
+        "image": "/services/cards/software-development-4.webp"
+      },
+      {
+        "title": "API & System Integration",
+        "description": "Connect different platforms and systems for smoother data exchange.",
+        "image": "/services/cards/software-development-5.webp"
+      },
+      {
+        "title": "Software Maintenance",
+        "description": "Keep your software secure, updated, and performing reliably.",
+        "image": "/services/cards/software-development-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Development Process",
+    "title": "From Business Challenges to Smart Software Solutions",
+    "subtitle": "A structured development approach that ensures every solution is practical, reliable, and built for long-term success.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Requirement Analysis",
+        "description": "Understand your business challenges, goals, and technical requirements."
+      },
+      {
+        "number": "02",
+        "title": "Planning & Architecture",
+        "description": "Define the software structure, technology stack, and development roadmap."
+      },
+      {
+        "number": "03",
+        "title": "Design & Development",
+        "description": "Create intuitive interfaces and develop the core software functionality."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Quality Assurance",
+        "description": "Identify issues, validate performance, and ensure software reliability."
+      },
+      {
+        "number": "05",
+        "title": "Deployment & Support",
+        "description": "Launch your software and provide ongoing improvements."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Technology That Works for Your Business.",
+    "subtitle": "We combine technical expertise with a practical understanding of business needs to build software that delivers real value.",
+    "items": [
+      {
+        "icon": "Lightbulb",
+        "title": "Tailored Solutions",
+        "text": "Software designed around your specific requirements."
+      },
+      {
+        "icon": "Lock",
+        "title": "Security Focused",
+        "text": "Built with security and reliability in mind."
+      },
+      {
+        "icon": "Workflow",
+        "title": "Efficient Workflows",
+        "text": "Automate processes and improve productivity."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Scalable Architecture",
+        "text": "Flexible software that grows with your business."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is custom software development?",
+      "a": "It involves creating software specifically designed to meet your business requirements and operational needs."
+    },
+    {
+      "q": "02. Can you develop software for my existing business?",
+      "a": "Yes. We build custom modules, internal tools, and customer portals that integrate smoothly with your current workflows and systems."
+    },
+    {
+      "q": "03. Will my software be scalable?",
+      "a": "Yes. We architect applications with modular codebases and scalable databases so they handle growth in users, data, and features."
+    },
+    {
+      "q": "04. Do you provide post-launch support?",
+      "a": "Yes. We provide ongoing maintenance, security patches, performance monitoring, and feature enhancements after launch."
+    }
+  ],
+  "cta": {
+    "badge": "BUILD SOMETHING SMARTER",
+    "title": "Have a Challenge? Let's Engineer the Solution.",
+    "subtitle": "Turn complex business requirements into powerful software solutions built for performance, flexibility, and growth.",
+    "button": "Start a Conversation",
+    "buttonHover": "Discuss Your Software Project"
+  },
+  "title": "Software Development",
+  "summary": "We develop custom software solutions that simplify complex processes, improve productivity, and help businesses operate smarter through technology."
+}

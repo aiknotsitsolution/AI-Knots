@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Blog",
+    "description": "Read the latest articles, guides, and insights on technology, digital growth, and innovation from AI Knots IT Solution."
+  },
+  "hero": {
+    "badge": "EDITOR'S PICK",
+    "title": "Featured Article",
+    "description": "We bring together technical expertise and creative thinking to deliver solutions that address business challenges and create new opportunities."
+  },
+  "fallbackCategories": [
+    "All",
+    "Healthcare Technology",
+    "Data Analysis",
+    "Web and Branding",
+    "Technology Trends"
+  ]
+}

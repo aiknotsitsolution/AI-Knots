@@ -1,0 +1,143 @@
+{
+  "id": "branding",
+  "order": "03",
+  "shortTitle": "Branding & Identity",
+  "category": "Design & Identity",
+  "icon": "Sparkles",
+  "slug": "branding",
+  "metaTitle": "Branding & Identity",
+  "metaDescription": "We create distinctive brand identities that express your vision, communicate your values, and make your business stand out in a competitive world.",
+  "hero": {
+    "badge": "BRANDING & IDENTITY",
+    "title": "Build a Brand That People Remember.",
+    "subtitle": "We create distinctive brand identities that express your vision, communicate your values, and make your business stand out in a competitive world.",
+    "primaryCta": "Build Your Brand",
+    "primaryHover": "Start branding",
+    "secondaryCta": "Explore Our Work",
+    "image": "/images/services/branding-hero.webp",
+    "imageAlt": "Creative branding team collaborating with moodboards and sketches"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Everything Your Brand Needs to Stand Out",
+    "subtitle": "From defining your brand personality to creating a consistent visual identity, we help businesses build meaningful connections with their audience.",
+    "items": [
+      {
+        "title": "Logo Design",
+        "description": "Unique and memorable logos that represent your brand's personality.",
+        "image": "/services/cards/branding-1.webp"
+      },
+      {
+        "title": "Visual Identity Design",
+        "description": "Consistent colors, typography, and visual elements that define your brand.",
+        "image": "/services/cards/branding-2.webp"
+      },
+      {
+        "title": "Stationery Design",
+        "description": "Professional business cards, letterheads, and branded materials.",
+        "image": "/services/cards/branding-3.webp"
+      },
+      {
+        "title": "Packaging Design",
+        "description": "Eye-catching packaging that communicates your brand on every shelf.",
+        "image": "/services/cards/branding-4.webp"
+      },
+      {
+        "title": "Social Media Branding",
+        "description": "Recognizable social media visuals that maintain brand consistency.",
+        "image": "/services/cards/branding-5.webp"
+      },
+      {
+        "title": "Brand Guidelines",
+        "description": "Clear brand standards to maintain consistency across every platform.",
+        "image": "/services/cards/branding-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Development Process",
+    "title": "From an Idea to a Recognizable Brand",
+    "subtitle": "We follow a thoughtful process to create brand identities with purpose, personality, and lasting impact.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Brand Discovery",
+        "description": "Understand your business, audience, competitors, and vision."
+      },
+      {
+        "number": "02",
+        "title": "Brand Strategy",
+        "description": "Define your positioning, personality, values, and brand direction."
+      },
+      {
+        "number": "03",
+        "title": "Creative Exploration",
+        "description": "Explore concepts, moodboards, colors, and visual inspiration."
+      },
+      {
+        "number": "04",
+        "title": "Identity Design",
+        "description": "Develop logos, typography, color systems, and brand assets."
+      },
+      {
+        "number": "05",
+        "title": "Brand Guidelines",
+        "description": "Create a complete identity system for consistent brand communication."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "What Makes a Strong Brand?",
+    "title": "More Than Just a Logo. A Foundation for Trust.",
+    "subtitle": "We combine thoughtful brand strategy and cohesive visual design to create identities that resonate across every touchpoint.",
+    "items": [
+      {
+        "icon": "Eye",
+        "title": "Recognition",
+        "text": "Make your business instantly recognizable."
+      },
+      {
+        "icon": "Layers",
+        "title": "Consistency",
+        "text": "Maintain a unified look across every touchpoint."
+      },
+      {
+        "icon": "Award",
+        "title": "Trust",
+        "text": "Build credibility through a professional brand."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Personality",
+        "text": "Communicate what makes your business different."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. Why does my business need branding?",
+      "a": "Branding helps establish recognition, build trust, and differentiate your business from competitors."
+    },
+    {
+      "q": "02. Can you redesign my existing brand?",
+      "a": "Yes. We refresh and modernize existing brand identities while preserving the equity and trust you have already built."
+    },
+    {
+      "q": "03. What will I receive after the branding project?",
+      "a": "You receive logo files in all print and web formats, color and typography specifications, brand assets, and comprehensive brand guidelines."
+    },
+    {
+      "q": "04. Can you create branding for a new business?",
+      "a": "Yes. We work with startups and new ventures from day one to craft their positioning, visual identity, and launch collateral."
+    }
+  ],
+  "cta": {
+    "badge": "YOUR NEXT DIGITAL MOVE",
+    "title": "Ready to Build a Brand That Moves Your Business Forward?",
+    "subtitle": "Let's turn your vision into a memorable brand identity with the right blend of strategy and design.",
+    "button": "Start a Conversation",
+    "buttonHover": "Build Your Brand"
+  },
+  "title": "Branding & Identity",
+  "summary": "We create distinctive brand identities that express your vision, communicate your values, and make your business stand out in a competitive world."
+}

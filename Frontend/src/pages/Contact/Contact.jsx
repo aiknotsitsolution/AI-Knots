@@ -17,6 +17,7 @@ import { APP_CONFIG } from "../../constants/appConfig";
 import { PageMeta } from "../../components/Sections";
 import { selectTheme } from "../../store/selectors";
 import { validateContactForm } from "../../utils/validators";
+import contactPageContent from "../../data/pages/contact.json";
 
 const PROFESSION_OPTIONS = [
   "Business Owner / Founder",
@@ -104,8 +105,8 @@ export default function Contact() {
   return (
     <div className="w-full bg-white flex flex-col items-center">
       <PageMeta
-        title="Contact Us"
-        description="Get in touch with AI Knots IT Solution in Bhopal for software development, UI/UX design, custom ERP, AI automation, and digital growth."
+        title={contactPageContent.meta.title}
+        description={contactPageContent.meta.description}
         canonicalPath="/contact"
       />
 
@@ -114,14 +115,13 @@ export default function Contact() {
         <div className="max-w-[1254.4px] mx-auto px-4 sm:px-8 flex flex-col items-center">
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-4 py-1.5 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-sm tracking-wide">
             <ShieldCheck size={12} />
-            <span>GET IN TOUCH</span>
+            <span>{contactPageContent.hero.badge}</span>
           </div>
           <h1 className="font-['Manrope'] font-bold text-black mb-4">
-            Let&apos;s Connect and Create Something Meaningful.
+            {contactPageContent.hero.title}
           </h1>
           <p className="font-['Inter'] font-normal text-lg md:text-[17.6px] text-[#475569] max-w-4xl leading-relaxed">
-            Have a project in mind or looking for the right technology partner?
-            Let&apos;s connect and explore how we can turn your ideas into practical digital solutions.
+            {contactPageContent.hero.description}
           </p>
         </div>
       </section>
@@ -132,10 +132,10 @@ export default function Contact() {
           {/* Contact Form (Exact Figma fields: Name, Email, Phone, Profession, Query, Submit) */}
           <div className="site-card site-card--large lg:col-span-7 bg-white border border-slate-200 shadow-sm">
             <h2 className="font-['Manrope'] font-bold text-2xl md:text-3xl text-black mb-2">
-              Send Us a Message
+              {contactPageContent.form.heading}
             </h2>
             <p className="font-['Inter'] text-slate-600 mb-8">
-              Fill out the form below and our team will get back to you within 24 hours.
+              {contactPageContent.form.subheading}
             </p>
 
             {submitted ? (
@@ -330,7 +330,7 @@ export default function Contact() {
                     </>
                   ) : (
                     <>
-                      <span>Start a Conversation</span>
+                      <span>{contactPageContent.form.submitLabel}</span>
                       <ArrowRight
                         size={18}
                         className="transition-transform duration-200 group-hover:translate-x-1"
@@ -347,7 +347,7 @@ export default function Contact() {
           <div className="lg:col-span-5 rounded-[22.4px] overflow-hidden border border-slate-200 shadow-sm h-[320px] lg:h-auto min-h-[336px] relative bg-slate-100">
             <iframe
               title="AI KNOTS Bhopal Office Location"
-              src="https://maps.google.com/maps?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011&output=embed"
+              src={contactPageContent.info.mapsEmbedUrl}
               className="w-full h-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -361,7 +361,7 @@ export default function Contact() {
         <div className="max-w-[1254.4px] mx-auto w-full px-4 sm:px-8">
           <div className="rounded-2xl bg-white p-5 md:p-7">
             <h2 className="type-section-title mb-5 text-left font-['Manrope'] font-bold text-black">
-              Contact Information
+              {contactPageContent.info.heading}
             </h2>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.82fr]">
               <div className="flex min-h-[188px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm">
@@ -374,13 +374,12 @@ export default function Contact() {
                   </h3>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011"
+                  href={contactPageContent.info.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-2 max-w-[360px] font-['Inter'] text-[15px] leading-[1.5] text-slate-600 hover:text-[#0b4f4a] hover:underline"
                 >
-                  103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal -
-                  462011, Madhya Pradesh, India
+                  {contactPageContent.info.address}
                 </a>
               </div>
 
@@ -394,8 +393,12 @@ export default function Contact() {
                   </h3>
                 </div>
                 <p className="mt-2 font-['Inter'] text-[15px] leading-[1.5] text-slate-600">
-                  Mon – Sat: 10:00 AM – 7:00 PM<br />
-                  Sunday: Closed
+                  {contactPageContent.info.workingHours.map((line, idx) => (
+                    <React.Fragment key={line}>
+                      {line}
+                      {idx < contactPageContent.info.workingHours.length - 1 && <br />}
+                    </React.Fragment>
+                  ))}
                 </p>
               </div>
 
@@ -409,10 +412,10 @@ export default function Contact() {
                       Phone
                     </h3>
                     <a
-                      href="tel:+919630466070"
+                      href={contactPageContent.info.phoneHref}
                       className="font-['Inter'] text-[15px] text-slate-600 hover:text-[#0b4f4a] hover:underline"
                     >
-                      +91 9630466070
+                      {contactPageContent.info.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -425,10 +428,10 @@ export default function Contact() {
                       Email
                     </h3>
                     <a
-                      href="mailto:support@aiknotsit.com"
+                      href={contactPageContent.info.emailHref}
                       className="break-all font-['Inter'] text-[15px] text-slate-600 hover:text-[#0b4f4a] hover:underline"
                     >
-                      support@aiknotsit.com
+                      {contactPageContent.info.email}
                     </a>
                   </div>
                 </div>

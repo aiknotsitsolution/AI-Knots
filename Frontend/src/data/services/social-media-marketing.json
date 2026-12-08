@@ -1,0 +1,180 @@
+{
+  "id": "social-media-marketing",
+  "order": "11",
+  "shortTitle": "Social Media Marketing",
+  "category": "Growth & Digital Marketing",
+  "icon": "Share2",
+  "slug": "social-media-marketing",
+  "metaTitle": "Social Media Marketing",
+  "metaDescription": "Build meaningful connections with your audience through creative content, strategic campaigns, and engaging social media experiences that turn followers into customers.",
+  "hero": {
+    "badge": "Social Media Marketing",
+    "title": "Make Your Brand Stand Out on Social Media.",
+    "subtitle": "Build meaningful connections with your audience through creative content, strategic campaigns, and engaging social media experiences that turn followers into customers.",
+    "primaryCta": "Get Started",
+    "primaryHover": "Grow your brand",
+    "secondaryCta": "Explore Our Services",
+    "image": "/images/services/social-media-marketing-hero.webp",
+    "imageAlt": "Creative marketing team collaborating on social media campaigns"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Everything Your Brand Needs to Grow Socially",
+    "subtitle": "From content creation to campaign management, we help your brand build a consistent and engaging presence across social media platforms.",
+    "items": [
+      {
+        "title": "Social Media Strategy",
+        "description": "Create a clear social media roadmap that fits your brand identity and business goals.",
+        "image": "/services/cards/paid-advertising-1.webp"
+      },
+      {
+        "title": "Content Creation & Design",
+        "description": "Create eye-catching graphics, reels, videos, and posts that capture attention.",
+        "image": "/services/cards/paid-advertising-2.webp"
+      },
+      {
+        "title": "Social Media Management",
+        "description": "Manage your social accounts with consistent posting and content scheduling.",
+        "image": "/services/cards/paid-advertising-3.webp"
+      },
+      {
+        "title": "Paid Social Media Advertising",
+        "description": "Run targeted advertising campaigns to reach relevant audiences.",
+        "image": "/services/cards/paid-advertising-4.webp"
+      },
+      {
+        "title": "Audience Engagement",
+        "description": "Build stronger relationships through comments and community interaction.",
+        "image": "/services/cards/paid-advertising-5.webp"
+      },
+      {
+        "title": "Analytics & Reporting",
+        "description": "Track engagement, reach, impressions, and campaign performance.",
+        "image": "/services/cards/paid-advertising-6.webp"
+      }
+    ]
+  },
+  "platforms": {
+    "badge": "Platforms We Work With",
+    "title": "Your Brand. Every Important Platform.",
+    "subtitle": "Connect with your audience across the social platforms that matter to your business.",
+    "items": [
+      {
+        "title": "Instagram",
+        "description": "Visual storytelling and engagement",
+        "icon": "/services/platforms/instagram.webp"
+      },
+      {
+        "title": "Facebook",
+        "description": "Community and brand awareness",
+        "icon": "/services/platforms/facebook.webp"
+      },
+      {
+        "title": "LinkedIn",
+        "description": "Professional brand building",
+        "icon": "/services/platforms/linkedin.webp"
+      },
+      {
+        "title": "YouTube",
+        "description": "Video content and discovery",
+        "icon": "/services/platforms/youtube.webp"
+      },
+      {
+        "title": "Pinterest",
+        "description": "Visual inspiration and discovery",
+        "icon": "/services/platforms/pinterest.webp"
+      },
+      {
+        "title": "X",
+        "description": "Real-time conversations",
+        "icon": "/services/platforms/x.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Social Media Marketing Process",
+    "title": "From Creative Ideas to Meaningful Results",
+    "subtitle": "We follow a strategic process to make your social media presence consistent, engaging, and goal-oriented.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Brand Discovery & Research",
+        "description": "Understand your business, audience, competitors, and social media presence."
+      },
+      {
+        "number": "02",
+        "title": "Strategy & Content Planning",
+        "description": "Develop a content strategy, posting schedule, and campaign direction."
+      },
+      {
+        "number": "03",
+        "title": "Creative Content Production",
+        "description": "Design engaging posts, stories, reels, and other platform-specific content."
+      },
+      {
+        "number": "04",
+        "title": "Publishing & Engagement",
+        "description": "Schedule content, manage publishing, and encourage audience interactions."
+      },
+      {
+        "number": "05",
+        "title": "Performance Tracking",
+        "description": "Analyze results and optimize your social media strategy for improvement."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Your Brand. Every Important Platform.",
+    "subtitle": "Connect with your audience across the social platforms that matter to your business.",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Creative Content",
+        "text": "Visually engaging content that reflects your brand."
+      },
+      {
+        "icon": "Users",
+        "title": "Audience Connection",
+        "text": "Build meaningful relationships through consistent engagement."
+      },
+      {
+        "icon": "BarChart3",
+        "title": "Strategic Campaigns",
+        "text": "Reach relevant audiences with focused advertising strategies."
+      },
+      {
+        "icon": "Cpu",
+        "title": "Performance Insights",
+        "text": "Measure results to improve your social presence."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is social media marketing?",
+      "a": "Social media marketing uses platforms like Instagram, Facebook, and LinkedIn to promote your brand, connect with audiences, and support business growth."
+    },
+    {
+      "q": "02. Which social media platforms should my business use?",
+      "a": "We recommend focusing on the platforms where your ideal customers spend time—such as Instagram and YouTube for visual discovery, or LinkedIn for B2B."
+    },
+    {
+      "q": "03. How often should I post on social media?",
+      "a": "Consistency matters most—typically 3 to 5 quality posts or reels per week paired with active community engagement."
+    },
+    {
+      "q": "04. Do you create social media posts and reels?",
+      "a": "Yes. Our creative team handles copywriting, static graphics, carousels, and short-form reel edits tailored to your brand guidelines."
+    }
+  ],
+  "cta": {
+    "badge": "STAND OUT SOCIALLY",
+    "title": "Let's Make Your Brand Impossible to Ignore.",
+    "subtitle": "Build a stronger social media presence with creative content and strategies designed to connect with your audience.",
+    "button": "Start Your Social Campaign",
+    "buttonHover": "Let's grow"
+  },
+  "title": "Social Media Marketing",
+  "summary": "Build meaningful connections with your audience through creative content, strategic campaigns, and engaging social media experiences that turn followers into customers."
+}

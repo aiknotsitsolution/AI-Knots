@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "AI Technology",
+    "description": "Explore the latest ideas and developments in artificial intelligence, data, and smart technology."
+  },
+  "hero": {
+    "badge": "ARTIFICIAL INTELLIGENCE",
+    "title": "AI Technology",
+    "description": "Explore the latest ideas and developments in artificial intelligence, data, and smart technology."
+  },
+  "fallbackCategories": [
+    "All",
+    "Healthcare Technology",
+    "Data Analysis",
+    "Technology Trends"
+  ],
+  "fallbackArticles": [
+    {
+      "id": 4,
+      "title": "How Artificial Intelligence Is Transforming Businesses",
+      "category": "Technology Trends",
+      "author": "AI Knots Editorial",
+      "date": "Jun 26, 2026",
+      "views": "03",
+      "image": "/blog/01-future-smart-cities.webp",
+      "description": "Discover how artificial intelligence is transforming modern businesses through automation, intelligent decision-making, and innovative digital solutions."
+    },
+    {
+      "id": 1,
+      "title": "Future of Smart Cities",
+      "category": "Technology Trends",
+      "author": "AI Knots Editorial",
+      "date": "Jun 26, 2026",
+      "views": "03",
+      "image": "/blog/02-website-development.webp",
+      "description": "Explore how smart cities leverage connected infrastructure, AI analytics, and sustainable technology to improve urban living."
+    },
+    {
+      "id": 14,
+      "title": "Smart Technology and the Rise of Connected Cities",
+      "category": "Technology Trends",
+      "author": "AI Knots Editorial",
+      "date": "Jun 26, 2026",
+      "views": "03",
+      "image": "/blog/03-smart-city-technology.webp",
+      "description": "Discover how IoT, smart infrastructure, and connected technologies are transforming urban environments into more efficient and sustainable cities."
+    }
+  ]
+}

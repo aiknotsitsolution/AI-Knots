@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "About Us",
+    "description": "Learn about AI KNOTS IT Solution, our mission, vision, core values, leadership team, and how we help businesses grow with practical technology."
+  },
+  "hero": {
+    "badge": "WHO WE ARE",
+    "title": "Technology that moves your business forward.",
+    "subtitle": "AI Knots helps businesses thrive in the digital world through innovative technology, creative thinking, and strategic solutions that simplify processes and strengthen brands.",
+    "heading": "Building Smarter Digital Experiences That Move Businesses Forward with Innovation and Excellence.",
+    "paragraphs": [
+      "At AI Knots, we believe technology should do more than solve problems — it should create opportunities. We bring together innovation, creativity, and technical expertise to help businesses simplify operations, strengthen their digital presence, and achieve their goals. From building powerful digital platforms to developing intelligent business solutions, we focus on creating meaningful technology that delivers lasting value and prepares businesses for tomorrow's ",
+      "We believe every business has unique needs and goals, which is why we emphasize solutions that align with its vision and support its growth."
+    ],
+    "highlight": "ever-changing digital world with confidence and growth.",
+    "closingParagraph": "Our approach brings together creativity and technical expertise to turn challenges into opportunities and ideas into practical solutions. As technology continues to evolve, we remain focused on helping businesses adapt, improve, and move forward. We strive to create solutions that not only meet today's needs but also prepare businesses for tomorrow's ever-changing digital world with confidence and growth.",
+    "image": "/who-we-are.webp",
+    "imageAlt": "AI Knots Team Collaboration"
+  },
+  "whyAiKnots": [
+    {
+      "title": "Tailored Solutions",
+      "desc": "Built around your unique business needs.",
+      "icon": "Lightbulb"
+    },
+    {
+      "title": "Creative Thinking",
+      "desc": "Fresh ideas backed by clear strategy.",
+      "icon": "Brain"
+    },
+    {
+      "title": "Reliable Support",
+      "desc": "Support that continues beyond delivery.",
+      "icon": "Headphones"
+    },
+    {
+      "title": "Connected Expertise",
+      "desc": "Technology, Marketing & Business Solutions.",
+      "icon": "Network"
+    }
+  ],
+  "missionVision": {
+    "badge": "Innovating Today, Inspiring Tomorrow.",
+    "title": "Our Mission & Vision",
+    "subtitle": "Our mission is to simplify business challenges through innovative technology, while our vision is to create a smarter, more connected digital future where businesses can grow, adapt, and succeed with confidence.",
+    "mission": "To empower businesses with practical technology and innovative digital solutions that simplify everyday operations, solve complex challenges, improve efficiency, and create new opportunities for sustainable growth.",
+    "vision": "To become a trusted technology partner, helping businesses embrace innovation, simplify processes, and build a smarter, connected, and digitally empowered future through practical solutions that drive growth and success."
+  },
+  "coreValues": [
+    {
+      "title": "Innovation",
+      "desc": "Embracing new ideas and better ways of working.",
+      "icon": "Lightbulb"
+    },
+    {
+      "title": "Integrity",
+      "desc": "Building relationships through honesty and transparency.",
+      "icon": "ShieldCheck"
+    },
+    {
+      "title": "Collaboration",
+      "desc": "Working closely with clients to achieve shared goals.",
+      "icon": "Users"
+    },
+    {
+      "title": "Excellence",
+      "desc": "Maintaining quality in every detail, every step of the way.",
+      "icon": "Award"
+    },
+    {
+      "title": "Growth",
+      "desc": "Continuously learning, improving, and evolving.",
+      "icon": "TrendingUp"
+    }
+  ],
+  "approachSteps": [
+    {
+      "title": "Understand",
+      "desc": "Learn about your business and its challenges.",
+      "icon": "Brain"
+    },
+    {
+      "title": "Strategize",
+      "desc": "Identify the right approach and technology.",
+      "icon": "FileText"
+    },
+    {
+      "title": "Create",
+      "desc": "Develop solutions that address your needs.",
+      "icon": "RefreshCw"
+    },
+    {
+      "title": "Grow",
+      "desc": "Support improvements as your business evolves.",
+      "icon": "TrendingUp"
+    }
+  ],
+  "leadershipTeam": [
+    {
+      "name": "Ghulam Haider",
+      "title": "Founder",
+      "experience": "15+ Years of Experience",
+      "desc": "A visionary leader with 15+ years of experience in IT and digital transformation.",
+      "avatar": "/leadership/ghulam-haider.webp"
+    },
+    {
+      "name": "Rakesh Nagar",
+      "title": "Chief Executive",
+      "experience": "15+ Years of Experience",
+      "desc": "Strategic leader with over 15 years of experience in driving business growth and innovation.",
+      "avatar": "/leadership/rakesh-nagar.webp"
+    },
+    {
+      "name": "Alquma Jabeen",
+      "title": "Managing Director",
+      "experience": "7+ Years of Experience",
+      "desc": "With over 7 years of expertise in the Banking sector and 3+ years of experience in Business Process Outsourcing (BPO).",
+      "avatar": "/leadership/alquma-jabeen.webp"
+    },
+    {
+      "name": "Azhar Uddin",
+      "title": "Chief Technical",
+      "experience": "7+ Years of Experience",
+      "desc": "Leading technical innovation, architecture, and engineering teams to deliver cutting-edge solutions.",
+      "avatar": "/leadership/azhar-uddin.webp"
+    }
+  ],
+  "cta": {
+    "badge": "LET'S BUILD SOMETHING MEANINGFUL",
+    "title": "Your Next Big Idea Deserves the Right Technology Partner.",
+    "description": "Let's discuss your goals and find the right digital solutions to move your business forward.",
+    "buttonText": "Start a Conversation",
+    "buttonHoverText": "Let's talk",
+    "to": "/contact"
+  }
+}

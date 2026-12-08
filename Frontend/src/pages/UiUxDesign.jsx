@@ -12,9 +12,9 @@ import {
   Workflow,
 } from "lucide-react";
 import PageMeta from "../components/Sections/PageMeta";
-import RollingText from "../components/Animations/RollingText";
+import RollingText from "../components/animations/RollingText";
 import GradientCard from "../components/Cards/GradientCard";
-import { TextSplitReveal, FadeUpReveal } from "../components/Animations";
+import { TextSplitReveal, FadeUpReveal } from "../components/animations";
 import processPathSvg from "../assets/our-design-process.svg?raw";
 
 const services = [

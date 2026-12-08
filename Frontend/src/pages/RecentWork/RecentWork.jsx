@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, ExternalLink, ArrowRight } from "lucide-react";
 import { useGetRecentWorkQuery } from "../../services/api";
-import { RollingText } from "../../components/Animations";
+import { RollingText } from "../../components/animations";
 import { StatusBanner } from "../../components/Cards";
 import { PageMeta } from "../../components/Sections";
 import { WorkGridSkeleton } from "../../components/Skeleton";
 import { getSafeExternalUrl } from "../../utils/helpers";
+import recentWorkPageContent from "../../data/pages/recentWork.json";
 
 export default function RecentWork() {
   const [showAll, setShowAll] = useState(false);
@@ -29,8 +30,8 @@ export default function RecentWork() {
   return (
     <div className="w-full bg-[#f6f7f9]">
       <PageMeta
-        title="Recent Work"
-        description="Explore delivered web platforms, custom business software, branding, and digital growth engagements by AI Knots IT Solution."
+        title={recentWorkPageContent.meta.title}
+        description={recentWorkPageContent.meta.description}
         canonicalPath="/recent-work"
       />
 
@@ -41,17 +42,15 @@ export default function RecentWork() {
           <div className="flex flex-col items-center text-center mb-9 md:mb-10">
             <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
               <ShieldCheck size={16.2} />
-              <span>OUR LATEST PROJECTS</span>
+              <span>{recentWorkPageContent.hero.badge}</span>
             </div>
 
             <h1 className="font-['Manrope'] font-bold text-black mb-4">
-              Our Recent Work
+              {recentWorkPageContent.hero.title}
             </h1>
 
             <p className="font-['Inter'] font-normal text-[#475569] max-w-6xl">
-              Explore some of our recent work, where creativity, technology,
-              and thoughtful solutions come together to address business needs
-              and create meaningful digital experiences.
+              {recentWorkPageContent.hero.description}
             </p>
           </div>
 
@@ -144,25 +143,28 @@ export default function RecentWork() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-5 py-2 rounded-[8.8px] mb-4 font-['Inter'] font-bold text-[12px]">
             <ShieldCheck size={16.2} />
-            <span>LET'S BUILD SOMETHING MEANINGFUL</span>
+            <span>{recentWorkPageContent.cta.badge}</span>
           </div>
 
           {/* Heading */}
           <h2 className="type-section-title font-['Manrope'] font-bold leading-tight mb-5 max-w-4xl">
-            Ready to Start Your Project?
+            {recentWorkPageContent.cta.title}
           </h2>
 
           {/* Description */}
           <p className="type-lead font-['Inter'] font-normal text-gray-700 max-w-3xl mb-10">
-            Let's discuss your goals and find the right digital solutions to move your business forward.
+            {recentWorkPageContent.cta.description}
           </p>
 
           {/* CTA Button */}
           <Link
-            to="/contact"
+            to={recentWorkPageContent.cta.to}
             className="group inline-flex items-center gap-3 bg-[#0b4f4a] hover:bg-[#083a36] text-white font-['Poppins'] font-semibold text-xl px-10 py-5 rounded-[17.6px] shadow-lg transition-all transform hover:-translate-y-0.5"
           >
-            <RollingText text="Start a Conversation" hoverText="Let's talk" />
+            <RollingText
+              text={recentWorkPageContent.cta.buttonText}
+              hoverText={recentWorkPageContent.cta.buttonHoverText}
+            />
             <ArrowRight size={12} />
           </Link>
         </div>

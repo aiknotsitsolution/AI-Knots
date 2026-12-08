@@ -1,0 +1,143 @@
+{
+  "id": "ai-machine-learning",
+  "order": "09",
+  "shortTitle": "AI & Machine Learning",
+  "category": "Enterprise, Cloud & AI",
+  "icon": "Brain",
+  "slug": "ai-machine-learning",
+  "metaTitle": "AI & Machine Learning",
+  "metaDescription": "We develop intelligent AI and machine learning solutions that automate complex processes, uncover valuable insights, and help businesses make smarter, data-driven decisions.",
+  "hero": {
+    "badge": "AI & MACHINE LEARNING",
+    "title": "Make Your Business Smarter with Artificial Intelligence.",
+    "subtitle": "We develop intelligent AI and machine learning solutions that automate complex processes, uncover valuable insights, and help businesses make smarter, data-driven decisions.",
+    "primaryCta": "Explore AI Solutions",
+    "primaryHover": "Start AI project",
+    "secondaryCta": "Discuss Your Project",
+    "image": "/images/services/ai-machine-learning-hero.webp",
+    "imageAlt": "Artificial intelligence and neural network technology visualization"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Intelligent Solutions for a Smarter Future",
+    "subtitle": "From intelligent automation to predictive analytics, we help businesses use AI and machine learning to solve challenges and unlock new opportunities.",
+    "items": [
+      {
+        "title": "AI Chatbot Development",
+        "description": "Build intelligent chatbots that answer queries and assist customers.",
+        "image": "/services/cards/ai-machine-learning-1.webp"
+      },
+      {
+        "title": "Machine Learning Solutions",
+        "description": "Develop models that identify patterns, learn from data, and improve.",
+        "image": "/services/cards/ai-machine-learning-2.webp"
+      },
+      {
+        "title": "AI-Powered Automation",
+        "description": "Automate repetitive tasks and streamline everyday business workflows.",
+        "image": "/services/cards/ai-machine-learning-3.webp"
+      },
+      {
+        "title": "Natural Language Processing",
+        "description": "Enable software to understand, analyze, and process human language.",
+        "image": "/services/cards/ai-machine-learning-4.webp"
+      },
+      {
+        "title": "Computer Vision",
+        "description": "Develop intelligent systems that interpret images, videos, and visual information.",
+        "image": "/services/cards/ai-machine-learning-5.webp"
+      },
+      {
+        "title": "AI Data Analytics",
+        "description": "Transform business data into meaningful insights for informed decision-making.",
+        "image": "/services/cards/ai-machine-learning-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our AI Development Process",
+    "title": "From Data to Intelligent Solutions",
+    "subtitle": "We follow a structured approach to develop AI solutions that address real business challenges and deliver measurable value.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery & Assessment",
+        "description": "Understand your business challenges, objectives, and opportunities for AI."
+      },
+      {
+        "number": "02",
+        "title": "Data Collection & Preparation",
+        "description": "Identify relevant data sources, organize information, and prepare datasets."
+      },
+      {
+        "number": "03",
+        "title": "Model Development",
+        "description": "Design, train, and develop AI or machine learning models."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Validation",
+        "description": "Evaluate model accuracy, performance, reliability, and potential limitations."
+      },
+      {
+        "number": "05",
+        "title": "Deployment & Optimization",
+        "description": "Integrate AI solutions into your workflows and improve performance."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Transform Data Into Your Competitive Advantage.",
+    "subtitle": "We combine intelligent technology with practical business understanding to create AI solutions that improve efficiency and support innovation.",
+    "items": [
+      {
+        "icon": "Brain",
+        "title": "Intelligent Solutions",
+        "text": "AI-powered systems tailored to your business needs."
+      },
+      {
+        "icon": "RefreshCw",
+        "title": "Smarter Automation",
+        "text": "Reduce repetitive tasks and improve operational efficiency."
+      },
+      {
+        "icon": "BarChart3",
+        "title": "Data-Driven Insights",
+        "text": "Discover patterns and support informed decisions."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Continuous Improvement",
+        "text": "Build adaptable solutions that evolve with your business."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is the difference between AI and machine learning?",
+      "a": "AI enables machines to perform tasks that typically require human intelligence, while machine learning is a branch of AI that allows systems to learn patterns from data."
+    },
+    {
+      "q": "02. Can AI be integrated into existing business software?",
+      "a": "Yes. AI assistants, predictive scoring, and automation pipelines can be connected to your existing CRM, ERP, or web platforms via APIs."
+    },
+    {
+      "q": "03. Can AI help automate customer support?",
+      "a": "Yes. Intelligent chatbots and ticket-routing assistants resolve common queries instantly and escalate complex requests with full context."
+    },
+    {
+      "q": "04. Do I need large amounts of data to implement AI?",
+      "a": "Not always. Pre-trained foundation models and transfer learning allow effective solutions even when starting with smaller business datasets."
+    }
+  ],
+  "cta": {
+    "badge": "THE FUTURE STARTS WITH AI",
+    "title": "Ready to Make Your Business More Intelligent?",
+    "subtitle": "Let's turn your ideas into intelligent solutions that automate processes, uncover opportunities, and move your business forward.",
+    "button": "Start Your AI Project",
+    "buttonHover": "Explore AI together"
+  },
+  "title": "AI & Machine Learning",
+  "summary": "We develop intelligent AI and machine learning solutions that automate complex processes, uncover valuable insights, and help businesses make smarter, data-driven decisions."
+}

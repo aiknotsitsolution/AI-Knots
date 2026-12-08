@@ -25,10 +25,10 @@ import
 } from "lucide-react";
 import GradientCard from "../../components/Cards/GradientCard";
 import PlainCard from "../../components/Cards/PlainCard";
-import CountUp from "../../components/Animations/CountUp";
+import CountUp from "../../components/animations/CountUp";
 import HeroPattern from "../../components/Sections/HeroPattern";
 import { PageMeta } from "../../components/Sections";
-import RollingText from "../../components/Animations/RollingText";
+import RollingText from "../../components/animations/RollingText";
 import { homeContent } from "../../data/fallbackData";
 
 // Rotating word data — colors match Figma spec

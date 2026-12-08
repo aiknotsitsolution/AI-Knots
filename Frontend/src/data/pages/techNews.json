@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "Tech News",
+    "description": "Read the latest updates across artificial intelligence, cybersecurity, cloud computing, and modern software."
+  },
+  "hero": {
+    "badge": "UPDATES & INSIGHTS",
+    "title": "Tech News & Innovation Dispatches",
+    "description": "Stay informed with the latest shifts in artificial intelligence, cybersecurity, cloud computing, and modern enterprise software."
+  },
+  "fallbackCategories": [
+    "All",
+    "Healthcare Technology",
+    "Data Analysis",
+    "Technology Trends"
+  ],
+  "fallbackArticles": [
+    {
+      "id": 4,
+      "title": "How Artificial Intelligence Is Transforming Businesses",
+      "category": "Technology Trends",
+      "date": "Jun 26, 2026",
+      "views": "03",
+      "image": "/blog/03-smart-city-technology.webp",
+      "description": "A look at how AI, automation, and connected systems are changing the way modern businesses work."
+    },
+    {
+      "id": 8,
+      "title": "Cybersecurity Challenges in the Digital World",
+      "category": "Technology Trends",
+      "date": "Jun 26, 2026",
+      "views": "03",
+      "image": "/blog/03-smart-city-technology.webp",
+      "description": "Explore modern cybersecurity threats, data protection strategies, and essential security practices for businesses."
+    },
+    {
+      "id": 9,
+      "title": "How Cloud Computing Is Changing Modern IT",
+      "category": "Technology Trends",
+      "date": "Jun 26, 2026",
+      "views": "03",
+      "image": "/blog/03-smart-city-technology.webp",
+      "description": "Discover how cloud computing helps organizations improve scalability and build flexible digital environments."
+    }
+  ]
+}

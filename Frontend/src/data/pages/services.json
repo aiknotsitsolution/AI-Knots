@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Services",
+    "description": "Explore AI Knots IT services across Design, Development, and Digital Marketing: UI/UX Design, Web & Software Development, Mobile Apps, E-Commerce, ERP, Cloud, AI & Machine Learning, SEO, and Paid Advertising."
+  },
+  "hero": {
+    "badge": "OUR SERVICES",
+    "title": "Services built around how your business actually works",
+    "subtitle": "From UI/UX design and custom software engineering to AI automation and full-funnel digital marketing, we bring strategy, delivery, and growth together.",
+    "primaryCtaLabel": "Talk to our team",
+    "primaryCtaHoverLabel": "Start a project",
+    "primaryCtaTo": "/contact",
+    "secondaryCtaLabel": "Browse services",
+    "image": "/images/services/services-hero.webp",
+    "imageAlt": "Design and software engineering team collaborating around a screen in a modern office"
+  },
+  "servicesOverviewCategories": [
+    {
+      "id": "design-identity",
+      "title": "Design & Identity",
+      "description": "User-centered interfaces, high-performing websites, and memorable brand systems built for clarity and conversion."
+    },
+    {
+      "id": "engineering-platforms",
+      "title": "Engineering & Platforms",
+      "description": "Custom software, cross-platform mobile apps, and scalable e-commerce storefronts engineered for reliability."
+    },
+    {
+      "id": "enterprise-cloud-ai",
+      "title": "Enterprise, Cloud & AI",
+      "description": "Tailored ERP platforms, resilient cloud infrastructure, and applied AI systems that automate real workflows."
+    },
+    {
+      "id": "growth-marketing",
+      "title": "Growth & Digital Marketing",
+      "description": "Technical SEO, organic social presence, and targeted paid acquisition designed for measurable ROI."
+    }
+  ]
+}

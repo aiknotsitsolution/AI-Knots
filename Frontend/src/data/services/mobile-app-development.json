@@ -1,0 +1,143 @@
+{
+  "id": "mobile-app-development",
+  "order": "05",
+  "shortTitle": "Mobile App Development",
+  "category": "Engineering & Platforms",
+  "icon": "Smartphone",
+  "slug": "mobile-app-development",
+  "metaTitle": "Mobile Application Development",
+  "metaDescription": "We design and develop feature-rich mobile applications that connect businesses with customers through intuitive interfaces, seamless functionality, and reliable performance.",
+  "hero": {
+    "badge": "MOBILE APPLICATION DEVELOPMENT",
+    "title": "Turning Ideas Into Powerful Mobile Experiences.",
+    "subtitle": "We design and develop feature-rich mobile applications that connect businesses with customers through intuitive interfaces, seamless functionality, and reliable performance.",
+    "primaryCta": "Build Your App",
+    "primaryHover": "Start your app",
+    "secondaryCta": "Explore Our Solutions",
+    "image": "/images/services/mobile-app-development-hero.webp",
+    "imageAlt": "Smartphone displaying a mobile application beside a laptop workspace"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Complete Mobile App Solutions for Every Idea",
+    "subtitle": "From concept and design to development and deployment, we build mobile applications tailored to your business needs.",
+    "items": [
+      {
+        "title": "Android App Development",
+        "description": "Powerful Android applications designed for performance, usability, and flexibility.",
+        "image": "/services/cards/mobile-app-development-1.webp"
+      },
+      {
+        "title": "iOS App Development",
+        "description": "Smooth and engaging iPhone applications built around the Apple ecosystem.",
+        "image": "/services/cards/mobile-app-development-2.webp"
+      },
+      {
+        "title": "Cross-Platform Development",
+        "description": "Efficient applications that deliver consistent experiences across platforms.",
+        "image": "/services/cards/mobile-app-development-3.webp"
+      },
+      {
+        "title": "App UI/UX Design",
+        "description": "User-friendly interfaces and seamless journeys that make interaction simple.",
+        "image": "/services/cards/mobile-app-development-4.webp"
+      },
+      {
+        "title": "E-commerce App Development",
+        "description": "Feature-rich shopping apps that simplify product discovery and online purchases.",
+        "image": "/services/cards/mobile-app-development-5.webp"
+      },
+      {
+        "title": "App Maintenance & Support",
+        "description": "Keep your application updated, secure, and running smoothly.",
+        "image": "/services/cards/mobile-app-development-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Development Process",
+    "title": "From Your First Idea to App Store Launch",
+    "subtitle": "We follow a structured process to transform your concept into a functional and engaging mobile application.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery & Planning",
+        "description": "Understand your app idea, target audience, features, and business objectives."
+      },
+      {
+        "number": "02",
+        "title": "UI/UX Design",
+        "description": "Create user flows, wireframes, and intuitive mobile app interfaces."
+      },
+      {
+        "number": "03",
+        "title": "App Development",
+        "description": "Build application features, integrate APIs, and develop core functionality."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Optimization",
+        "description": "Test usability, performance, compatibility, and application security."
+      },
+      {
+        "number": "05",
+        "title": "Launch & Maintenance",
+        "description": "Prepare your app for deployment and provide ongoing technical support."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Apps Designed Around People. Built for Performance.",
+    "subtitle": "We combine thoughtful design and reliable technology to create mobile experiences that support your business goals.",
+    "items": [
+      {
+        "icon": "Lightbulb",
+        "title": "User-Centric Approach",
+        "text": "Experiences designed around real user needs."
+      },
+      {
+        "icon": "Lock",
+        "title": "Platform Compatibility",
+        "text": "Consistent functionality across mobile devices."
+      },
+      {
+        "icon": "Workflow",
+        "title": "High Performance",
+        "text": "Smooth, responsive, and optimized applications."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Secure Development",
+        "text": "Applications developed with security in mind."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. How much time does it take to develop a mobile app?",
+      "a": "Development time depends on the app's features, complexity, platform, and requirements."
+    },
+    {
+      "q": "02. Can you develop apps for both Android and iOS?",
+      "a": "Yes. We develop native Android and iOS apps as well as cross-platform applications sharing a unified codebase."
+    },
+    {
+      "q": "03. Can you integrate payment gateways and third-party APIs?",
+      "a": "Yes. We integrate payment gateways, maps, analytics, authentication providers, and custom REST/GraphQL APIs."
+    },
+    {
+      "q": "04. Do you provide support after launching the app?",
+      "a": "Yes. We handle store updates, OS compatibility upgrades, bug fixes, and new feature iterations post-launch."
+    }
+  ],
+  "cta": {
+    "badge": "YOUR APP STARTS HERE",
+    "title": "Got an App Idea? Let's Make It Happen.",
+    "subtitle": "Let's transform your vision into a powerful mobile application that delivers meaningful experiences and creates new opportunities for your business.",
+    "button": "Start Your App Project",
+    "buttonHover": "Let's build your app"
+  },
+  "title": "Mobile App Development",
+  "summary": "We design and develop feature-rich mobile applications that connect businesses with customers through intuitive interfaces, seamless functionality, and reliable performance."
+}

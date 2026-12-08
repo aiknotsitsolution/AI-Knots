@@ -17,7 +17,7 @@ import {
   ShoppingBag,
   Smartphone,
 } from "lucide-react";
-import { RollingText, AnimatedNavLink } from "../../components/Animations";
+import { RollingText, AnimatedNavLink } from "../../components/animations";
 import {
   navigationData,
   servicesMegaMenu,

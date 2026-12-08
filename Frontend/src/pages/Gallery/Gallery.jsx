@@ -4,25 +4,9 @@ import { useGetGalleryQuery } from "../../services/api";
 import { PageMeta } from "../../components/Sections";
 import { PageIntro } from "../../components/PageSections";
 import { GalleryGridSkeleton } from "../../components/Skeleton";
+import galleryPageContent from "../../data/pages/gallery.json";
 
-const moments = [
-  {
-    src: "/team/team-lounge.webp",
-    alt: "A team member working in the office lounge",
-  },
-  {
-    src: "/team/team-brainstorm.webp",
-    alt: "Colleagues collaborating around a table",
-  },
-  {
-    src: "/team/designer-working.webp",
-    alt: "A designer working on a laptop",
-  },
-  {
-    src: "/team/design-session.webp",
-    alt: "A creative design session in progress",
-  },
-];
+const moments = galleryPageContent.fallbackMoments;
 
 export default function Gallery() {
   const { data: photos = [], isLoading } = useGetGalleryQuery();
@@ -38,15 +22,15 @@ export default function Gallery() {
   return (
     <div className="w-full bg-white">
       <PageMeta
-        title="Gallery"
-        description="Behind-the-scenes moments, team workshops, and company highlights at AI Knots IT Solution."
+        title={galleryPageContent.meta.title}
+        description={galleryPageContent.meta.description}
         canonicalPath="/gallery"
       />
 
       <PageIntro
-        eyebrow="OUR MOMENTS"
-        title="A Glimpse Into Life at AI Knots."
-        description="Explore the moments, experiences, and collaborations that bring our team, culture, and creativity to life."
+        eyebrow={galleryPageContent.hero.eyebrow}
+        title={galleryPageContent.hero.title}
+        description={galleryPageContent.hero.description}
         Icon={ShieldCheck}
       />
 

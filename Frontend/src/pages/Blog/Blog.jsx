@@ -25,16 +25,11 @@ import {
   CategoryPillsSkeleton,
 } from "../../components/Skeleton";
 import { FALLBACK_POSTS } from "../../data/blogFallbackPosts";
+import blogPageContent from "../../data/pages/blog.json";
 
 const POSTS_PER_PAGE = 6;
 
-const FALLBACK_CATEGORIES = [
-  "All",
-  "Healthcare Technology",
-  "Data Analysis",
-  "Web and Branding",
-  "Technology Trends",
-];
+const FALLBACK_CATEGORIES = blogPageContent.fallbackCategories;
 
 export default function Blog() {
   const dispatch = useDispatch();
@@ -153,8 +148,8 @@ export default function Blog() {
   return (
     <section className="w-full bg-[#f6f7f9]">
       <PageMeta
-        title="Blog"
-        description="Read the latest articles, guides, and insights on technology, digital growth, and innovation from AI Knots IT Solution."
+        title={blogPageContent.meta.title}
+        description={blogPageContent.meta.description}
         canonicalPath="/blog"
       />
 
@@ -163,15 +158,15 @@ export default function Blog() {
         <div className="site-container flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
             <ShieldCheck size={12} />
-            <span>EDITOR'S PICK</span>
+            <span>{blogPageContent.hero.badge}</span>
           </div>
 
           <h1 className="font-['Manrope'] font-bold text-black mb-4">
-            Featured Article
+            {blogPageContent.hero.title}
           </h1>
 
           <p className="font-['Inter'] text-base md:text-[15px] text-[#475569] max-w-[680px] leading-relaxed">
-            We bring together technical expertise and creative thinking to deliver solutions that address business challenges and create new opportunities.
+            {blogPageContent.hero.description}
           </p>
         </div>
       </section>

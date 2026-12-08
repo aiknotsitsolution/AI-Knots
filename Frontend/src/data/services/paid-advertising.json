@@ -1,0 +1,180 @@
+{
+  "id": "paid-advertising",
+  "order": "12",
+  "shortTitle": "Paid Advertising",
+  "category": "Growth & Digital Marketing",
+  "icon": "Megaphone",
+  "slug": "paid-advertising",
+  "metaTitle": "Paid Advertising",
+  "metaDescription": "Make every campaign count with targeted paid advertising strategies designed to increase brand visibility, attract potential customers, and drive meaningful business results.",
+  "hero": {
+    "badge": "Paid Advertising",
+    "title": "Reach the Right Audience. Turn Clicks Into Customers.",
+    "subtitle": "Make every campaign count with targeted paid advertising strategies designed to increase brand visibility, attract potential customers, and drive meaningful business results.",
+    "primaryCta": "Get Started",
+    "primaryHover": "Launch campaign",
+    "secondaryCta": "Explore Our Services",
+    "image": "/images/services/paid-advertising-hero.webp",
+    "imageAlt": "Marketing team planning paid advertising campaign strategy"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Advertising Solutions That Drive Better Results",
+    "subtitle": "From search engine campaigns to social media advertisements, we create targeted advertising strategies that help your business reach the right people at the right time.",
+    "items": [
+      {
+        "title": "Google Search Ads",
+        "description": "Reach customers actively searching for products and services.",
+        "image": "/services/cards/paid-advertising-1.webp"
+      },
+      {
+        "title": "Social Media Ads",
+        "description": "Promote your brand across social platforms with engaging creatives.",
+        "image": "/services/cards/paid-advertising-2.webp"
+      },
+      {
+        "title": "Display Advertising",
+        "description": "Increase brand awareness through visually engaging advertisements.",
+        "image": "/services/cards/paid-advertising-3.webp"
+      },
+      {
+        "title": "Video Advertising",
+        "description": "Capture attention and communicate your brand message through targeted video.",
+        "image": "/services/cards/paid-advertising-4.webp"
+      },
+      {
+        "title": "Remarketing Campaigns",
+        "description": "Reconnect with previous website visitors and interested audiences.",
+        "image": "/services/cards/paid-advertising-5.webp"
+      },
+      {
+        "title": "Campaign Optimization",
+        "description": "Monitor campaign performance and improve targeting and bidding strategies.",
+        "image": "/services/cards/paid-advertising-6.webp"
+      }
+    ]
+  },
+  "platforms": {
+    "badge": "Advertising Platforms",
+    "title": "Put Your Brand Where Your Customers Are.",
+    "subtitle": "Reach potential customers through advertising platforms that match your business objectives and audience.",
+    "items": [
+      {
+        "title": "Google Ads",
+        "description": "Search and display campaigns",
+        "icon": "/services/platforms/google-ads.webp"
+      },
+      {
+        "title": "Meta Ads",
+        "description": "Facebook and Instagram ads",
+        "icon": "/services/platforms/meta-ads.webp"
+      },
+      {
+        "title": "LinkedIn Ads",
+        "description": "Professional audience targeting",
+        "icon": "/services/platforms/linkedin.webp"
+      },
+      {
+        "title": "YouTube Ads",
+        "description": "Video-based advertising",
+        "icon": "/services/platforms/youtube.webp"
+      },
+      {
+        "title": "Microsoft Ads",
+        "description": "Search audience campaigns",
+        "icon": "/services/platforms/microsoft-ads.webp"
+      },
+      {
+        "title": "X Ads",
+        "description": "Promoted posts and real-time reach",
+        "icon": "/services/platforms/x.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Advertising Process",
+    "title": "From Campaign Planning to Better Performance",
+    "subtitle": "Every successful advertising campaign starts with a clear objective and a strategy built around your audience.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Research & Goal Setting",
+        "description": "Understand your business, target audience, competitors, and campaign objectives."
+      },
+      {
+        "number": "02",
+        "title": "Campaign Strategy",
+        "description": "Select the right advertising platforms, keywords, and campaign formats."
+      },
+      {
+        "number": "03",
+        "title": "Ad Creation & Setup",
+        "description": "Develop compelling ad copy, landing pages, and campaign configurations."
+      },
+      {
+        "number": "04",
+        "title": "Campaign Launch",
+        "description": "Launch your campaigns with appropriate targeting and budget allocation."
+      },
+      {
+        "number": "05",
+        "title": "Monitoring & Optimization",
+        "description": "Analyze campaign data and continuously refine performance."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Every Click Optimized for Real Business Return.",
+    "subtitle": "We manage targeting, budgets, creatives, and conversion tracking to turn ad spend into measurable growth.",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Audience Targeting",
+        "text": "Connect your advertisements with relevant audiences."
+      },
+      {
+        "icon": "Wallet",
+        "title": "Budget Management",
+        "text": "Plan and manage advertising spend according to campaign goals."
+      },
+      {
+        "icon": "BarChart3",
+        "title": "Performance Tracking",
+        "text": "Measure clicks, conversions, leads, and campaign metrics."
+      },
+      {
+        "icon": "Sliders",
+        "title": "Optimization",
+        "text": "Improve campaign performance through continuous testing."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is paid advertising?",
+      "a": "Paid advertising involves promoting your business through sponsored placements on search engines, social media platforms, websites, and other digital channels."
+    },
+    {
+      "q": "02. Which advertising platform is best for my business?",
+      "a": "Google Ads excels at capturing high-intent search demand, while Meta and LinkedIn Ads are ideal for audience discovery and B2B targeting."
+    },
+    {
+      "q": "03. How much budget do I need for paid advertising?",
+      "a": "We structure campaigns around your ROI goals—starting with focused test budgets and scaling winning ad sets based on real conversion data."
+    },
+    {
+      "q": "04. How soon can I see advertising results?",
+      "a": "Traffic and initial impressions begin immediately upon launch, with conversion performance refining over the first 2 to 4 weeks of optimization."
+    }
+  ],
+  "cta": {
+    "badge": "MAXIMIZE YOUR AD ROI",
+    "title": "Ready to Make Every Click Count?",
+    "subtitle": "Let's build targeted advertising campaigns that connect your business with the right audience and create opportunities for growth.",
+    "button": "Start Your Ad Campaign",
+    "buttonHover": "Launch ads"
+  },
+  "title": "Paid Advertising",
+  "summary": "Make every campaign count with targeted paid advertising strategies designed to increase brand visibility, attract potential customers, and drive meaningful business results."
+}

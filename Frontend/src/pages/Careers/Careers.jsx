@@ -13,55 +13,23 @@ import { JobApplicationModal } from "../../components/Forms";
 import { PageIntro, SectionIntro } from "../../components/PageSections";
 import { PageMeta } from "../../components/Sections";
 import { GradientCard, StatusBanner } from "../../components/Cards";
-import { RollingText } from "../../components/Animations";
+import { RollingText } from "../../components/animations";
 import { CareersGridSkeleton } from "../../components/Skeleton";
+import careersPageContent from "../../data/pages/careers.json";
 
-const benefits = [
-  {
-    title: "Collaborative Culture",
-    description: "Grow together with a talented, supportive team.",
-    Icon: UsersRound,
-  },
-  {
-    title: "Continuous Learning",
-    description: "Learn new technologies, build skills, and grow professionally.",
-    Icon: Brain,
-  },
-  {
-    title: "Innovation & Creativity",
-    description: "Transform creative ideas into impactful solutions.",
-    Icon: Lightbulb,
-  },
-  {
-    title: "Career Growth",
-    description: "Take on challenges and grow through new opportunities.",
-    Icon: ChartNoAxesColumnIncreasing,
-  },
-];
+const BENEFIT_ICONS = {
+  UsersRound,
+  Brain,
+  Lightbulb,
+  ChartNoAxesColumnIncreasing,
+};
 
-const fallbackOpportunities = [
-  {
-    category: "Design",
-    title: "UI/UX Designer",
-    src: "/team/ideation-workshop.webp",
-    alt: "Team members reviewing user interface sketches",
-    description: "",
-  },
-  {
-    category: "Development",
-    title: "Web Developer",
-    src: "/services/01-custom-software-development.webp",
-    alt: "Developer working on code at a laptop",
-    description: "",
-  },
-  {
-    category: "Marketing",
-    title: "Digital Marketing Executive",
-    src: "/services/04-digital-marketing.webp",
-    alt: "Digital marketing and social media platforms",
-    description: "",
-  },
-];
+const benefits = careersPageContent.benefits.map((item) => ({
+  ...item,
+  Icon: BENEFIT_ICONS[item.icon] || UsersRound,
+}));
+
+const fallbackOpportunities = careersPageContent.fallbackOpportunities;
 
 const opportunityImages = [
   {
@@ -78,38 +46,7 @@ const opportunityImages = [
   },
 ];
 
-const teamPhotos = [
-  {
-    src: "/team/team-lounge.webp",
-    alt: "Team member working from a comfortable office lounge",
-    className: "min-h-[288px] md:min-h-[336px]",
-  },
-  {
-    src: "/team/designer-working.webp",
-    alt: "Designer working at a laptop",
-    className: "min-h-[136px]",
-  },
-  {
-    src: "/team/team-collaboration.webp",
-    alt: "Colleagues collaborating around a laptop",
-    className: "min-h-[136px]",
-  },
-  {
-    src: "/team/developer-working.webp",
-    alt: "Developer working on a laptop",
-    className: "min-h-[136px]",
-  },
-  {
-    src: "/team/office-culture.webp",
-    alt: "A glimpse of the team's everyday work environment",
-    className: "min-h-[136px]",
-  },
-  {
-    src: "/team/ideation-workshop.webp",
-    alt: "Team members sharing ideas in a creative workshop",
-    className: "min-h-[136px]",
-  },
-];
+const teamPhotos = careersPageContent.teamPhotos;
 
 export default function Careers() {
   const { data: jobs = [], isLoading, isError, refetch } = useGetJobsQuery();
@@ -133,15 +70,15 @@ export default function Careers() {
   return (
     <div className="w-full bg-white">
       <PageMeta
-        title="Careers"
-        description="Join AI Knots IT Solution in Bhopal. Explore open engineering, design, sales, and operations roles and apply online."
+        title={careersPageContent.meta.title}
+        description={careersPageContent.meta.description}
         canonicalPath="/careers"
       />
 
       <PageIntro
-        eyebrow="Build Your Future With Us"
-        title="Where Talent Meets Innovation & Opportunity."
-        description="Join a team that turns ideas into intelligent solutions. Explore opportunities to learn, innovate, and make a meaningful impact with AI Knots."
+        eyebrow={careersPageContent.hero.eyebrow}
+        title={careersPageContent.hero.title}
+        description={careersPageContent.hero.description}
         Icon={Sparkles}
         patterned
       />
@@ -149,9 +86,9 @@ export default function Careers() {
       <section className="w-full bg-[#f8fafc] py-16 md:py-20">
         <div className="site-container">
           <SectionIntro
-            eyebrow="WHY AI KNOTS"
-            title="Why Work With Us?"
-            description="We believe great ideas come from curious minds and passionate people. At AI Knots, we create an environment where creativity, collaboration, and continuous learning come together."
+            eyebrow={careersPageContent.whySection.eyebrow}
+            title={careersPageContent.whySection.title}
+            description={careersPageContent.whySection.description}
             Icon={Target}
           />
 
@@ -178,8 +115,8 @@ export default function Careers() {
       <section className="w-full bg-white py-16 md:py-20">
         <div className="site-container">
           <SectionIntro
-            title="Life at AI Knots"
-            description="We bring together different perspectives, skills, and ideas to create better digital experiences and smarter business solutions."
+            title={careersPageContent.lifeSection.title}
+            description={careersPageContent.lifeSection.description}
           />
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5 md:grid-rows-2 md:gap-4">
@@ -203,9 +140,9 @@ export default function Careers() {
       <section className="w-full bg-[#f8fafc] py-16 md:py-20">
         <div className="site-container">
           <SectionIntro
-            eyebrow="OUR CULTURE"
-            title="Explore Career Opportunities"
-            description="We bring together different perspectives, skills, and ideas to create better digital experiences and smarter business solutions."
+            eyebrow={careersPageContent.cultureSection.eyebrow}
+            title={careersPageContent.cultureSection.title}
+            description={careersPageContent.cultureSection.description}
             Icon={UsersRound}
           />
 

@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "cms": "cd .. && npx --yes decap-server"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.1",

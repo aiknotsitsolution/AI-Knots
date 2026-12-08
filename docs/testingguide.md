@@ -104,6 +104,54 @@ Additional checks used during the audit:
 
 ---
 
+## 4.1 Decap CMS Local Testing
+
+Files involved:
+
+| File | Purpose |
+|---|---|
+| `Frontend/public/admin/index.html` | Loads Decap CMS 3.19 |
+| `Frontend/public/admin/config.yml` | Collections + `local_backend: true` for local testing |
+
+Start two terminals:
+
+```bash
+# Terminal 1 - proxy (repo root, no GitHub login needed)
+cd Frontend
+npm run cms
+
+# Terminal 2 - frontend
+cd Frontend
+npm run dev
+```
+
+Open `http://localhost:5173/admin/index.html` (Vite dev does not resolve the `/admin/` directory index; on Vercel `/admin/` works).
+
+Current status: the admin UI and local proxy load, but `config.yml` fails Decap validation:
+
+```
+'collections[0].files[0]' must have required property 'fields'
+'collections[0].files[1]' must have required property 'fields'
+'collections[0].files[2]' must have required property 'fields'
+```
+
+Why: the collections point at raw `.js` modules. Decap file collections require a `fields` schema and a structured format (Markdown/frontmatter, JSON, YAML, TOML). Adding fields blindly would make the CMS rewrite the JS modules and could corrupt them. Content editing is therefore **blocked** until one of these is approved:
+
+1. Move marketing content into JSON/YAML/Markdown files and import them from the JS modules, or
+2. Register a custom Decap formatter that safely parses and serializes the JS modules.
+
+What can already be verified:
+
+1. `/admin/index.html` loads the CMS UI (no GitHub login prompt, local backend).
+2. The proxy runs from the repo root (`npm run cms` -> `cd .. && npx --yes decap-server`) on port 8081.
+3. Config validation errors are shown in the UI.
+
+Caveats:
+
+- `local_backend` only works while the proxy runs on localhost; deployments use the GitHub backend, which needs GitHub OAuth.
+- Do not add placeholder `fields` just to make the CMS open - saving would rewrite the JS files.
+- Do not commit test content changes made through the CMS.
+
 ## 5. Using the Excel Workbook
 
 ### Tab 1 - User Testing (128 cases)

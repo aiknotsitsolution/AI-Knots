@@ -1,0 +1,143 @@
+{
+  "id": "custom-erp-software",
+  "order": "07",
+  "shortTitle": "Custom ERP Software",
+  "category": "Enterprise, Cloud & AI",
+  "icon": "Database",
+  "slug": "custom-erp-software",
+  "metaTitle": "Custom ERP Software",
+  "metaDescription": "We develop intelligent ERP solutions that bring your business operations together, simplify customer management, automate workflows, and give you better control over everyday processes.",
+  "hero": {
+    "badge": "CUSTOM ERP SOFTWARE",
+    "title": "Manage Smarter. Connect Everything. Grow Faster.",
+    "subtitle": "We develop intelligent ERP solutions that bring your business operations together, simplify customer management, automate workflows, and give you better control over everyday processes.",
+    "primaryCta": "Build Your ERP Solution",
+    "primaryHover": "Start ERP project",
+    "secondaryCta": "Explore Our Solutions",
+    "image": "/images/services/custom-erp-software-hero.webp",
+    "imageAlt": "Business operations team reviewing ERP workflows on laptops"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "One Platform. Complete Business Control.",
+    "subtitle": "Manage your business operations with integrated ERP solutions designed to improve efficiency, strengthen customer relationships, and simplify decision-making.",
+    "items": [
+      {
+        "title": "Customer Relationship",
+        "description": "Organize customer information, track interactions, and manage relationships.",
+        "image": "/services/cards/custom-erp-software-1.webp"
+      },
+      {
+        "title": "Inventory Management",
+        "description": "Monitor stock levels, manage product information, and streamline inventory.",
+        "image": "/services/cards/custom-erp-software-2.webp"
+      },
+      {
+        "title": "Sales & Order Management",
+        "description": "Track sales activities, manage orders, and simplify the complete sales process.",
+        "image": "/services/cards/custom-erp-software-3.webp"
+      },
+      {
+        "title": "Employee Management",
+        "description": "Manage employee records, attendance, roles, and internal workflows efficiently.",
+        "image": "/services/cards/custom-erp-software-4.webp"
+      },
+      {
+        "title": "Financial Management",
+        "description": "Organize financial records, invoices, expenses, and business transactions.",
+        "image": "/services/cards/custom-erp-software-5.webp"
+      },
+      {
+        "title": "Reports & Analytics",
+        "description": "Access meaningful business insights and informed decisions with real-time reports.",
+        "image": "/services/cards/custom-erp-software-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Development Process",
+    "title": "From Business Complexity to Complete Control",
+    "subtitle": "We follow a structured approach to develop ERP systems that align with your business operations and long-term goals.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Business Analysis",
+        "description": "Understand your workflows, operational challenges, and business requirements."
+      },
+      {
+        "number": "02",
+        "title": "System Planning",
+        "description": "Define ERP modules, user roles, integrations, and system architecture."
+      },
+      {
+        "number": "03",
+        "title": "UI/UX & Development",
+        "description": "Design intuitive dashboards and develop integrated ERP functionalities."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Integration",
+        "description": "Validate workflows, data accuracy, security, and system performance."
+      },
+      {
+        "number": "05",
+        "title": "Deployment & Support",
+        "description": "Launch your ERP system and provide ongoing maintenance."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Bring Your Entire Business Into One Connected System.",
+    "subtitle": "We build practical ERP solutions that connect teams, simplify daily operations, and provide greater visibility into your business.",
+    "items": [
+      {
+        "icon": "GitBranch",
+        "title": "Customized Modules",
+        "text": "Features tailored to your business processes."
+      },
+      {
+        "icon": "Workflow",
+        "title": "Workflow Automation",
+        "text": "Reduce repetitive tasks and improve efficiency."
+      },
+      {
+        "icon": "Database",
+        "title": "Centralized Data",
+        "text": "Keep important business information organized."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Scalable Solutions",
+        "text": "Adapt your ERP system as your business grows."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is ERP software?",
+      "a": "ERP (Enterprise Resource Planning) software integrates core operations like CRM, inventory, sales, HR, and finance into one unified platform."
+    },
+    {
+      "q": "02. Can ERP software be customized for my business?",
+      "a": "Yes. Every module, role permission, approval flow, and report can be tailored around your exact operational structure."
+    },
+    {
+      "q": "03. Can ERP integrate with existing business systems?",
+      "a": "Yes. We connect your ERP with existing accounting tools, payment systems, e-commerce stores, and third-party APIs."
+    },
+    {
+      "q": "04. Is ERP software suitable for small businesses?",
+      "a": "Yes. Modular custom ERP allows growing teams to start with essential modules and expand as operations scale."
+    }
+  ],
+  "cta": {
+    "badge": "SIMPLIFY YOUR BUSINESS OPERATIONS",
+    "title": "One Business. One Connected System. Endless Possibilities.",
+    "subtitle": "Let's build an ERP solution that brings your operations together and gives your business the clarity and control it needs to grow.",
+    "button": "Discuss Your ERP Project",
+    "buttonHover": "Plan your ERP"
+  },
+  "title": "Custom ERP Software",
+  "summary": "We develop intelligent ERP solutions that bring your business operations together, simplify customer management, automate workflows, and give you better control over everyday processes."
+}

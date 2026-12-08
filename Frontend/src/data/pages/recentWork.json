@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Recent Work",
+    "description": "Explore delivered web platforms, custom business software, branding, and digital growth engagements by AI Knots IT Solution."
+  },
+  "hero": {
+    "badge": "OUR LATEST PROJECTS",
+    "title": "Our Recent Work",
+    "description": "Explore some of our recent work, where creativity, technology, and thoughtful solutions come together to address business needs and create meaningful digital experiences."
+  },
+  "cta": {
+    "badge": "LET'S BUILD SOMETHING MEANINGFUL",
+    "title": "Ready to Start Your Project?",
+    "description": "Let's discuss your goals and find the right digital solutions to move your business forward.",
+    "buttonText": "Start a Conversation",
+    "buttonHoverText": "Let's talk",
+    "to": "/contact"
+  }
+}

@@ -20,12 +20,13 @@ import {
   Sparkles,
 } from "lucide-react";
 import PageMeta from "../../components/Sections/PageMeta";
-import Reveal from "../../components/Animations/Reveal";
-import RollingText from "../../components/Animations/RollingText";
-import { TextSplitReveal } from "../../components/Animations";
+import Reveal from "../../components/animations/Reveal";
+import RollingText from "../../components/animations/RollingText";
+import { TextSplitReveal } from "../../components/animations";
 import GradientCard from "../../components/Cards/GradientCard";
 import { servicesMegaMenu } from "../../data/navigationData";
 import { servicePages } from "../../data/servicePages";
+import servicesPageContent from "../../data/pages/services.json";
 
 const iconMap = {
   Figma,
@@ -119,15 +120,15 @@ export default function Services() {
   return (
     <div className="w-full bg-[#f6f7f9]">
       <PageMeta
-        title="Services"
-        description="Explore AI Knots IT services across Design, Development, and Digital Marketing: UI/UX Design, Web & Software Development, Mobile Apps, E-Commerce, ERP, Cloud, AI & Machine Learning, SEO, and Paid Advertising."
+        title={servicesPageContent.meta.title}
+        description={servicesPageContent.meta.description}
       />
 
       {/* HERO SECTION */}
       <section className="uiux-hero relative isolate flex min-h-[560px] items-center overflow-hidden md:min-h-[620px]">
         <img
-          src="/images/services/services-hero.webp"
-          alt="Design and software engineering team collaborating around a screen in a modern office"
+          src={servicesPageContent.hero.image}
+          alt={servicesPageContent.hero.imageAlt}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -138,11 +139,11 @@ export default function Services() {
           <div className="mx-auto max-w-[1060px] text-center text-black">
             <p className="uiux-hero-badge mb-7 inline-flex items-center gap-2.5 rounded-[8.8px] bg-[rgba(15,118,110,0.2)] px-5 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b4f4a]">
               <ShieldCheck size={17} className="text-[#0b4f4a]" aria-hidden="true" />
-              <span>OUR SERVICES</span>
+              <span>{servicesPageContent.hero.badge}</span>
             </p>
             <TextSplitReveal
               as="h1"
-              text="Services built around how your business actually works"
+              text={servicesPageContent.hero.title}
               split="words"
               trigger="load"
               delay={100}
@@ -152,7 +153,7 @@ export default function Services() {
             />
             <TextSplitReveal
               as="p"
-              text="From UI/UX design and custom software engineering to AI automation and full-funnel digital marketing, we bring strategy, delivery, and growth together."
+              text={servicesPageContent.hero.subtitle}
               split="words"
               trigger="load"
               delay={220}
@@ -162,17 +163,20 @@ export default function Services() {
             />
             <div className="uiux-hero-actions mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
-                to="/contact"
+                to={servicesPageContent.hero.primaryCtaTo}
                 className="group inline-flex items-center gap-2 rounded-[18px] bg-[#0b4f4a] px-7 py-3.5 font-['Poppins'] font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#083a36]"
               >
-                <RollingText text="Talk to our team" hoverText="Start a project" />
+                <RollingText
+                  text={servicesPageContent.hero.primaryCtaLabel}
+                  hoverText={servicesPageContent.hero.primaryCtaHoverLabel}
+                />
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <a
                 href="#service-list"
                 className="inline-flex items-center gap-2 rounded-[18px] border-2 border-[#0b4f4a] bg-white/55 px-7 py-3.5 font-['Poppins'] font-semibold text-[#0b4f4a] transition-colors hover:bg-[#0b4f4a] hover:text-white"
               >
-                Browse services
+                {servicesPageContent.hero.secondaryCtaLabel}
               </a>
             </div>
           </div>

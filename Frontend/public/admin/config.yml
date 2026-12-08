@@ -1,3 +1,7 @@
+# Local testing only: `npm run cms` + `npm run dev`, then open http://localhost:5173/admin
+# The GitHub backend is still used on deployments.
+local_backend: true
+
 backend:
   name: github
   branch: master
@@ -6,15 +10,828 @@ media_folder: "Frontend/public/uploads"
 public_folder: "/uploads"
 
 collections:
-  - name: "marketing"
-    label: "Marketing Pages"
+  - name: "site_config"
+    label: "Site Configuration"
     files:
-      - label: "Site Configuration"
-        name: "site_config"
-        file: "Frontend/src/constants/siteConfig.js"
-      - label: "Home, About & Legal Content"
-        name: "fallback_data"
-        file: "Frontend/src/data/fallbackData.js"
-      - label: "Services Catalog"
-        name: "services_data"
-        file: "Frontend/src/data/servicesData.js"
+      - label: "Global Settings & Branding"
+        name: "site_config_file"
+        file: "Frontend/src/data/siteConfig.json"
+        fields:
+          - { label: "Brand Name", name: "brandName", widget: "string" }
+          - { label: "Short Brand Name", name: "shortBrandName", widget: "string" }
+          - { label: "Light Theme Logo", name: "logo", widget: "string" }
+          - { label: "Dark Theme Logo", name: "darkLogo", widget: "string" }
+          - { label: "Default SEO Title", name: "defaultTitle", widget: "string" }
+          - { label: "Default SEO Description", name: "defaultDescription", widget: "text" }
+          - { label: "Footer Tagline", name: "footerTagline", widget: "text" }
+          - { label: "Footer Heading", name: "footerHeading", widget: "string" }
+          - label: "Contact Details"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Address", name: "address", widget: "text" }
+              - { label: "Google Maps URL", name: "mapsUrl", widget: "string" }
+              - { label: "Google Maps Embed URL", name: "mapsEmbedUrl", widget: "string" }
+              - { label: "Phone Display", name: "phoneDisplay", widget: "string" }
+              - { label: "Phone Link", name: "phoneHref", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Email Link", name: "emailHref", widget: "string" }
+              - { label: "WhatsApp URL", name: "whatsappUrl", widget: "string" }
+              - label: "Working Hours"
+                name: "workingHours"
+                widget: "list"
+                field: { label: "Schedule Line", name: "line", widget: "string" }
+          - label: "Social Links"
+            name: "socialLinks"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "URL", name: "href", widget: "string" }
+              - { label: "Icon Path", name: "icon", widget: "string" }
+              - { label: "Hover Class", name: "hoverClass", widget: "string", required: false }
+
+  - name: "navigation"
+    label: "Navigation & Menus"
+    files:
+      - label: "Navbar, Footer & Mega Menu"
+        name: "navigation_file"
+        file: "Frontend/src/data/navigationData.json"
+        fields:
+          - label: "Services Mega Menu"
+            name: "servicesMegaMenu"
+            widget: "list"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Path", name: "path", widget: "string" }
+                  - { label: "Icon", name: "icon", widget: "string" }
+          - label: "Navigation Links"
+            name: "navigationData"
+            widget: "object"
+            fields:
+              - label: "Main Header Links"
+                name: "mainLinks"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Path", name: "path", widget: "string" }
+                  - { label: "Has Dropdown", name: "hasDropdown", widget: "boolean", required: false }
+                  - { label: "Is Mega Menu", name: "isMegaMenu", widget: "boolean", required: false }
+                  - label: "Sub Items"
+                    name: "subItems"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Name", name: "name", widget: "string" }
+                      - { label: "Path", name: "path", widget: "string" }
+              - label: "Footer Quick Links"
+                name: "footerQuickLinks"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Path", name: "path", widget: "string" }
+              - label: "Footer Legal Links"
+                name: "legalLinks"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Path", name: "path", widget: "string" }
+
+  - name: "home_page"
+    label: "Home Page"
+    files:
+      - label: "Home Page Content"
+        name: "home_content"
+        file: "Frontend/src/data/homeContent.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Headline Prefix", name: "prefix", widget: "string" }
+              - label: "Rotating Words"
+                name: "rotatingWords"
+                widget: "list"
+                fields:
+                  - { label: "Text", name: "text", widget: "string" }
+                  - { label: "Color", name: "color", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - label: "Primary CTA"
+                name: "primaryCta"
+                widget: "object"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Hover Label", name: "hoverLabel", widget: "string", required: false }
+                  - { label: "Route", name: "to", widget: "string" }
+              - label: "Secondary CTA"
+                name: "secondaryCta"
+                widget: "object"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Route", name: "to", widget: "string" }
+              - { label: "Dashboard Image", name: "dashboardImage", widget: "string" }
+              - { label: "Dashboard Image Alt", name: "dashboardAlt", widget: "string" }
+              - label: "Feature Cards"
+                name: "featureCards"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+          - label: "Who We Are"
+            name: "whoWeAre"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Lead", name: "lead", widget: "text" }
+              - { label: "Heading", name: "heading", widget: "text" }
+              - { label: "Body Prefix", name: "bodyPrefix", widget: "text" }
+              - { label: "Body Highlight", name: "bodyHighlight", widget: "string" }
+              - { label: "CTA Label", name: "ctaLabel", widget: "string" }
+              - { label: "CTA Route", name: "ctaTo", widget: "string" }
+              - { label: "Image", name: "image", widget: "string" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+          - label: "Automation Section"
+            name: "automation"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Has Sparkle", name: "hasSparkle", widget: "boolean", required: false }
+              - label: "Stats"
+                name: "stats"
+                widget: "list"
+                fields:
+                  - { label: "Value", name: "value", widget: "string" }
+                  - { label: "Label", name: "label", widget: "string" }
+          - label: "Why Choose AI Knots"
+            name: "whyChoose"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string", required: false }
+                  - { label: "Is SEO Icon", name: "isSeoIcon", widget: "boolean", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+              - label: "Featured Row"
+                name: "featuredRow"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+          - label: "Industries Section"
+            name: "industries"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Number", name: "number", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+          - label: "Benefits Section"
+            name: "benefits"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+          - label: "Process Section"
+            name: "process"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                fields:
+                  - { label: "Number", name: "number", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Client Name", name: "name", widget: "string" }
+                  - { label: "Avatar", name: "avatar", widget: "string" }
+                  - { label: "Quote", name: "quote", widget: "text" }
+          - label: "FAQs"
+            name: "faqs"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Question", name: "q", widget: "string" }
+                  - { label: "Answer", name: "a", widget: "text" }
+
+  - name: "about_page"
+    label: "About Page"
+    files:
+      - label: "About Page Content"
+        name: "about_content"
+        file: "Frontend/src/data/aboutContent.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Heading", name: "heading", widget: "text" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                field: { label: "Paragraph", name: "paragraph", widget: "text" }
+              - { label: "Highlight", name: "highlight", widget: "string" }
+              - { label: "Closing Paragraph", name: "closingParagraph", widget: "text" }
+              - { label: "Image", name: "image", widget: "string" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+          - label: "Why AI Knots"
+            name: "whyAiKnots"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string" }
+          - label: "Mission & Vision"
+            name: "missionVision"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Mission", name: "mission", widget: "text" }
+              - { label: "Vision", name: "vision", widget: "text" }
+          - label: "Core Values"
+            name: "coreValues"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string" }
+          - label: "Approach Steps"
+            name: "approachSteps"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string" }
+          - label: "Leadership Team"
+            name: "leadershipTeam"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Experience", name: "experience", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Avatar", name: "avatar", widget: "string" }
+          - label: "CTA Section"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Button Text", name: "buttonText", widget: "string" }
+              - { label: "Button Hover Text", name: "buttonHoverText", widget: "string", required: false }
+              - { label: "Route", name: "to", widget: "string" }
+
+  - name: "services_page"
+    label: "Services Page"
+    files:
+      - label: "Services Overview & Categories"
+        name: "services_overview"
+        file: "Frontend/src/data/pages/services.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Primary CTA Label", name: "primaryCtaLabel", widget: "string" }
+              - { label: "Primary CTA Hover Label", name: "primaryCtaHoverLabel", widget: "string" }
+              - { label: "Primary CTA Route", name: "primaryCtaTo", widget: "string" }
+              - { label: "Secondary CTA Label", name: "secondaryCtaLabel", widget: "string" }
+              - { label: "Hero Image", name: "image", widget: "string" }
+              - { label: "Hero Image Alt", name: "imageAlt", widget: "string" }
+          - label: "Service Categories"
+            name: "servicesOverviewCategories"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  - name: "services"
+    label: "Service Detail Pages"
+    label_singular: "Service"
+    folder: "Frontend/src/data/services"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "slug"
+    summary: "{{order}} — {{title}} ({{category}})"
+    fields:
+      - { label: "ID", name: "id", widget: "string" }
+      - { label: "Order", name: "order", widget: "string" }
+      - { label: "Short Title", name: "shortTitle", widget: "string" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "string" }
+      - { label: "Icon", name: "icon", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Meta Title", name: "metaTitle", widget: "string" }
+      - { label: "Meta Description", name: "metaDescription", widget: "text" }
+      - label: "Hero Section"
+        name: "hero"
+        widget: "object"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Badge Icon", name: "badgeIcon", widget: "string", required: false }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Primary CTA", name: "primaryCta", widget: "string" }
+          - { label: "Primary Hover", name: "primaryHover", widget: "string", required: false }
+          - { label: "Secondary CTA", name: "secondaryCta", widget: "string" }
+          - { label: "Image", name: "image", widget: "string" }
+          - { label: "Image Alt", name: "imageAlt", widget: "string" }
+      - label: "Offers Section"
+        name: "offers"
+        widget: "object"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - label: "Offer Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Image", name: "image", widget: "string" }
+              - { label: "Alt", name: "alt", widget: "string", required: false }
+      - label: "Creative Showcase Section"
+        name: "showcase"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Badge", name: "badge", widget: "string", required: false }
+          - { label: "Title", name: "title", widget: "string", required: false }
+          - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
+      - label: "Platforms Section"
+        name: "platforms"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Badge", name: "badge", widget: "string", required: false }
+          - { label: "Title", name: "title", widget: "string", required: false }
+          - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
+          - label: "Platform Items"
+            name: "items"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string" }
+      - label: "Process Section"
+        name: "process"
+        widget: "object"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - label: "Steps"
+            name: "steps"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+      - label: "Benefits Section"
+        name: "benefits"
+        widget: "object"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Layout", name: "layout", widget: "string", required: false }
+          - label: "Benefit Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Icon", name: "icon", widget: "string", required: false }
+              - { label: "Is SEO Icon", name: "isSeoIcon", widget: "boolean", required: false }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+      - label: "FAQs"
+        name: "faqs"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Question", name: "q", widget: "string" }
+          - { label: "Answer", name: "a", widget: "text" }
+      - label: "CTA Section"
+        name: "cta"
+        widget: "object"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Button", name: "button", widget: "string" }
+          - { label: "Button Hover", name: "buttonHover", widget: "string", required: false }
+
+  - name: "recent_work_page"
+    label: "Recent Work Page"
+    files:
+      - label: "Recent Work Page Content"
+        name: "recent_work_content"
+        file: "Frontend/src/data/pages/recentWork.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Header Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "CTA Section"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Button Text", name: "buttonText", widget: "string" }
+              - { label: "Button Hover Text", name: "buttonHoverText", widget: "string", required: false }
+              - { label: "Route", name: "to", widget: "string" }
+
+  - name: "ai_technology_page"
+    label: "AI Technology Page"
+    files:
+      - label: "AI Technology Page Content"
+        name: "ai_technology_content"
+        file: "Frontend/src/data/pages/aiTechnology.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Header Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Fallback Categories"
+            name: "fallbackCategories"
+            widget: "list"
+            field: { label: "Category", name: "category", widget: "string" }
+          - label: "Fallback Articles"
+            name: "fallbackArticles"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "number", value_type: "int" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Author", name: "author", widget: "string" }
+              - { label: "Date", name: "date", widget: "string" }
+              - { label: "Views", name: "views", widget: "string" }
+              - { label: "Image", name: "image", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  - name: "tech_news_page"
+    label: "Tech News Page"
+    files:
+      - label: "Tech News Page Content"
+        name: "tech_news_content"
+        file: "Frontend/src/data/pages/techNews.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Header Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Fallback Categories"
+            name: "fallbackCategories"
+            widget: "list"
+            field: { label: "Category", name: "category", widget: "string" }
+          - label: "Fallback Articles"
+            name: "fallbackArticles"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "number", value_type: "int" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Date", name: "date", widget: "string" }
+              - { label: "Views", name: "views", widget: "string" }
+              - { label: "Image", name: "image", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  - name: "blog_page"
+    label: "Blog Page"
+    files:
+      - label: "Blog Page Settings"
+        name: "blog_settings"
+        file: "Frontend/src/data/pages/blog.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Header Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Fallback Categories"
+            name: "fallbackCategories"
+            widget: "list"
+            field: { label: "Category", name: "category", widget: "string" }
+      - label: "Fallback Blog Posts"
+        name: "blog_fallback_posts"
+        file: "Frontend/src/data/blogFallbackPosts.json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "number", value_type: "int" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Author", name: "author", widget: "string" }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Views", name: "views", widget: "string" }
+              - { label: "Image", name: "image", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  - name: "careers_page"
+    label: "Careers Page"
+    files:
+      - label: "Careers Page Content"
+        name: "careers_content"
+        file: "Frontend/src/data/pages/careers.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Why Work With Us Section"
+            name: "whySection"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Benefits"
+            name: "benefits"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string" }
+          - label: "Life at AI Knots Section"
+            name: "lifeSection"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Team Photos"
+            name: "teamPhotos"
+            widget: "list"
+            fields:
+              - { label: "Image Path", name: "src", widget: "string" }
+              - { label: "Alt Text", name: "alt", widget: "string" }
+              - { label: "Class Name", name: "className", widget: "string", required: false }
+          - label: "Culture & Opportunities Section"
+            name: "cultureSection"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Fallback Opportunities"
+            name: "fallbackOpportunities"
+            widget: "list"
+            fields:
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Image Path", name: "src", widget: "string" }
+              - { label: "Alt Text", name: "alt", widget: "string" }
+              - { label: "Description", name: "description", widget: "text", required: false }
+
+  - name: "gallery_page"
+    label: "Gallery Page"
+    files:
+      - label: "Gallery Page Content"
+        name: "gallery_content"
+        file: "Frontend/src/data/pages/gallery.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Fallback Moments"
+            name: "fallbackMoments"
+            widget: "list"
+            fields:
+              - { label: "Image Path", name: "src", widget: "string" }
+              - { label: "Alt Text", name: "alt", widget: "string" }
+
+  - name: "contact_page"
+    label: "Contact Page"
+    files:
+      - label: "Contact Page Content"
+        name: "contact_content"
+        file: "Frontend/src/data/pages/contact.json"
+        fields:
+          - label: "SEO Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Banner Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Form Section"
+            name: "form"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subheading", name: "subheading", widget: "text" }
+              - { label: "Submit Button Label", name: "submitLabel", widget: "string" }
+          - label: "Contact Information"
+            name: "info"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Address", name: "address", widget: "text" }
+              - { label: "Google Maps URL", name: "mapsUrl", widget: "string" }
+              - { label: "Google Maps Embed URL", name: "mapsEmbedUrl", widget: "string" }
+              - { label: "Phone Display", name: "phoneDisplay", widget: "string" }
+              - { label: "Phone Link", name: "phoneHref", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Email Link", name: "emailHref", widget: "string" }
+              - label: "Working Hours"
+                name: "workingHours"
+                widget: "list"
+                field: { label: "Schedule Line", name: "line", widget: "string" }
+
+  - name: "legal_pages"
+    label: "Legal Pages"
+    files:
+      - label: "Privacy Policy"
+        name: "privacy"
+        file: "Frontend/src/data/legal/privacy.json"
+        fields:
+          - { label: "Meta Title", name: "metaTitle", widget: "string" }
+          - { label: "Meta Description", name: "metaDescription", widget: "text" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Effective Date", name: "effectiveDate", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "text" }
+      - label: "Terms of Service"
+        name: "terms"
+        file: "Frontend/src/data/legal/terms.json"
+        fields:
+          - { label: "Meta Title", name: "metaTitle", widget: "string" }
+          - { label: "Meta Description", name: "metaDescription", widget: "text" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Effective Date", name: "effectiveDate", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "text" }
+      - label: "Cookie Policy"
+        name: "cookies"
+        file: "Frontend/src/data/legal/cookies.json"
+        fields:
+          - { label: "Meta Title", name: "metaTitle", widget: "string" }
+          - { label: "Meta Description", name: "metaDescription", widget: "text" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Effective Date", name: "effectiveDate", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "text" }

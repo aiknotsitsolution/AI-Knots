@@ -1,0 +1,143 @@
+{
+  "id": "cloud-service",
+  "order": "08",
+  "shortTitle": "Cloud Service",
+  "category": "Enterprise, Cloud & AI",
+  "icon": "Cloud",
+  "slug": "cloud-service",
+  "metaTitle": "Cloud Services & Solutions",
+  "metaDescription": "We help businesses move, manage, and scale their digital infrastructure with flexible cloud solutions designed for better performance, accessibility, and operational efficiency.",
+  "hero": {
+    "badge": "CLOUD SERVICES & SOLUTIONS",
+    "title": "Power Your Business with Smarter Cloud Solutions.",
+    "subtitle": "We help businesses move, manage, and scale their digital infrastructure with flexible cloud solutions designed for better performance, accessibility, and operational efficiency.",
+    "primaryCta": "Explore Cloud Solutions",
+    "primaryHover": "Talk cloud strategy",
+    "secondaryCta": "Discuss Your Project",
+    "image": "/images/services/cloud-service-hero.webp",
+    "imageAlt": "Modern cloud computing data center infrastructure"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Everything You Need to Move, Manage & Scale",
+    "subtitle": "From cloud migration to infrastructure management, we provide solutions that help businesses operate efficiently in a connected digital environment.",
+    "items": [
+      {
+        "title": "Cloud Migration",
+        "description": "Move your applications, data, and business systems to the cloud.",
+        "image": "/services/cards/cloud-service-1.webp"
+      },
+      {
+        "title": "Cloud Hosting",
+        "description": "Host websites and applications on flexible cloud infrastructure.",
+        "image": "/services/cards/cloud-service-2.webp"
+      },
+      {
+        "title": "Cloud Storage & Backup",
+        "description": "Store, organize, and back up important business data with cloud-based solutions.",
+        "image": "/services/cards/cloud-service-3.webp"
+      },
+      {
+        "title": "Cloud Security",
+        "description": "Protect cloud environments with access controls and security configurations.",
+        "image": "/services/cards/cloud-service-4.webp"
+      },
+      {
+        "title": "Cloud Infrastructure Management",
+        "description": "Monitor and manage cloud resources to maintain reliable and efficient operations.",
+        "image": "/services/cards/cloud-service-5.webp"
+      },
+      {
+        "title": "Cloud Optimization",
+        "description": "Improve resource utilization, manage infrastructure costs, and support growth.",
+        "image": "/services/cards/cloud-service-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Cloud Implementation Process",
+    "title": "From Traditional Infrastructure to Cloud-Powered Operations",
+    "subtitle": "We follow a structured approach to make your cloud transition smooth, secure, and aligned with your business objectives.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Assessment & Discovery",
+        "description": "Evaluate your current infrastructure, applications, data, and cloud requirements."
+      },
+      {
+        "number": "02",
+        "title": "Cloud Strategy & Planning",
+        "description": "Choose suitable cloud platforms, architecture, and deployment strategies."
+      },
+      {
+        "number": "03",
+        "title": "Migration & Implementation",
+        "description": "Move workloads and configure cloud infrastructure based on your needs."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Security",
+        "description": "Validate application performance, data integrity, access controls, and security."
+      },
+      {
+        "number": "05",
+        "title": "Monitoring & Optimization",
+        "description": "Monitor cloud resources and improve performance, reliability, and efficiency."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Reliable Infrastructure. Limitless Possibilities.",
+    "subtitle": "We help businesses build and manage cloud environments that support better collaboration, operational continuity, and long-term growth.",
+    "items": [
+      {
+        "icon": "Server",
+        "title": "Flexible Infrastructure",
+        "text": "Adapt cloud resources to changing business needs."
+      },
+      {
+        "icon": "Lock",
+        "title": "Security Focused",
+        "text": "Protect business data with appropriate security controls."
+      },
+      {
+        "icon": "Activity",
+        "title": "Reliable Performance",
+        "text": "Maintain efficient and dependable cloud operations."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Scalable Solutions",
+        "text": "Support business growth with adaptable infrastructure."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What are cloud services?",
+      "a": "Cloud services provide computing resources such as storage, servers, databases, and software over the internet."
+    },
+    {
+      "q": "02. Can you migrate my existing business systems to the cloud?",
+      "a": "Yes. We plan and execute phased migrations with minimal downtime and full data validation."
+    },
+    {
+      "q": "03. Is cloud storage secure?",
+      "a": "Yes. When configured with encryption, role-based access controls, firewalls, and automated backups, cloud environments offer strong protection."
+    },
+    {
+      "q": "04. Can cloud infrastructure grow with my business?",
+      "a": "Yes. Cloud resources can scale up or down automatically to match traffic spikes and long-term business expansion."
+    }
+  ],
+  "cta": {
+    "badge": "MOVE FORWARD WITH CLOUD",
+    "title": "Ready to Take Your Business to the Cloud?",
+    "subtitle": "Let's build a flexible and reliable cloud environment that keeps your business connected, efficient, and ready for what's next.",
+    "button": "Explore Cloud Solutions",
+    "buttonHover": "Start migration"
+  },
+  "title": "Cloud Service",
+  "summary": "We help businesses move, manage, and scale their digital infrastructure with flexible cloud solutions designed for better performance, accessibility, and operational efficiency."
+}

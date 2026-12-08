@@ -33,9 +33,9 @@ import {
   Zap,
 } from "lucide-react";
 import PageMeta from "./Sections/PageMeta";
-import RollingText from "./Animations/RollingText";
+import RollingText from "./animations/RollingText";
 import GradientCard from "./Cards/GradientCard";
-import { TextSplitReveal, FadeUpReveal } from "./Animations";
+import { TextSplitReveal, FadeUpReveal } from "./animations";
 import process5StepsSvg from "../assets/our-process-5steps.svg?raw";
 
 const benefitIcons = {

@@ -1,0 +1,143 @@
+{
+  "id": "seo-services",
+  "order": "10",
+  "shortTitle": "SEO Services",
+  "category": "Growth & Digital Marketing",
+  "icon": "Search",
+  "slug": "seo-services",
+  "metaTitle": "Digital Marketing & SEO Services",
+  "metaDescription": "Build a stronger online presence with strategic digital marketing and SEO solutions that help your business attract the right audience, improve search visibility, and generate meaningful growth.",
+  "hero": {
+    "badge": "Digital Marketing & SEO",
+    "title": "Get Found Online. Reach More Customers. Grow Faster.",
+    "subtitle": "Build a stronger online presence with strategic digital marketing and SEO solutions that help your business attract the right audience, improve search visibility, and generate meaningful growth.",
+    "primaryCta": "Get SEO Service",
+    "primaryHover": "Boost your ranking",
+    "secondaryCta": "Explore Our Services",
+    "image": "/images/services/seo-services-hero.webp",
+    "imageAlt": "SEO analytics and digital growth metrics on a laptop screen"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Digital Strategies That Drive Real Growth",
+    "subtitle": "From improving search rankings to creating engaging campaigns, we help your business connect with the right audience across digital platforms.",
+    "items": [
+      {
+        "title": "Search Engine Optimization",
+        "description": "Improve your website's visibility and attract organic traffic through SEO.",
+        "image": "/services/cards/seo-services-1.webp"
+      },
+      {
+        "title": "Social Media Marketing",
+        "description": "Build brand awareness and engage your audience through social media campaigns.",
+        "image": "/services/cards/seo-services-2.webp"
+      },
+      {
+        "title": "Pay-Per-Click Advertising",
+        "description": "Reach potential customers with targeted paid advertising campaigns.",
+        "image": "/services/cards/seo-services-3.webp"
+      },
+      {
+        "title": "Content Marketing",
+        "description": "Create valuable content that attracts audiences and builds trust.",
+        "image": "/services/cards/seo-services-4.webp"
+      },
+      {
+        "title": "Technical SEO",
+        "description": "Improve website structure, loading speed, indexing, and technical performance.",
+        "image": "/services/cards/seo-services-5.webp"
+      },
+      {
+        "title": "Email Marketing",
+        "description": "Connect with your audience through personalized email campaigns.",
+        "image": "/services/cards/seo-services-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Digital Marketing Process",
+    "title": "A Smarter Approach to Online Growth",
+    "subtitle": "We follow a structured approach to understand your business, reach the right audience, and continuously improve campaign performance.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Research & Discovery",
+        "description": "Understand your business, target audience, competitors, and marketing objectives."
+      },
+      {
+        "number": "02",
+        "title": "Strategy & Planning",
+        "description": "Develop a focused digital marketing plan based on your goals and audience."
+      },
+      {
+        "number": "03",
+        "title": "Campaign Execution",
+        "description": "Implement SEO strategies, create content, and launch campaigns."
+      },
+      {
+        "number": "04",
+        "title": "Monitoring & Analysis",
+        "description": "Track performance, analyze results, and identify opportunities for improvement."
+      },
+      {
+        "number": "05",
+        "title": "Optimization & Growth",
+        "description": "Refine strategies using performance insights to support continuous growth."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Marketing That Moves Your Business Forward",
+    "subtitle": "We combine strategic thinking, creative execution, and performance insights to help your business grow online.",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Targeted Strategies",
+        "text": "Reach the right audience with tailored marketing plans."
+      },
+      {
+        "icon": "BarChart3",
+        "title": "Data-Driven Decisions",
+        "text": "Use meaningful insights to improve campaigns."
+      },
+      {
+        "icon": "Globe",
+        "title": "Improved Visibility",
+        "text": "Strengthen your online presence and make it easier to find you."
+      },
+      {
+        "icon": "Cpu",
+        "title": "Continuous Optimization",
+        "text": "Keep campaigns aligned with changing audience needs."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is digital marketing and how can it help my business?",
+      "a": "Digital marketing promotes your business through online channels such as search engines, social media, websites, and email to reach potential customers."
+    },
+    {
+      "q": "02. How long does SEO take to show results?",
+      "a": "Most websites begin seeing measurable improvements in rankings and organic traffic within 3 to 6 months, depending on competition and site health."
+    },
+    {
+      "q": "03. Do you provide both SEO and paid advertising?",
+      "a": "Yes. We combine long-term organic SEO with targeted paid advertising campaigns for immediate and sustainable growth."
+    },
+    {
+      "q": "04. Can digital marketing help a small business?",
+      "a": "Yes. Local SEO, targeted campaigns, and high-intent content let small businesses compete effectively within focused budgets."
+    }
+  ],
+  "cta": {
+    "badge": "GROW YOUR ONLINE PRESENCE",
+    "title": "Ready to Grow Your Business Online?",
+    "subtitle": "Let's create a digital marketing strategy that connects your brand with the right audience and turns opportunities into growth.",
+    "button": "Start Your SEO Project",
+    "buttonHover": "Grow organically"
+  },
+  "title": "SEO Services",
+  "summary": "Build a stronger online presence with strategic digital marketing and SEO solutions that help your business attract the right audience, improve search visibility, and generate meaningful growth."
+}

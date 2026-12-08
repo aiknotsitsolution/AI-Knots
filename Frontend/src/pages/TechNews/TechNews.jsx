@@ -13,48 +13,13 @@ import {
   CategoryPillsSkeleton,
 } from "../../components/Skeleton";
 import { getSafeExternalUrl, sanitizeHtml } from "../../utils/helpers";
+import techNewsPageContent from "../../data/pages/techNews.json";
 
 const NEWS_PER_PAGE = 6;
 
-const FALLBACK_ARTICLES = [
-  {
-    id: 4,
-    title: "How Artificial Intelligence Is Transforming Businesses",
-    category: "Technology Trends",
-    date: "Jun 26, 2026",
-    views: "03",
-    image: "/blog/03-smart-city-technology.webp",
-    description:
-      "A look at how AI, automation, and connected systems are changing the way modern businesses work.",
-  },
-  {
-    id: 8,
-    title: "Cybersecurity Challenges in the Digital World",
-    category: "Technology Trends",
-    date: "Jun 26, 2026",
-    views: "03",
-    image: "/blog/03-smart-city-technology.webp",
-    description:
-      "Explore modern cybersecurity threats, data protection strategies, and essential security practices for businesses.",
-  },
-  {
-    id: 9,
-    title: "How Cloud Computing Is Changing Modern IT",
-    category: "Technology Trends",
-    date: "Jun 26, 2026",
-    views: "03",
-    image: "/blog/03-smart-city-technology.webp",
-    description:
-      "Discover how cloud computing helps organizations improve scalability and build flexible digital environments.",
-  },
-];
+const FALLBACK_ARTICLES = techNewsPageContent.fallbackArticles;
 
-const FALLBACK_CATEGORIES = [
-  "All",
-  "Healthcare Technology",
-  "Data Analysis",
-  "Technology Trends",
-];
+const FALLBACK_CATEGORIES = techNewsPageContent.fallbackCategories;
 
 function getPaginationRange(currentPage, totalPages) {
   if (totalPages <= 7) {
@@ -141,8 +106,8 @@ export default function TechNews() {
   return (
     <section className="w-full bg-[#f6f7f9]">
       <PageMeta
-        title="Tech News"
-        description="Read the latest updates across artificial intelligence, cybersecurity, cloud computing, and modern software."
+        title={techNewsPageContent.meta.title}
+        description={techNewsPageContent.meta.description}
         canonicalPath="/tech-news"
       />
 
@@ -151,16 +116,15 @@ export default function TechNews() {
         <div className="site-container flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 bg-[rgba(15,118,110,0.2)] text-[#0b4f4a] px-3 py-1.5 rounded-lg mb-3 font-['Inter'] font-bold text-xs">
             <Newspaper size={12} aria-hidden="true" />
-            <span>UPDATES &amp; INSIGHTS</span>
+            <span>{techNewsPageContent.hero.badge}</span>
           </div>
 
           <h1 className="font-['Manrope'] font-bold text-black mb-4">
-            Tech News &amp; Innovation Dispatches
+            {techNewsPageContent.hero.title}
           </h1>
 
           <p className="font-['Inter'] text-base md:text-[15px] text-[#475569] max-w-[680px] leading-relaxed">
-            Read the latest updates across artificial intelligence, cybersecurity,
-            cloud computing, and modern software.
+            {techNewsPageContent.hero.description}
           </p>
         </div>
       </section>

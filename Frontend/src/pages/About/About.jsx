@@ -18,8 +18,8 @@ import {
 } from "lucide-react";
 import GradientCard from "../../components/Cards/GradientCard";
 import { PageMeta } from "../../components/Sections";
-import RollingText from "../../components/Animations/RollingText";
-import PixelCurtainImage from "../../components/Animations/PixelCurtainImage";
+import RollingText from "../../components/animations/RollingText";
+import PixelCurtainImage from "../../components/animations/PixelCurtainImage";
 import { aboutContent } from "../../data/fallbackData";
 
 export default function About() {

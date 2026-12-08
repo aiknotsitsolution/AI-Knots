@@ -1,0 +1,143 @@
+{
+  "id": "e-commerce",
+  "order": "06",
+  "shortTitle": "E-Commerce",
+  "category": "Engineering & Platforms",
+  "icon": "ShoppingBag",
+  "slug": "e-commerce",
+  "metaTitle": "E-Commerce Development",
+  "metaDescription": "We create powerful e-commerce experiences that make online shopping effortless, help businesses reach more customers, and turn visitors into loyal buyers.",
+  "hero": {
+    "badge": "E-COMMERCE DEVELOPMENT",
+    "title": "Build Your Online Store. Grow Beyond Boundaries.",
+    "subtitle": "We create powerful e-commerce experiences that make online shopping effortless, help businesses reach more customers, and turn visitors into loyal buyers.",
+    "primaryCta": "Build Your Online Store",
+    "primaryHover": "Launch your store",
+    "secondaryCta": "Explore Our Solutions",
+    "image": "/images/services/e-commerce-hero.webp",
+    "imageAlt": "Customer shopping online using a laptop and payment card"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Everything You Need to Sell Online",
+    "subtitle": "From attractive storefronts to seamless checkout experiences, we build complete e-commerce solutions designed around your business goals.",
+    "items": [
+      {
+        "title": "E-commerce Website",
+        "description": "Professional online stores designed to showcase products and simplify shopping.",
+        "image": "/services/cards/custom-erp-software-1.webp"
+      },
+      {
+        "title": "E-commerce Mobile Apps",
+        "description": "Seamless shopping applications that connect your store with customers.",
+        "image": "/services/cards/custom-erp-software-2.webp"
+      },
+      {
+        "title": "Payment Gateway Integration",
+        "description": "Secure and convenient payment experiences for smooth transactions.",
+        "image": "/services/cards/custom-erp-software-3.webp"
+      },
+      {
+        "title": "Inventory & Order Management",
+        "description": "Manage products, stock, orders, and customer information efficiently.",
+        "image": "/services/cards/custom-erp-software-4.webp"
+      },
+      {
+        "title": "Cart & Checkout Optimization",
+        "description": "Create simple purchasing journeys that reduce friction and improve conversions.",
+        "image": "/services/cards/custom-erp-software-5.webp"
+      },
+      {
+        "title": "E-commerce Optimization",
+        "description": "Improve store performance, usability, and the overall shopping experience.",
+        "image": "/services/cards/custom-erp-software-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Development Process",
+    "title": "From Store Concept to Successful Launch",
+    "subtitle": "We follow a structured process to build an online store that is easy to manage, simple to navigate, and ready to grow.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery & Planning",
+        "description": "Understand your products, target customers, business model, and requirements."
+      },
+      {
+        "number": "02",
+        "title": "Store Design",
+        "description": "Create engaging storefront layouts and intuitive shopping experiences."
+      },
+      {
+        "number": "03",
+        "title": "Development & Integration",
+        "description": "Build your store and integrate payments, shipping, and inventory."
+      },
+      {
+        "number": "04",
+        "title": "Testing & Optimization",
+        "description": "Test shopping flows, checkout functionality, responsiveness, and performance."
+      },
+      {
+        "number": "05",
+        "title": "Launch & Support",
+        "description": "Launch your online store and provide ongoing maintenance and assistance."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "More Than an Online Store. A Better Way to Sell.",
+    "subtitle": "We combine technology, design, and functionality to create online shopping experiences that support your business growth.",
+    "items": [
+      {
+        "icon": "ShoppingBag",
+        "title": "Shopping Experience",
+        "text": "Simple navigation and effortless product discovery."
+      },
+      {
+        "icon": "Lock",
+        "title": "Secure Transactions",
+        "text": "Payment integrations designed with security in mind."
+      },
+      {
+        "icon": "Zap",
+        "title": "Optimized Performance",
+        "text": "Fast-loading stores and smooth checkout journeys."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Built for Growth",
+        "text": "Flexible e-commerce solutions that scale with your business."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. Can you build a custom e-commerce website?",
+      "a": "Yes, we develop customized online stores based on your products, business requirements, and preferred features."
+    },
+    {
+      "q": "02. Can you integrate online payment systems?",
+      "a": "Yes. We integrate UPI, cards, net banking, wallets, and international payment gateways securely."
+    },
+    {
+      "q": "03. Will I be able to manage my products and orders?",
+      "a": "Yes. You get an intuitive admin panel to manage catalogs, pricing, inventory, discounts, and order fulfillment."
+    },
+    {
+      "q": "04. Can my online store work on mobile devices?",
+      "a": "Yes. Your storefront and checkout flow are optimized for fast, smooth mobile shopping across all devices."
+    }
+  ],
+  "cta": {
+    "badge": "YOUR ONLINE STORE STARTS HERE",
+    "title": "Ready to Take Your Business Online?",
+    "subtitle": "Let's build an e-commerce experience that makes shopping easier, connects you with more customers, and creates opportunities for growth.",
+    "button": "Build Your Online Store",
+    "buttonHover": "Launch your store"
+  },
+  "title": "E-Commerce",
+  "summary": "We create powerful e-commerce experiences that make online shopping effortless, help businesses reach more customers, and turn visitors into loyal buyers."
+}

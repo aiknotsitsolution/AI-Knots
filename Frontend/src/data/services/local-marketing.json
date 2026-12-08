@@ -1,0 +1,143 @@
+{
+  "id": "local-marketing",
+  "order": "14",
+  "shortTitle": "Local Marketing",
+  "category": "Growth & Digital Marketing",
+  "icon": "MapPin",
+  "title": "Local Marketing",
+  "summary": "Connect with customers in your area through targeted local marketing strategies that improve your visibility, strengthen your community presence, and bring more people to your business.",
+  "slug": "local-marketing",
+  "metaTitle": "Local Marketing Services",
+  "metaDescription": "Connect with customers in your area through targeted local marketing strategies that improve your visibility, strengthen your community presence, and bring more people to your business.",
+  "hero": {
+    "badge": "Local Marketing",
+    "title": "Get Discovered Locally. Grow Your Business Everywhere.",
+    "subtitle": "Connect with customers in your area through targeted local marketing strategies that improve your visibility, strengthen your community presence, and bring more people to your business.",
+    "primaryCta": "Get Started",
+    "primaryHover": "Grow locally",
+    "secondaryCta": "Explore Our Services",
+    "image": "/images/services/local-marketing-hero.webp",
+    "imageAlt": "Local business owner reviewing neighborhood customer engagement on a tablet"
+  },
+  "offers": {
+    "badge": "What We Offer",
+    "title": "Local Marketing Solutions That Bring Customers Closer",
+    "subtitle": "From local search optimization to business listings, we help your business become easier to find and connect with the right customers in your service area.",
+    "items": [
+      {
+        "title": "Google Profile Optimization",
+        "description": "Optimize your business profile with accurate information and engaging photos.",
+        "image": "/services/cards/local-marketing-1.webp"
+      },
+      {
+        "title": "Local SEO",
+        "description": "Improve your visibility in location-based searches and help nearby customers.",
+        "image": "/services/cards/local-marketing-2.webp"
+      },
+      {
+        "title": "Local Business Listings",
+        "description": "Maintain consistent business information across relevant online platforms.",
+        "image": "/services/cards/local-marketing-3.webp"
+      },
+      {
+        "title": "Local Paid Advertising",
+        "description": "Reach customers in selected locations through targeted digital advertising.",
+        "image": "/services/cards/local-marketing-4.webp"
+      },
+      {
+        "title": "Reputation Management",
+        "description": "Monitor customer feedback and encourage genuine reviews to strengthen trust.",
+        "image": "/services/cards/local-marketing-5.webp"
+      },
+      {
+        "title": "Local Social Media Marketing",
+        "description": "Create location-focused content and campaigns that engage nearby people.",
+        "image": "/services/cards/local-marketing-6.webp"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Our Local Marketing Process",
+    "title": "From Local Discovery to Measurable Enquiries",
+    "subtitle": "A structured local growth approach designed to make your business easy to find, trust, and choose in your service area.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Local Audit & Research",
+        "description": "Review your service locations, local competitors, search demand, and existing business listings."
+      },
+      {
+        "number": "02",
+        "title": "Profile & Listing Setup",
+        "description": "Optimize your Google Business Profile and standardize your business details across local directories."
+      },
+      {
+        "number": "03",
+        "title": "Local SEO & Content",
+        "description": "Strengthen location-targeted pages, keywords, and local social content to capture nearby search intent."
+      },
+      {
+        "number": "04",
+        "title": "Targeted Local Campaigns",
+        "description": "Launch location-focused paid ads and community outreach to connect with customers in priority areas."
+      },
+      {
+        "number": "05",
+        "title": "Reviews & Optimization",
+        "description": "Track calls, direction requests, and local rankings while growing genuine customer reviews."
+      }
+    ]
+  },
+  "benefits": {
+    "badge": "Why Choose AI KNOTS",
+    "title": "Turn Local Searches Into Real Opportunities.",
+    "subtitle": "A strong local marketing strategy helps potential customers discover your business when they are searching for nearby products or services.",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Local Visibility",
+        "text": "Make your business easier to discover in local searches."
+      },
+      {
+        "icon": "BarChart3",
+        "title": "Relevant Customers",
+        "text": "Reach people searching for services within your locations."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Business Credibility",
+        "text": "Build trust through accurate listings and useful information."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Business Growth",
+        "text": "Create more opportunities for enquiries, calls, and conversions."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "01. What is local marketing?",
+      "a": "Local marketing focuses on promoting your business to nearby customers through Google Business Profile optimization, local SEO, directory listings, location-targeted ads, and review management."
+    },
+    {
+      "q": "02. What is Google Business Profile optimization?",
+      "a": "It ensures your Google Search and Google Maps listing displays accurate business hours, categories, services, photos, and regular updates so nearby customers can find and contact you easily."
+    },
+    {
+      "q": "03. Can local marketing help small businesses?",
+      "a": "Yes. Targeted local SEO, directory consistency, and neighborhood campaigns help small and multi-location businesses capture high-intent customers searching nearby."
+    },
+    {
+      "q": "04. How long does local SEO take to show results?",
+      "a": "Initial profile and map visibility improvements often show within a few weeks, while stronger local keyword rankings build steadily over 2 to 4 months."
+    }
+  ],
+  "cta": {
+    "badge": "GROW YOUR LOCAL PRESENCE",
+    "title": "Make Your Business the Local Choice.",
+    "subtitle": "Let's help nearby customers discover your business, connect with your brand, and choose your services with confidence.",
+    "button": "Start Your Project",
+    "buttonHover": "Grow locally"
+  }
+}

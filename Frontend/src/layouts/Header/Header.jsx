@@ -15,7 +15,7 @@ import {
   toggleMobileMenu,
   toggleTheme,
 } from "../../store/slices/uiSlice";
-import { RollingText } from "../../components/Animations";
+import { RollingText } from "../../components/animations";
 
 export default function Header() {
   const dispatch = useDispatch();

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "Contact Us",
+    "description": "Get in touch with AI Knots IT Solution in Bhopal for software development, UI/UX design, custom ERP, AI automation, and digital growth."
+  },
+  "hero": {
+    "badge": "GET IN TOUCH",
+    "title": "Let's Connect and Create Something Meaningful.",
+    "description": "Have a project in mind or looking for the right technology partner? Let's connect and explore how we can turn your ideas into practical digital solutions."
+  },
+  "form": {
+    "heading": "Send Us a Message",
+    "subheading": "Fill out the form below and our team will get back to you within 24 hours.",
+    "submitLabel": "Start a Conversation"
+  },
+  "info": {
+    "heading": "Contact Information",
+    "address": "103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal - 462011, Madhya Pradesh, India",
+    "mapsUrl": "https://maps.google.com/?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011",
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011&output=embed",
+    "phoneDisplay": "+91 9630466070",
+    "phoneHref": "tel:+919630466070",
+    "email": "support@aiknotsit.com",
+    "emailHref": "mailto:support@aiknotsit.com",
+    "workingHours": [
+      "Mon – Sat: 10:00 AM – 7:00 PM",
+      "Sunday: Closed"
+    ]
+  }
+}
