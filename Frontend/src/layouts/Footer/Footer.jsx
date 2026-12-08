@@ -2,8 +2,36 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { servicesMegaMenu } from "../../data/navigationData";
 import { selectTheme } from "../../store/selectors";
+
+const FOOTER_SERVICE_COLUMNS = [
+  [
+    { label: "Branding", path: "/services/branding" },
+    { label: "UI/UX Design", path: "/services/ui-ux-design" },
+    { label: "Graphic Design", path: "/services/graphic-design" },
+    { label: "Custom ERP Software", path: "/services/custom-erp-software" },
+    { label: "Ai & Machine Learning", path: "/services/ai-machine-learning" },
+    { label: "Social Media Marketing", path: "/services/social-media-marketing" },
+    { label: "Mobile App Development", path: "/services/mobile-app-development" },
+  ],
+  [
+    { label: "E-Commerce", path: "/services/e-commerce" },
+    { label: "SEO Services", path: "/services/seo-services" },
+    { label: "Cloud Service", path: "/services/cloud-service" },
+    { label: "Local Marketing", path: "/services/local-marketing" },
+    { label: "Paid Advertising", path: "/services/paid-advertising" },
+    { label: "Software Development", path: "/services/software-development" },
+    { label: "Web Design & Development", path: "/services/web-design-development" },
+  ],
+];
+
+const SOCIAL_LINKS = [
+  { name: "WhatsApp", href: "https://wa.me/919630466070", icon: "/footer-whatsapp.svg" },
+  { name: "Facebook", href: "https://facebook.com", icon: "/footer-facebook.svg" },
+  { name: "YouTube", href: "https://youtube.com", icon: "/footer-youtube.svg" },
+  { name: "LinkedIn", href: "https://linkedin.com", icon: "/footer-linkedin.svg" },
+  { name: "Instagram", href: "https://instagram.com", icon: "/footer-instagram.svg" },
+];
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -93,39 +121,18 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Our Services (matches Header Services mega-menu) */}
+          {/* Col 3: Our Services */}
           <div className="flex flex-col items-start gap-4 text-left sm:col-span-2 lg:col-span-1">
             <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
               Our Services
             </h3>
-            <div className="grid w-full grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-              <div className="flex flex-col gap-5">
-                {[servicesMegaMenu[0], servicesMegaMenu[2]].map((category) => (
-                  <div key={category.heading} className="w-full">
-                    <h4 className="mb-2 w-full text-left font-['Outfit'] text-xs font-semibold uppercase tracking-wide text-[#0b4f4a]">
-                      {category.heading}
-                    </h4>
-                    <ul className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[14.6px] text-[#475569]">
-                      {category.items.map((item) => (
-                        <li key={item.path}>
-                          <Link
-                            to={item.path}
-                            className="hover:text-[#0b4f4a] transition-colors"
-                          >
-                            {item.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <div className="w-full">
-                <h4 className="mb-2 w-full text-left font-['Outfit'] text-xs font-semibold uppercase tracking-wide text-[#0b4f4a]">
-                  {servicesMegaMenu[1].heading}
-                </h4>
-                <ul className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[14.6px] text-[#475569]">
-                  {servicesMegaMenu[1].items.map((item) => (
+            <div className="grid w-full grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+              {FOOTER_SERVICE_COLUMNS.map((column, colIndex) => (
+                <ul
+                  key={colIndex}
+                  className="flex w-full flex-col items-start gap-2 text-left font-['Outfit'] font-normal text-[14.6px] text-[#475569]"
+                >
+                  {column.map((item) => (
                     <li key={item.path}>
                       <Link
                         to={item.path}
@@ -136,23 +143,23 @@ export default function Footer() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              ))}
             </div>
           </div>
 
           {/* Col 4: Contact & Social */}
-          <div className="flex flex-col items-center gap-4 text-center">
-            <div className="flex flex-col items-center gap-3 w-full text-center">
-              <h3 className="font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
+          <div className="flex flex-col items-start gap-5 text-left">
+            <div className="flex w-full flex-col items-start gap-3 text-left">
+              <h3 className="w-full text-left font-['Outfit'] font-semibold text-[18.4px] sm:text-[19.2px] text-black">
                 Contact
               </h3>
               <a
                 href="https://maps.google.com/?q=AI+Knots+IT+Solution,+103+Goyal+Vihar,+Plot+No+31-C,+Zone+2,+MP+Nagar,+Bhopal,+Madhya+Pradesh+462011"
                 target="_blank"
                 rel="noreferrer"
-                className="group flex w-full items-start gap-2 text-left text-[15.2px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+                className="group flex w-full items-start gap-2.5 text-left font-['Outfit'] text-[14.6px] leading-[1.5] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
               >
-                <MapPin size={15.2} className="mt-1 shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
+                <MapPin size={16} className="mt-1 shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
                 <span>
                   103, Goyal Vihar, Plot No 31-C, Zone 2, M.P. Nagar, Bhopal -
                   462011, Madhya Pradesh, India
@@ -160,16 +167,16 @@ export default function Footer() {
               </a>
               <a
                 href="tel:+919630466070"
-                className="group flex items-center justify-center gap-2 text-[15.2px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
+                className="group flex items-center gap-2.5 text-left font-['Outfit'] text-[14.6px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a] hover:underline"
               >
-                <Phone size={15.2} className="shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
+                <Phone size={16} className="shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
                 <span>+91 9630466070</span>
               </a>
               <a
                 href="mailto:support@aiknotsit.com"
-                className="group flex items-center justify-center gap-2 text-[15.2px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a]"
+                className="group flex items-center gap-2.5 text-left font-['Outfit'] text-[14.6px] text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#0b4f4a]"
               >
-                <Mail size={15.2} className="shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
+                <Mail size={16} className="shrink-0 text-[#0b4f4a] transition-transform duration-200 group-hover:scale-110" />
                 <span className="break-all underline decoration-transparent transition-colors group-hover:decoration-current">
                   support@aiknotsit.com
                 </span>
@@ -177,56 +184,28 @@ export default function Footer() {
             </div>
 
             {/* Social Icons */}
-            <div className="flex flex-col items-center gap-3 w-full mt-3 text-center">
-              <h4 className="font-['Outfit'] font-semibold text-[15.2px] text-black">
+            <div className="flex w-full flex-col items-start gap-3 text-left">
+              <h4 className="w-full text-left font-['Outfit'] font-semibold text-[15.2px] text-black">
                 Social
               </h4>
-              <div className="flex items-center justify-center gap-2">
-                <a
-                  href="https://wa.me/919630466070"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#25D366]"
-                  aria-label="WhatsApp"
-                >
-                  <img src="/footer-whatsapp.svg" alt="WhatsApp" className="size-[26.4px] object-contain transition-[filter] duration-200 dark:brightness-0 dark:invert group-hover:brightness-0 group-hover:invert" />
-                </a>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#1877F2]"
-                  aria-label="Facebook"
-                >
-                  <img src="/footer-facebook.svg" alt="Facebook" className="size-[26.4px] object-contain transition-[filter] duration-200 dark:brightness-0 dark:invert group-hover:brightness-0 group-hover:invert" />
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#FF0000]"
-                  aria-label="YouTube"
-                >
-                  <img src="/footer-youtube.svg" alt="YouTube" className="size-[26.4px] object-contain transition-[filter] duration-200 dark:brightness-0 dark:invert group-hover:brightness-0 group-hover:invert" />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group p-0.5 rounded-full transition-colors duration-200 hover:bg-[#0A66C2]"
-                  aria-label="LinkedIn"
-                >
-                  <img src="/footer-linkedin.svg" alt="LinkedIn" className="size-[26.4px] object-contain transition-[filter] duration-200 dark:brightness-0 dark:invert group-hover:brightness-0 group-hover:invert" />
-                </a>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group p-0.5 rounded-full bg-clip-padding transition-colors duration-200 hover:bg-gradient-to-tr hover:from-[#FEDA75] hover:via-[#D62976] hover:to-[#4F5BD5]"
-                  aria-label="Instagram"
-                >
-                  <img src="/footer-instagram.svg" alt="Instagram" className="size-[26.4px] object-contain transition-[filter] duration-200 dark:brightness-0 dark:invert group-hover:brightness-0 group-hover:invert" />
-                </a>
+              <div className="flex flex-wrap items-center justify-start gap-2.5">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={item.name}
+                    title={item.name}
+                    className="group inline-flex size-9 items-center justify-center rounded-xl border border-[#0b4f4a]/15 bg-[#e2eee8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0b4f4a] hover:bg-[#0b4f4a] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b4f4a]/40 dark:border-[#24434b] dark:hover:border-[#0d9488]"
+                  >
+                    <img
+                      src={item.icon}
+                      alt={item.name}
+                      className="size-[18px] object-contain opacity-80 transition-[filter,opacity] duration-200 group-hover:opacity-100 group-hover:brightness-0 group-hover:invert dark:opacity-90 dark:brightness-0 dark:invert"
+                    />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
