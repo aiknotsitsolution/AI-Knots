@@ -1118,6 +1118,20 @@ button:focus-visible .rolling-text-row-hover .rolling-text-char,
   --pill-fill-end: #c9e1de;
 }
 
+.blog-filter-pill.has-motion-indicator.active {
+  --pill-fill-start: #ffffff;
+  --pill-fill-end: #ffffff;
+}
+
+.blog-filter-pill-indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #c9e1de, #c9e1de);
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* Hover */
 
 @media (hover: hover) and (pointer: fine) {
@@ -1429,6 +1443,16 @@ html.dark .blog-filter-pill.active {
   --pill-fill-start: #134e4a;
   --pill-fill-end: #0f766e;
   color: #f0fdfa;
+}
+
+html.dark .blog-filter-pill.has-motion-indicator.active {
+  --pill-fill-start: #132227;
+  --pill-fill-end: #132227;
+  color: #f0fdfa;
+}
+
+html.dark .blog-filter-pill-indicator {
+  background: linear-gradient(135deg, #134e4a, #0f766e);
 }
 
 html.dark .uiux-eyebrow {

@@ -1,21 +1,103 @@
 {
   "metaTitle": "Privacy Policy",
-  "metaDescription": "Read how AI KNOTS IT Solution collects, uses, and protects visitor and client information.",
+  "metaDescription": "At AI Knots IT Solution, we respect your privacy and are committed to protecting your personal data.",
+  "badge": "Legal",
   "title": "Privacy Policy",
-  "effectiveDate": "November 2026",
-  "intro": "AI KNOTS IT Solution (\"we\", \"our\", \"us\") respects your privacy and is committed to protecting the personal data of all visitors and clients who access our digital services and website.",
+  "intro": "At AI Knots IT Solution, we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, store, and protect your information when you visit our website, request services, or interact with us.",
   "sections": [
     {
       "heading": "1. Information We Collect",
-      "body": "We may collect personal details such as your name, business email, telephone number, and message inquiries submitted via our contact forms or customer chat interfaces."
+      "groups": [
+        {
+          "title": "Personal Information",
+          "bullets": [
+            "Name, email address, phone number, and company details",
+            "Project requirements, business needs, and inquiry details",
+            "Payment and billing information (processed securely via third-party gateways)"
+          ]
+        },
+        {
+          "title": "Technical Information",
+          "bullets": [
+            "IP address, browser type, device, and operating system",
+            "Website usage data, pages visited, and session duration",
+            "Cookies and similar tracking technologies"
+          ]
+        }
+      ]
     },
     {
-      "heading": "2. How We Use Information",
-      "body": "We use your information strictly to respond to business inquiries, provide customer support, deliver requested technology solutions, and maintain safe operations."
+      "heading": "2. How We Use Your Information",
+      "lead": "We use your data to deliver excellent service and improve your experience:",
+      "numberedItems": [
+        {
+          "badge": "01",
+          "text": "Provide software development, digital marketing, web design, and IT consulting services"
+        },
+        {
+          "badge": "02",
+          "text": "Respond to your inquiries, prepare proposals, and communicate about projects"
+        },
+        {
+          "badge": "03",
+          "text": "Send important updates, service information, and occasional promotional content"
+        },
+        {
+          "badge": "04",
+          "text": "Analyze website performance and enhance user experience"
+        },
+        {
+          "badge": "05",
+          "text": "Comply with legal obligations and ensure security"
+        }
+      ]
     },
     {
-      "heading": "3. Contact Us",
-      "body": "For questions regarding privacy, please contact: support@aiknotsit.com."
+      "heading": "3. Data Sharing & Third Parties",
+      "lead": "We do not sell your personal data. We may share information only with:",
+      "bullets": [
+        "Trusted service providers (cloud hosting, analytics, payment processors, email tools)",
+        "Legal authorities when required by law",
+        "Business partners in case of merger, acquisition, or company restructuring"
+      ]
+    },
+    {
+      "heading": "4. Your Rights (DPDP Act, 2023)",
+      "lead": "As per the Digital Personal Data Protection Act, you have the right to:",
+      "checks": [
+        "Access and obtain a copy of your personal data",
+        "Correct inaccurate or incomplete data",
+        "Request deletion or withdrawal of consent",
+        "File a grievance with our Data Protection Officer"
+      ],
+      "note": "To exercise any of these rights, email us at Support@aiknotsit.com"
+    },
+    {
+      "heading": "5. Data Security & Retention",
+      "paragraphs": [
+        "We use industry-standard security measures to protect your data. We retain your personal information only as long as necessary for the purposes mentioned or as required by law."
+      ]
+    },
+    {
+      "heading": "6. Cookies",
+      "paragraphs": [
+        "Our website uses cookies to improve functionality and analyze traffic. You can manage your cookie preferences through your browser settings at any time."
+      ]
+    },
+    {
+      "heading": "7. Changes to This Policy",
+      "paragraphs": [
+        "We may update this Privacy Policy occasionally. Any changes will be posted on this page with the updated date. We encourage you to review it periodically."
+      ]
     }
-  ]
+  ],
+  "contactBlock": {
+    "heading": "Questions or Concerns?",
+    "description": "If you have any questions about this Privacy Policy, please feel free to contact us.",
+    "email": "Support@aiknotsit.com",
+    "phone": "+91 9630466070",
+    "locationLabel": "Location",
+    "location": "Bhopal, Madhya Pradesh, India",
+    "acknowledgement": "By using our website and services, you acknowledge that you have read, understood, and agree to this Privacy Policy."
+  }
 }

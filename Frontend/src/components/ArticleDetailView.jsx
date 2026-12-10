@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import {
   ArrowLeft,
   CalendarDays,
@@ -64,6 +65,13 @@ export default function ArticleDetailView({
   const dispatch = useDispatch();
   const verifiedReader = useSelector(selectVerifiedReader);
   const likedIds = useSelector(selectLikedIds);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const readingProgress = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const resolvedArticle = article || (!isLoading ? fallbackArticle : null);
   const otpTargetId = mode === "ai-tech" ? slug : resolvedArticle?.id;
@@ -257,7 +265,7 @@ export default function ArticleDetailView({
     setCommentError("");
 
     const name = commentName.trim();
-    const email = commentEmail.trim();
+    const email = commentEmail.trim().toLowerCase();
     const phone = commentPhone.trim();
     const text = commentDraft.trim();
 
@@ -280,7 +288,67 @@ export default function ArticleDetailView({
       return;
     }
 
+    const finishCommentSuccess = async (result) => {
+      const resolvedUserId =
+        result?.userId || result?.data?.userId || commentUserId || "";
+      dispatch(
+        setVerifiedReader({
+          name,
+          email,
+          phone,
+          userId: resolvedUserId,
+        })
+      );
+
+      await onRefetch?.();
+      setCommentName("");
+      setCommentEmail("");
+      setCommentPhone("");
+      setCommentDraft("");
+      setCommentOtp("");
+      setCommentStep("details");
+      setCommentInputFocused(false);
+      setCommentError("");
+      setCommentDialogOpen(false);
+      dispatch(
+        showToast({ type: "success", message: "Comment posted successfully." })
+      );
+    };
+
     if (commentStep === "details") {
+      const isAlreadyVerified =
+        Boolean(verifiedReader?.email) &&
+        verifiedReader.email.toLowerCase() === email;
+
+      if (isAlreadyVerified) {
+        try {
+          const result = await onSubmitCommentWithOtp?.({
+            name,
+            email,
+            phone,
+            comment: text,
+            skipVerify: true,
+          });
+          await finishCommentSuccess(result);
+          return;
+        } catch (err) {
+          const needsOtp =
+            err?.status === 400 ||
+            err?.status === 401 ||
+            err?.status === 403 ||
+            /verif|otp/i.test(err?.data?.message || err?.data?.error || "");
+          if (!needsOtp) {
+            const msg =
+              err?.data?.message ||
+              err?.data?.error ||
+              "Unable to post your comment right now. Please try again.";
+            setCommentError(msg);
+            dispatch(showToast({ type: "error", message: msg }));
+            return;
+          }
+        }
+      }
+
       try {
         const res = await onSendCommentOtp?.({ name, email, phone });
         const resolvedUserId = res?.userId || res?.data?.userId || commentUserId;
@@ -318,32 +386,10 @@ export default function ArticleDetailView({
         phone,
         otp,
         comment: text,
+        skipVerify: false,
       });
 
-      const resolvedUserId =
-        result?.userId || result?.data?.userId || commentUserId || "";
-      dispatch(
-        setVerifiedReader({
-          name,
-          email,
-          phone,
-          userId: resolvedUserId,
-        })
-      );
-
-      await onRefetch?.();
-      setCommentName("");
-      setCommentEmail("");
-      setCommentPhone("");
-      setCommentDraft("");
-      setCommentOtp("");
-      setCommentStep("details");
-      setCommentInputFocused(false);
-      setCommentError("");
-      setCommentDialogOpen(false);
-      dispatch(
-        showToast({ type: "success", message: "Comment posted successfully." })
-      );
+      await finishCommentSuccess(result);
     } catch (err) {
       const msg =
         err?.data?.message ||
@@ -420,6 +466,11 @@ export default function ArticleDetailView({
 
   return (
     <section className="w-full bg-white">
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#0b4f4a] via-[#14b8a6] to-[#5eead4]"
+        style={{ scaleX: reduceMotion ? scrollYProgress : readingProgress }}
+      />
       <PageMeta
         title={resolvedArticle.title}
         description={resolvedArticle.excerpt}
@@ -737,13 +788,16 @@ export default function ArticleDetailView({
                   <input
                     id="article-comment-otp"
                     type="text"
-                    inputMode="numeric"
+                    inputMode="text"
+                    autoComplete="one-time-code"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     value={commentOtp}
                     onChange={(event) => {
                       setCommentOtp(event.target.value);
                       if (commentError) setCommentError("");
                     }}
-                    placeholder="Enter 6-digit verification code"
+                    placeholder="Enter verification code"
                     required
                     className="h-[52px] w-full rounded-lg border border-slate-300 px-3 font-['Inter'] text-sm text-slate-700 placeholder:text-slate-400 focus:border-[#0b4f4a] focus:outline-none focus:ring-2 focus:ring-[#0b4f4a]/20"
                   />
@@ -793,7 +847,6 @@ export default function ArticleDetailView({
         onClose={() => setLikeModalOpen(false)}
         mode={mode}
         targetId={otpTargetId}
-        requireOtpStep={mode === "blog"}
         title="Verify Your Details"
         subtitle="Verify once to like this article."
         onVerified={(reader) => executeLike(reader)}

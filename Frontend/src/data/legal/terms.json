@@ -1,17 +1,112 @@
 {
   "metaTitle": "Terms of Service",
-  "metaDescription": "Review the Terms of Service governing the use of AI KNOTS IT Solution digital platforms and services.",
+  "metaDescription": "These Terms of Service govern your use of the AI Knots IT Solution website and IT services.",
+  "badge": "Legal",
   "title": "Terms of Service",
-  "effectiveDate": "November 2026",
-  "intro": "By accessing or using the AI KNOTS IT Solution website and platforms, you agree to comply with and be bound by these Terms of Service.",
+  "intro": "Welcome to AI Knots IT Solution. These Terms of Service govern your use of our website and the IT services we provide. By accessing or using our services, you agree to be bound by these terms.",
   "sections": [
     {
-      "heading": "1. Intellectual Property",
-      "body": "All materials, trademarks, software code, logos, and proprietary solutions contained on this site belong to AI KNOTS IT Solution and are protected under applicable intellectual property laws."
+      "heading": "1. Acceptance of Terms",
+      "paragraphs": [
+        "By visiting our website, requesting a quote, or engaging with our services (Software Development, Digital Marketing, Web Design, Mobile App Development, etc.), you accept these Terms of Service and our Privacy Policy. If you do not agree, please do not use our services."
+      ]
     },
     {
-      "heading": "2. Limitation of Liability",
-      "body": "AI KNOTS IT Solution shall not be liable for indirect, incidental, or consequential damages resulting from the use or inability to use our digital services."
+      "heading": "2. Our Services",
+      "lead": "AI Knots provides the following professional IT services:",
+      "checks": [
+        "Custom Software Development",
+        "Mobile App Development (Android & iOS)",
+        "E-commerce Website Development",
+        "UI/UX Design & Branding",
+        "Digital Marketing (SEO, SMM, PPC)",
+        "Cloud Solutions & ERP Development",
+        "AI & Machine Learning Solutions",
+        "Website Design & Maintenance"
+      ]
+    },
+    {
+      "heading": "3. Client Responsibilities",
+      "numberedItems": [
+        {
+          "badge": "1",
+          "text": "Provide accurate and complete information required for project execution"
+        },
+        {
+          "badge": "2",
+          "text": "Make timely payments as per the agreed payment schedule"
+        },
+        {
+          "badge": "3",
+          "text": "Give timely feedback and approvals to avoid project delays"
+        },
+        {
+          "badge": "4",
+          "text": "Ensure you have the necessary rights to any content or materials provided to us"
+        }
+      ]
+    },
+    {
+      "heading": "4. Payment Terms",
+      "bullets": [
+        "We require 40-50% advance payment before starting any project (unless otherwise agreed).",
+        "Remaining payment will be milestone-based or upon project completion.",
+        "All payments are non-refundable except as per our Refund Policy mentioned below.",
+        "Late payments may attract 1.5% monthly interest."
+      ]
+    },
+    {
+      "heading": "5. Project Timeline & Delivery",
+      "paragraphs": [
+        "Project timelines are estimates and may vary due to scope changes, delayed feedback, or unforeseen circumstances. We will keep you informed of any delays and provide revised timelines."
+      ]
+    },
+    {
+      "heading": "6. Intellectual Property",
+      "paragraphs": [
+        "Once full payment is received, all rights to the final deliverables (website, software, designs, etc.) will be transferred to you. However, we retain the right to showcase the project in our portfolio unless a Non-Disclosure Agreement (NDA) is signed."
+      ]
+    },
+    {
+      "heading": "7. Refund & Cancellation Policy",
+      "paragraphs": [
+        "No refund after project initiation or any milestone payment.",
+        "Partial refund may be considered only in exceptional cases before work begins (subject to 10-15% cancellation fee).",
+        "Refund requests must be made in writing within 7 days of payment."
+      ]
+    },
+    {
+      "heading": "8. Limitation of Liability",
+      "paragraphs": [
+        "AI Knots shall not be liable for any indirect, incidental, special, or consequential damages arising out of the use of our services. Our total liability shall not exceed the total amount paid by you for the specific service."
+      ]
+    },
+    {
+      "heading": "9. Termination",
+      "paragraphs": [
+        "We reserve the right to terminate or suspend services if you breach any terms, fail to make payments, or engage in illegal activities. You may also request termination with proper notice."
+      ]
+    },
+    {
+      "heading": "10. Governing Law",
+      "paragraphs": [
+        "These Terms shall be governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts in Bhopal, Madhya Pradesh."
+      ]
+    },
+    {
+      "heading": "11. Changes to Terms",
+      "paragraphs": [
+        "We may update these Terms of Service from time to time. Continued use of our services after changes constitutes your acceptance of the new terms."
+      ]
     }
-  ]
+  ],
+  "contactBlock": {
+    "heading": "Questions or Concerns?",
+    "description": "If you have any questions about these Terms of Service, please feel free to contact us.",
+    "email": "Support@aiknotsit.com",
+    "phone": "+91 9630466070",
+    "locationLabel": "Location",
+    "location": "Bhopal, Madhya Pradesh, India",
+    "acknowledgement": "By using our website and services, you acknowledge that you have read, understood, and agree to these Terms of Service."
+  }
 }

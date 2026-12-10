@@ -30,27 +30,27 @@
     },
     {
       "name": "Facebook",
-      "href": "https://www.facebook.com",
+      "href": "https://www.facebook.com/aiknotsitsolution",
       "icon": "/footer-facebook.svg",
       "hoverClass": "hover:bg-[#1877F2]"
     },
     {
-      "name": "YouTube",
-      "href": "https://www.youtube.com",
-      "icon": "/footer-youtube.svg",
-      "hoverClass": "hover:bg-[#FF0000]"
+      "name": "Instagram",
+      "href": "https://www.instagram.com/aiknotsitsolution/",
+      "icon": "/footer-instagram.svg",
+      "hoverClass": "hover:bg-gradient-to-tr hover:from-[#FEDA75] hover:via-[#D62976] hover:to-[#4F5BD5]"
     },
     {
       "name": "LinkedIn",
-      "href": "https://www.linkedin.com",
+      "href": "https://www.linkedin.com/company/ai-knots-it/",
       "icon": "/footer-linkedin.svg",
       "hoverClass": "hover:bg-[#0A66C2]"
     },
     {
-      "name": "Instagram",
-      "href": "https://www.instagram.com",
-      "icon": "/footer-instagram.svg",
-      "hoverClass": "hover:bg-gradient-to-tr hover:from-[#FEDA75] hover:via-[#D62976] hover:to-[#4F5BD5]"
+      "name": "Pinterest",
+      "href": "https://in.pinterest.com/aiknotsitsolution/",
+      "icon": "/footer-pinterest.svg",
+      "hoverClass": "hover:bg-[#E60023]"
     }
   ]
 }

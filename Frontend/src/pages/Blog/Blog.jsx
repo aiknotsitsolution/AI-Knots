@@ -16,6 +16,7 @@ import {
   useToggleBlogLikeMutation,
 } from "../../services/api";
 import { OtpVerificationModal } from "../../components/Modal";
+import CategoryFilterPills from "../../components/CategoryFilterPills";
 import { PageMeta, ShareButton } from "../../components/Sections";
 import { selectLikedIds, selectVerifiedReader } from "../../store/selectors";
 import { setItemLiked } from "../../store/slices/preferencesSlice";
@@ -178,17 +179,12 @@ export default function Blog() {
           {categoriesLoading && categories.length <= 1 ? (
             <CategoryPillsSkeleton count={6} />
           ) : (
-            <div className="flex flex-wrap justify-center gap-3 md:gap-5">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => handleCategoryChange(category)}
-                  className={`blog-filter-pill font-['Inter'] text-sm md:text-base text-black ${activeCategory === category ? "active" : ""}`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
+            <CategoryFilterPills
+              categories={categories}
+              activeCategory={activeCategory}
+              onSelect={handleCategoryChange}
+              layoutId="blog-filter-pill"
+            />
           )}
         </div>
       </section>

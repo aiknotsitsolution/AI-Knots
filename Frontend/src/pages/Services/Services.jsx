@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   Brain,
@@ -61,6 +62,7 @@ const UI_UX_OVERVIEW = {
 export default function Services() {
   const location = useLocation();
   const [activeCategory, setActiveCategory] = useState("All");
+  const reduceMotion = useReducedMotion();
 
   const { categories, catalog } = useMemo(() => {
     const pageBySlug = new Map(servicePages.map((page) => [page.slug, page]));
@@ -196,37 +198,51 @@ export default function Services() {
               </h2>
             </div>
 
-            <div
-              className="flex flex-wrap items-center justify-center gap-2"
-              role="group"
-              aria-label="Filter services by category"
-            >
-              {categories.map((cat) => {
-                const isActive = activeCategory === cat.key;
-                return (
-                  <button
-                    key={cat.key}
-                    type="button"
-                    onClick={() => setActiveCategory(cat.key)}
-                    aria-pressed={isActive}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-['Inter'] text-sm font-semibold transition-all ${
-                      isActive
-                        ? "bg-[#0b4f4a] text-white shadow-sm"
-                        : "border border-slate-300 bg-white text-slate-700 hover:border-[#0b4f4a] hover:text-[#0b4f4a]"
-                    }`}
-                  >
-                    <span>{cat.label}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs ${
-                        isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+            <LayoutGroup id="services-filter-pills">
+              <div
+                className="flex flex-wrap items-center justify-center gap-2"
+                role="group"
+                aria-label="Filter services by category"
+              >
+                {categories.map((cat) => {
+                  const isActive = activeCategory === cat.key;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      onClick={() => setActiveCategory(cat.key)}
+                      aria-pressed={isActive}
+                      className={`relative inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-['Inter'] text-sm font-semibold transition-colors ${
+                        isActive
+                          ? "text-white"
+                          : "border border-slate-300 bg-white text-slate-700 hover:border-[#0b4f4a] hover:text-[#0b4f4a]"
                       }`}
                     >
-                      {cat.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                      {isActive && (
+                        <motion.span
+                          aria-hidden="true"
+                          layoutId="services-filter-pill"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 400, damping: 32 }
+                          }
+                          className="absolute inset-0 rounded-full bg-[#0b4f4a] shadow-sm"
+                        />
+                      )}
+                      <span className="relative z-10">{cat.label}</span>
+                      <span
+                        className={`relative z-10 rounded-full px-2 py-0.5 text-xs ${
+                          isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {cat.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">

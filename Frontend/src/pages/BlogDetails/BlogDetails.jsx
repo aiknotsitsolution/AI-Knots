@@ -109,22 +109,25 @@ export default function BlogDetails() {
           phone,
         }).unwrap()
       }
-      onSubmitCommentWithOtp={async ({ email, otp, comment }) => {
-        const verifyRes = await verifyBlogOtp({
-          postId: apiArticle.id,
-          email,
-          otp,
-        }).unwrap();
+      onSubmitCommentWithOtp={async ({ email, otp, comment, skipVerify }) => {
+        let verifiedUserId = "";
+        if (!skipVerify) {
+          const verifyRes = await verifyBlogOtp({
+            postId: apiArticle.id,
+            email,
+            otp,
+          }).unwrap();
+          verifiedUserId = verifyRes?.userId || "";
+        }
         const commentRes = await addComment({
           postId: apiArticle.id,
           userEmail: email,
           comment,
-          otp,
           slug,
         }).unwrap();
         return {
           ...commentRes,
-          userId: verifyRes?.userId || commentRes?.userId,
+          userId: verifiedUserId || commentRes?.userId,
         };
       }}
     />

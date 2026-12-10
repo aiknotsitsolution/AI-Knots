@@ -9,6 +9,7 @@ import {
   useSendBlogOtpMutation,
   useVerifyBlogOtpMutation,
   useSendAiTechOtpMutation,
+  useVerifyAiTechOtpMutation,
 } from "../../services/api";
 import { isValidEmail, isValidPhone } from "../../utils/validators";
 
@@ -36,8 +37,14 @@ export default function OtpVerificationModal({
     useVerifyBlogOtpMutation();
   const [sendAiTechOtp, { isLoading: sendingAiTechOtp }] =
     useSendAiTechOtpMutation();
+  const [verifyAiTechOtp, { isLoading: verifyingAiTechOtp }] =
+    useVerifyAiTechOtpMutation();
 
-  const isSubmitting = sendingBlogOtp || verifyingBlogOtp || sendingAiTechOtp;
+  const isSubmitting =
+    sendingBlogOtp ||
+    verifyingBlogOtp ||
+    sendingAiTechOtp ||
+    verifyingAiTechOtp;
 
   useEffect(() => {
     if (open) {
@@ -71,7 +78,7 @@ export default function OtpVerificationModal({
     try {
       const payload = {
         name: name.trim(),
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         phone: phone.trim(),
       };
       const res =
@@ -117,11 +124,19 @@ export default function OtpVerificationModal({
     }
 
     try {
+      const normalizedEmail = email.trim().toLowerCase();
       let resolvedUserId = userId;
-      if (mode === "blog") {
+      if (mode === "ai-tech") {
+        const res = await verifyAiTechOtp({
+          slug: targetId,
+          email: normalizedEmail,
+          otp: otp.trim(),
+        }).unwrap();
+        resolvedUserId = res?.userId || resolvedUserId;
+      } else if (mode === "blog") {
         const res = await verifyBlogOtp({
           postId: targetId,
-          email: email.trim(),
+          email: normalizedEmail,
           otp: otp.trim(),
         }).unwrap();
         resolvedUserId = res?.userId || resolvedUserId;
@@ -129,7 +144,7 @@ export default function OtpVerificationModal({
 
       const reader = {
         name: name.trim(),
-        email: email.trim(),
+        email: normalizedEmail,
         phone: phone.trim(),
         userId: resolvedUserId,
         otp: otp.trim(),
@@ -228,10 +243,13 @@ export default function OtpVerificationModal({
           <Input
             label="One-Time Password (OTP)"
             name="readerOtp"
-            inputMode="numeric"
+            inputMode="text"
+            autoComplete="one-time-code"
+            autoCapitalize="none"
+            spellCheck={false}
             value={otp}
             onChange={(e) => setOtp(e.target.value)}
-            placeholder="Enter 6-digit code"
+            placeholder="Enter verification code"
             required
           />
 

@@ -123,10 +123,10 @@ export const blogsApi = baseApi.injectEndpoints({
     }),
 
     addBlogComment: builder.mutation({
-      query: ({ postId, userEmail, comment, otp }) => ({
+      query: ({ postId, userEmail, comment }) => ({
         url: API_ENDPOINTS.blogs.addComment(postId),
         method: "POST",
-        body: { userEmail, comment, ...(otp ? { otp } : {}) },
+        body: { userEmail, comment },
       }),
       invalidatesTags: (result, error, { slug }) =>
         slug ? [{ type: "Blog", id: slug }] : [{ type: "Blog", id: "LIST" }],

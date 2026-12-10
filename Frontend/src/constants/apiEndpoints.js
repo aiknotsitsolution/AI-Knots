@@ -25,6 +25,8 @@ export const API_ENDPOINTS = {
       `/api/technology/product/technology/${encodeURIComponent(slug)}/like`,
     sendOtp: (slug) =>
       `/api/technology/product/technology/${encodeURIComponent(slug)}/send-otp`,
+    verifyOtp: (slug) =>
+      `/api/technology/product/technology/${encodeURIComponent(slug)}/verify-otp`,
     verifyOtpAndComment: (slug) =>
       `/api/technology/product/technology/${encodeURIComponent(slug)}/comment`,
     addComment: (slug) =>

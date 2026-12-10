@@ -13,6 +13,7 @@ import {
   useGetRecentWorkQuery,
 } from "../../services/api";
 import { RollingText } from "../../components/animations";
+import CategoryFilterPills from "../../components/CategoryFilterPills";
 import { StatusBanner } from "../../components/Cards";
 import { Modal } from "../../components/Modal";
 import { PageMeta } from "../../components/Sections";
@@ -139,28 +140,14 @@ export default function RecentWork() {
                 <CategoryPillsSkeleton count={5} />
               ) : (
                 categories.length > 1 && (
-                  <div
+                  <CategoryFilterPills
+                    categories={categories}
+                    activeCategory={activeCategory}
+                    onSelect={handleCategoryChange}
+                    layoutId="recent-work-filter-pill"
+                    groupLabel="Filter recent work by category"
                     className="flex flex-wrap justify-center gap-3 md:gap-4"
-                    role="group"
-                    aria-label="Filter recent work by category"
-                  >
-                    {categories.map((category) => {
-                      const isActive = activeCategory === category;
-                      return (
-                        <button
-                          key={category}
-                          type="button"
-                          onClick={() => handleCategoryChange(category)}
-                          aria-pressed={isActive}
-                          className={`blog-filter-pill font-['Inter'] text-sm md:text-base text-black ${
-                            isActive ? "active" : ""
-                          }`}
-                        >
-                          {category}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  />
                 )
               )}
             </div>

@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { SITE_CONFIG } from "../../constants/siteConfig";
 import { selectTheme } from "../../store/selectors";
+
+const BACK_TO_TOP_RADIUS = 27;
+const BACK_TO_TOP_CIRCUMFERENCE = 2 * Math.PI * BACK_TO_TOP_RADIUS;
 
 const FOOTER_SERVICE_COLUMNS = [
   [
@@ -25,29 +30,37 @@ const FOOTER_SERVICE_COLUMNS = [
   ],
 ];
 
-const SOCIAL_LINKS = [
-  { name: "WhatsApp", href: "https://wa.me/919630466070", icon: "/footer-whatsapp.svg" },
-  { name: "Facebook", href: "https://facebook.com", icon: "/footer-facebook.svg" },
-  { name: "YouTube", href: "https://youtube.com", icon: "/footer-youtube.svg" },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: "/footer-linkedin.svg" },
-  { name: "Instagram", href: "https://instagram.com", icon: "/footer-instagram.svg" },
-];
+const SOCIAL_LINKS = SITE_CONFIG.socialLinks;
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const isDark = useSelector(selectTheme) === "dark";
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const updateBackToTopVisibility = () => {
-      setShowBackToTop(window.scrollY > 160);
+    const updateScrollState = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      setShowBackToTop(scrollTop > 160);
+      setScrollProgress(
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0
+      );
     };
 
-    updateBackToTopVisibility();
-    window.addEventListener("scroll", updateBackToTopVisibility, {
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, {
       passive: true,
     });
-    return () =>
-      window.removeEventListener("scroll", updateBackToTopVisibility);
+    window.addEventListener("resize", updateScrollState, {
+      passive: true,
+    });
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
   }, []);
 
   return (
@@ -267,22 +280,53 @@ export default function Footer() {
             aria-hidden="true"
           />
         </a>
-        {showBackToTop && (
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Back to top"
-            title="Back to top"
-            className="group flex size-[60px] items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
-          >
-            <ArrowUp
-              size={30}
-              strokeWidth={2}
-              className="transition-transform duration-200 group-hover:scale-110"
-              aria-hidden="true"
-            />
-          </button>
-        )}
+        <AnimatePresence>
+          {showBackToTop && (
+            <motion.button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Back to top"
+              title="Back to top"
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.85, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
+              transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative flex size-[60px] items-center justify-center rounded-full bg-[#0b4f4a] text-white shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083a36] hover:shadow-2xl"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 60 60"
+                className="pointer-events-none absolute inset-0 size-full -rotate-90"
+              >
+                <circle
+                  cx="30"
+                  cy="30"
+                  r={BACK_TO_TOP_RADIUS}
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.2)"
+                  strokeWidth="2.5"
+                />
+                <circle
+                  cx="30"
+                  cy="30"
+                  r={BACK_TO_TOP_RADIUS}
+                  fill="none"
+                  stroke="#5eead4"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray={BACK_TO_TOP_CIRCUMFERENCE}
+                  strokeDashoffset={BACK_TO_TOP_CIRCUMFERENCE * (1 - scrollProgress)}
+                />
+              </svg>
+              <ArrowUp
+                size={28}
+                strokeWidth={2}
+                className="relative z-10 transition-transform duration-200 group-hover:scale-110"
+                aria-hidden="true"
+              />
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
     </footer>
   );

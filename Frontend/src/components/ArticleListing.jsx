@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { CalendarDays, Eye, Heart, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import CategoryFilterPills from "./CategoryFilterPills";
 import { ShareButton } from "./Sections";
 import { getSafeExternalUrl } from "../utils/helpers";
 
@@ -56,20 +57,13 @@ export default function ArticleListing({
   return (
     <>
       <section className="w-full pb-6">
-        <div className="site-container flex flex-wrap justify-center gap-3 md:gap-5">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => handleCategorySelect(category)}
-              aria-pressed={activeCategory === category}
-              className={`blog-filter-pill font-['Inter'] text-sm md:text-base text-black ${
-                activeCategory === category ? "active" : ""
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+        <div className="site-container">
+          <CategoryFilterPills
+            categories={categories}
+            activeCategory={activeCategory}
+            onSelect={handleCategorySelect}
+            layoutId={`article-listing-filter-${basePath}`}
+          />
         </div>
       </section>
 

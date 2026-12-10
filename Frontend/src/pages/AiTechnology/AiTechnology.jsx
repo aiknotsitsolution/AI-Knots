@@ -3,13 +3,14 @@ import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Sparkles } from "lucide-react";
 import {
+  useAddAiTechCommentMutation,
   useGetAiTechArticlesQuery,
   useGetAiTechBySlugQuery,
   useGetAiTechCategoriesQuery,
   useIncrementAiTechViewMutation,
   useSendAiTechOtpMutation,
   useToggleAiTechLikeMutation,
-  useVerifyAiTechOtpAndCommentMutation,
+  useVerifyAiTechOtpMutation,
 } from "../../services/api";
 import { StatusBanner } from "../../components/Cards";
 import ArticleDetailView from "../../components/ArticleDetailView";
@@ -40,8 +41,10 @@ function AiTechDetailView({ slug }) {
   const [incrementView] = useIncrementAiTechViewMutation();
   const [toggleLike, { isLoading: isLiking }] = useToggleAiTechLikeMutation();
   const [sendAiTechOtp, { isLoading: sendingOtp }] = useSendAiTechOtpMutation();
-  const [verifyAndComment, { isLoading: commenting }] =
-    useVerifyAiTechOtpAndCommentMutation();
+  const [verifyAiTechOtp, { isLoading: verifyingOtp }] =
+    useVerifyAiTechOtpMutation();
+  const [addAiTechComment, { isLoading: addingComment }] =
+    useAddAiTechCommentMutation();
 
   const viewTrackedRef = useRef("");
 
@@ -90,7 +93,7 @@ function AiTechDetailView({ slug }) {
       notFoundTitle="Article Not Found"
       notFoundMessage="Could not load this AI Technology deep dive."
       isLiking={isLiking}
-      isSubmittingComment={sendingOtp || commenting}
+      isSubmittingComment={sendingOtp || verifyingOtp || addingComment}
       onToggleLike={(reader) =>
         toggleLike({
           slug,
@@ -106,14 +109,26 @@ function AiTechDetailView({ slug }) {
           phone,
         }).unwrap()
       }
-      onSubmitCommentWithOtp={({ email, otp, comment }) =>
-        verifyAndComment({
+      onSubmitCommentWithOtp={async ({ email, otp, comment, skipVerify }) => {
+        let verifiedUserId = "";
+        if (!skipVerify) {
+          const verifyRes = await verifyAiTechOtp({
+            slug,
+            email,
+            otp,
+          }).unwrap();
+          verifiedUserId = verifyRes?.userId || "";
+        }
+        const commentRes = await addAiTechComment({
           slug,
-          email,
-          otp,
+          userEmail: email,
           comment,
-        }).unwrap()
-      }
+        }).unwrap();
+        return {
+          ...commentRes,
+          userId: verifiedUserId || commentRes?.userId,
+        };
+      }}
     />
   );
 }
@@ -286,7 +301,6 @@ export default function AiTechnology() {
         onClose={() => setLikeTarget(null)}
         mode="ai-tech"
         targetId={likeTarget?.slug || likeTarget?.id}
-        requireOtpStep={false}
         title="Verify Your Details"
         subtitle="Verify once to like this article."
         onVerified={async (reader) => {

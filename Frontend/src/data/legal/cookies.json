@@ -1,17 +1,75 @@
 {
   "metaTitle": "Cookie Policy",
-  "metaDescription": "Understand how AI KNOTS IT Solution uses cookies and local browser storage to deliver reliable experiences.",
+  "metaDescription": "This Cookie Policy explains what cookies are, how AI Knots IT Solution uses them, and how you can manage them.",
+  "badge": "Legal",
   "title": "Cookie Policy",
-  "effectiveDate": "November 2026",
-  "intro": "This Cookie Policy explains how AI KNOTS IT Solution uses cookies and similar technologies to remember your preferences and ensure high platform performance.",
+  "intro": "At AI Knots IT Solution, we use cookies and similar tracking technologies to enhance your browsing experience, analyze website traffic, and provide personalized services. This Cookie Policy explains what cookies are, how we use them, and how you can manage them.",
   "sections": [
     {
-      "heading": "1. What are Cookies?",
-      "body": "Cookies are small data files stored on your device that enable websites to recognize returning visitors and enhance user navigation."
+      "heading": "1. What Are Cookies?",
+      "paragraphs": [
+        "Cookies are small text files that are stored on your device (computer, smartphone, or tablet) when you visit a website. They help the website remember your preferences, improve functionality, and provide insights into how the website is used."
+      ]
     },
     {
-      "heading": "2. Managing Cookies",
-      "body": "You can adjust your browser settings at any time to block or delete cookies according to your preference."
+      "heading": "2. Types of Cookies We Use",
+      "cards": [
+        {
+          "title": "Essential Cookies",
+          "body": "These cookies are necessary for the website to function properly. They enable core functionalities like page navigation, security, and access to secure areas. You cannot opt-out of these cookies."
+        },
+        {
+          "title": "Performance & Analytics Cookies",
+          "body": "These cookies help us understand how visitors interact with our website. We use tools like Google Analytics to collect information such as pages visited, time spent, and bounce rates. This helps us improve our website and services."
+        },
+        {
+          "title": "Functional Cookies",
+          "body": "These cookies allow the website to remember your choices (such as language preference or region) and provide enhanced, personalized features."
+        },
+        {
+          "title": "Marketing & Advertising Cookies",
+          "body": "These cookies are used to deliver relevant advertisements and track the effectiveness of our marketing campaigns. They may also be used by third-party advertising networks."
+        }
+      ]
+    },
+    {
+      "heading": "3. Third-Party Cookies",
+      "paragraphs": [
+        "We may use third-party services (such as Google Analytics, Facebook Pixel, or payment gateways) that set their own cookies when you visit our website. These cookies are governed by the respective third parties' privacy policies."
+      ]
+    },
+    {
+      "heading": "4. How to Manage Cookies",
+      "lead": "You can control and manage cookies in several ways:",
+      "labeledBullets": [
+        {
+          "label": "Browser Settings:",
+          "text": "Most browsers allow you to block or delete cookies. Please note that disabling essential cookies may affect the functionality of our website."
+        },
+        {
+          "label": "Cookie Consent Banner:",
+          "text": "When you first visit our website, you will see a cookie consent banner where you can accept or customize your preferences."
+        },
+        {
+          "label": "Opt-out Options:",
+          "text": "You can opt-out of analytics and marketing cookies through the consent manager."
+        }
+      ]
+    },
+    {
+      "heading": "5. Updates to This Cookie Policy",
+      "paragraphs": [
+        "We may update this Cookie Policy from time to time to reflect changes in our practices or legal requirements. Any updates will be posted on this page with the revised \"Last updated\" date. We encourage you to review this page periodically."
+      ]
     }
-  ]
+  ],
+  "contactBlock": {
+    "heading": "6. Contact Us",
+    "description": "If you have any questions about our use of cookies or this Cookie Policy, please feel free to contact us:",
+    "email": "Support@aiknotsit.com",
+    "phone": "+91 9630466070",
+    "locationLabel": "Address",
+    "location": "Bhopal, Madhya Pradesh, India",
+    "acknowledgement": "By continuing to use our website, you consent to the use of cookies as described in this Cookie Policy."
+  }
 }

@@ -81,11 +81,19 @@ export const aiTechApi = baseApi.injectEndpoints({
       }),
     }),
 
+    verifyAiTechOtp: builder.mutation({
+      query: ({ slug, email, otp }) => ({
+        url: API_ENDPOINTS.aiTechnology.verifyOtp(slug),
+        method: "POST",
+        body: { email, otp },
+      }),
+    }),
+
     toggleAiTechLike: builder.mutation({
       query: ({ slug, email, userId }) => ({
         url: API_ENDPOINTS.aiTechnology.toggleLike(slug),
         method: "PUT",
-        body: { email, userId },
+        body: { email, ...(userId ? { userId } : {}) },
       }),
       invalidatesTags: (result, error, { slug }) => [
         { type: "AiTech", id: "LIST" },
@@ -93,11 +101,11 @@ export const aiTechApi = baseApi.injectEndpoints({
       ],
     }),
 
-    verifyAiTechOtpAndComment: builder.mutation({
-      query: ({ slug, email, otp, comment }) => ({
-        url: API_ENDPOINTS.aiTechnology.verifyOtpAndComment(slug),
+    addAiTechComment: builder.mutation({
+      query: ({ slug, userEmail, comment }) => ({
+        url: API_ENDPOINTS.aiTechnology.addComment(slug),
         method: "POST",
-        body: { email, otp, comment },
+        body: { userEmail, comment },
       }),
       invalidatesTags: (result, error, { slug }) => [
         { type: "AiTech", id: slug },
@@ -112,6 +120,7 @@ export const {
   useGetAiTechBySlugQuery,
   useIncrementAiTechViewMutation,
   useSendAiTechOtpMutation,
+  useVerifyAiTechOtpMutation,
   useToggleAiTechLikeMutation,
-  useVerifyAiTechOtpAndCommentMutation,
+  useAddAiTechCommentMutation,
 } = aiTechApi;
